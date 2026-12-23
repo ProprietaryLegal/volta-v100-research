@@ -25,7 +25,7 @@ most of its memory. Code comes out faster than prose because a small helper mode
 guesses code better. No benchmark of answer quality has been run on either 1214 build; the 1017 builds' scores are in
 [builds.md](builds.md).
 
-**Which one to clone**
+### Which one to clone
 
 - **One board of four cards:** [swift-1.5-v100](https://github.com/ProprietaryLegal/swift-1.5-v100). It runs on an
   unmodified 1Cat-vLLM release, so it also proves your hardware before you build anything.
