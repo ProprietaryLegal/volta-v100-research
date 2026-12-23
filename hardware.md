@@ -165,12 +165,14 @@ These are the eight-card builds' values. See [Power to plan for](#power-to-plan-
 Uncapped clocks caused host resets under load ([what goes wrong](#what-goes-wrong)).
 
 **9. Install the serving engine and a build.** The builds run on [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a
-fork of vLLM with kernels for these cards. Each build's repository has a "Reproduce" section with its patches,
-weights, configuration and start command:
+fork of vLLM with kernels for these cards. These repositories give the patches,
+weights, configuration and start command in their "Running it" section:
 
 - [Volta sPLIt, eight cards](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#running-it)
 - [Volta Max uPLIft, eight cards](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#running-it)
-- [every build](builds.md)
+- [Swift 1.5, one board](https://github.com/ProprietaryLegal/swift-1.5-v100#install): an unmodified 1Cat-vLLM release, the
+  quickest proof that the hardware works
+- [every build](builds.md), with what each one still withholds
 
 Each board is one pipeline stage, with tensor parallelism across its four cards. The order in which the start
 command names the cards matters; each build's page gives it.
@@ -223,6 +225,7 @@ and the builds' pages:
 | **A card linked at half width** | "One GPU linked at x4 instead of x8 the last time I checked, with zero replays." | Reseating it was the plan |
 | **A slower boot after a memory change** | "Adding RAM changed how the BIOS lays out memory, and one boot that day read prompts 40 to 55 % slower with identical output." | Not explained. "Every boot now gets a 10 second speed probe before I trust it." |
 | **A transfer that hangs** | On the host with 1 TB of RAM, a direct transfer between two cards behind one PCIe host bridge hangs | The two pipeline stages pair their cards across bridges ([source](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#fourth-release-2026-11-13-commit-17f62d3-what-changed)) |
+| **Copies that lose words without an error** | On the twelve-card server (December 2026), direct copies between cards behind two different PCIe root ports lost about 1 % of the words, and nothing reported it. With PCIe ACS redirect set above the cards, such copies hang instead | ACS redirect cleared, and `NCCL_P2P_LEVEL=PXB`, which keeps direct copies inside one switch and sends the rest through host memory. Compare a full message in both directions on your own host before you trust it ([source](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4#what-it-needs)) |
 | **Supplies tripping under load** | In October 2026, with twelve cards on the supplies and circuits then available, power supplies tripped under full load | A standing rule until the wiring changed: full load on no more than eight cards at once, and at most two requests per board; raised to three after other equipment was moved off the circuit |
 | **All twelve cards dropping off the bus** | Under load in October 2026 | Lower caps: 190 W per card and a 1,395 MHz clock cap, later 175 W, then 150 W |
 | **A failed power strip** | It dropped the host | Replaced. Power strips are part of the build |

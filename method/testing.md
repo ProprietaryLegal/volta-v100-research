@@ -86,7 +86,10 @@ Anything counted after scoring is labelled as outside the preregistered rules.
 - Prompts are paired across arms when the generated texts are identical; paired noise was about 0.05 ms per round.
 - **The noise floor is measured, not assumed.** The same configuration is measured twice (A against A, and a
   repeat inside one boot). A gain counts only if the pairs agree in sign and the mean difference clears the floor.
-- Nothing else runs on the machine during an arm: no compiler, no file copy.
+- Nothing else runs on the machine during an arm: no compiler, no file copy. List the processes on every card before
+  and after; a foreign one makes the arm INCONCLUSIVE. It can flatter the change as easily as hide it: on KernelBench
+  another user's job slowed the baseline and turned a score of 37.6 into 43.6 (UPSTREAM,
+  [record](https://github.com/Infatoshi/kernelbench.com/blob/88f5d5b23c6d49b3b63c703442813c3c5ec6d44c/benchmarks/mega/results/annotations/20261221_140740_claude_claude-sonnet-5-6_02_kimi_linear_decode.yaml#L7)).
 - Know the test's power. With a spread of about 0.12 ms per comparison, a true 0.15 ms gain passes a 0.15 ms rule
   about 40 % of the time, and a 0.25 ms gain about 90 %. A small change that "loses" was not detected; that is not
   proof that it does nothing.
@@ -123,8 +126,8 @@ The DGX Spark builds use the same idea; its harness is published as
 Every new code path sits behind a switch that defaults off. Before any speed test:
 
 - a CPU test and a comparison of the syntax tree show that with the switch off the old code runs unchanged;
-- a kernel is checked on one card and on four against the kernel it replaces, over every shape it will see, into
-  output buffers pre-filled with NaN;
+- a kernel is checked on one card and on four against the kernel it replaces, over every shape it will see, by the list
+  in [kernel-building.md, step 6](kernel-building.md#step-6-test-like-an-adversary);
 - `compute-sanitizer` runs its memory, race and synchronisation checks.
 
 Only then is a window spent on it.
@@ -132,6 +135,11 @@ Only then is a window spent on it.
 ## 7. Two judges, and what each can show
 
 A change either keeps the same arithmetic or it does not. The two cases need different judges.
+
+**First make each judge fail.** Give it answers you have spoiled on purpose: one token removed, one part of the model
+switched off. A judge that passes them cannot see what you are about to change, and its PASS means nothing. Section 9 has
+ours that did; KernelBench had one that let 11 wrong kernels of 40 through
+([the kernel guide](kernel-building.md#step-6-test-like-an-adversary)).
 
 **The identity judge.** For a change that claims to compute the same thing: the same prompts, greedy decoding,
 compared token id by token id with a reference from the same window.
@@ -229,6 +237,7 @@ Before the test:
 
 - [ ] The rule is written, with its noise floor and its three outcomes, and has a time stamp.
 - [ ] The prediction is written with its basis.
+- [ ] The judge has failed an answer spoiled on purpose.
 - [ ] The switch defaults off, and switch-off is proven unchanged.
 - [ ] Every log pattern the driver uses has been run on a real log of this kind of boot.
 - [ ] The change's test goes through the server's real entry point.
@@ -238,7 +247,7 @@ During:
 
 - [ ] The reference boots in the same window, at the same power limit.
 - [ ] One change per boot. The switch is logged active on every worker.
-- [ ] Nothing else runs on the machine.
+- [ ] Nothing else runs on the machine, and the process list of every card says so before and after.
 
 After:
 

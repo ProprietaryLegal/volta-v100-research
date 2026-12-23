@@ -8,9 +8,12 @@ If we have missed or misdescribed a contribution, please open an issue and we wi
 
 | Who | What | Licence |
 |---|---|---|
-| **DeepSeek** | [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017): the model, its official MXFP4 experts, the DSpark speculative drafter, the Engram design | MIT |
+| **DeepSeek** | [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) and [1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214): the model, its official MXFP4 experts, the DSpark speculative drafter, the Engram design | MIT |
 | **NVIDIA** | [DeepSeek-V4.1-Flash-1017-NVFP4](https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4): the NVFP4 pack whose experts the NVFP4 builds serve, and its accuracy table | MIT |
 | **ISTA-DASLab** | [DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF): the 2-bit quantization Volta sPLIt serves, and the non-expert tensors of every build | MIT |
+| **LibertAIDAI** | [DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4): the 1214 weights of the twelve-card build | MIT |
+| **Avifenesh** | [DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw): the experts of Volta 8X AmPLIfy | MIT |
+| **turboderp** | [exllamav3](https://github.com/turboderp-org/exllamav3): the EXL3 format | MIT |
 | **ggml** | [ggml](https://github.com/ggml-org/ggml): the GGUF container and the IQ quantization formats | MIT |
 | **Phil Tompkins** (`philbert440`) | The [EXL3 pack](https://huggingface.co/philbert440/DeepSeek-V4.1-Flash-1017-EXL3-franken-v100) and [engine](https://github.com/philbert440/deepseek-v4.1-v100) our first eight-card build ran on | see the repositories |
 
@@ -59,6 +62,7 @@ our work.
 | **Leonccaa** | [ReVolta](https://github.com/Leonccaa/ReVolta), a V100 inference server | reviewed for ideas |
 | **mw00**, **lxe** | [project-maya](https://github.com/mw00/project-maya), [dsx](https://github.com/lxe/dsx) | read as research leads |
 | **0xSero** | the hill-climbing scripts at <https://github.com/0xsero> | the builder skill's optimization loop is borrowed from them |
+| **Elliot Arledge** (`Infatoshi`) | [KernelBench](https://github.com/Infatoshi/kernelbench.com): the benchmark in which AI models write whole-step GPU kernels, with every run's audit published. Its `mega`, `hard`, `cuda` and `mini` folders are MIT | the test list and the "one kernel for a whole step" section of [the kernel guide](method/kernel-building.md#one-kernel-for-a-whole-step-what-kernelbench-adds). Ideas and figures, cited; no code copied |
 | **OpenMMLab** | TurboMind's sm_70 GEMM code, carried by 1Cat-vLLM | the operand decoders our prefill expert kernel keeps |
 | **NVIDIA** | The Volta, Ampere, Hopper and Blackwell tuning guides; compute-sanitizer | the kernel rules |
 

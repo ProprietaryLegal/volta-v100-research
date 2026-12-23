@@ -1,21 +1,49 @@
 # Volta 12X AmPLIfy: every optimization
 
-Build: DeepSeek-V4.1-Flash-1017 on twelve V100-SXM2-32GB in three NVLink boards, three pipeline stages of four
-tensor-parallel cards (layers 0 to 13, 14 to 27, 28 to 39). All 15,360 routed experts are in card memory at the
-precision of NVIDIA's NVFP4 pack: none is compressed and none is read from host memory.
+Build: twelve V100-SXM2-32GB in three NVLink boards, three pipeline stages of four tensor-parallel cards (layers 0 to
+13, 14 to 27, 28 to 39). All 15,360 routed experts are in card memory at NVFP4 precision: none is compressed further and
+none is read from host memory.
 Repository: <https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4>.
 
-This page is the long form of [part 4 of the front page](../index.md#part-4-every-optimization-build-by-build).
-Its sources are the build's
-[README](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/legacy-1017.md),
+**It has served two versions of the model.** Since 2026-12-17 it serves DeepSeek-V4.1-Flash-1214; the next section says
+what that took, and [builds.md](../builds.md#volta-12x-amplify) has its speeds. Everything after that section is the
+November record on DeepSeek-V4.1-Flash-1017, kept because each row was tested alone, which the December changes were not.
+
+## December 2026: what changed for 1214
+
+Source: the [README of kit 23](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/kit/PP3KIT23-over-cut/README.md),
+the engine files that serve now. Every switch defaults off and keeps the order of additions of the path it replaces; with
+all of them on, 1214 repeats its seven reference answers token for token.
+
+| Group | What it is |
+|---|---|
+| **Six-row writing kernels** | One token and five drafts make a step six rows. Router, experts, shared expert, attention, sparse index and the mixing between layers each have a kernel for exactly six rows |
+| **Two steps in one launch** (`PUSH_HC6`) | The four-card push all-reduce and the first part of the layer mixing that follows it run as one kernel |
+| **Send each partial sum to its owner** (`SCORE_PUSH6`) | Each card sends its partial index scores to the card that owns that stripe; the owner adds the four in a fixed order and writes the sum to all. Long histories send half the data |
+| **Next tile loaded during the current multiply** (`SCORE6`, `EXPERT_W2_K80`) | Volta's stand-in for the asynchronous copies of newer cards |
+| **Shared memory laid out against bank conflicts** (`QB6_XOR`, `WOB6_XOR`, `ATTN_BANKS`) | Neighbouring threads store to different banks |
+| **Replicated row work split across the four cards** (`HC_ROWS`, `GATE_ROWS`, `QKV_ROWS`, `C2_ROWS`) | In prompt reading, each card does a quarter of the rows and the results are gathered |
+| **Slots and memory** | Eight slots; key-value arrays that grow inside fixed address ranges, and lend their unused space to prompt reading |
+
+**What it gave.** Between the benches of 2026-12-17 and 2026-12-20 one request wrote 5.9 to 8.2 % faster and read prompts
+of 32K and more 8.8 to 11.8 % faster. The last twelve switches, a higher memory clock on the middle stage and a lower power
+limit all changed between the two, and the run does not separate them.
+
+**What lost.** Sending each rank's four hand-off fields in one gather (`PP_GATHER6`) gained 1.08 %, under the 1.8 % line,
+and stays off.
+
+## The November record (1017)
+
+This part is the long form of [part 4 of the front page](../index.md#part-4-every-optimization-build-by-build).
+Its sources are the build's [legacy page](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/legacy-1017.md),
 [docs/measurements.md](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/measurements.md),
 [docs/history.md](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/history.md)
 and [its time budget](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/research/TWELVE-CARD-TIME-BUDGET.md).
-Nothing here was measured for this page.
+Nothing here was measured for this page. The tables are the record as of 2026-11-19. That evening the owner had everything
+built switched on, among it three items the tables below list as rejected under their own rules: the conversation store,
+the leaner hand-off and the padding-free expert records.
 
-**Update 2026-11-24.** The tables below are the record as of 2026-11-19. That evening (window x2) the owner had everything built switched on, the conversation store included, and the server has served with it since. It serves `PP3KIT11-over-cut` from 2026-11-24 with twenty adopted lines: the eleven switches below plus the store, the lean stage hand-off, padding-free expert records, the mHC kernel and their settings. The repository's [fifth release](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/legacy-1017.md) gives what serves now, its measured speeds and the levers closed since.
-
-## How to read the tables
+### How to read the tables
 
 - Every figure is MEASURED on 2026-11-17 or early 2026-11-18 on one twelve-V100 server, clock ceiling 1,477 MHz,
   unless a row says ESTIMATE or UPSTREAM. The power limit was 150 W per card until late on the 17th and 200 W
@@ -26,7 +54,7 @@ Nothing here was measured for this page.
 - The build is tuned for long-context agent work: one request at a time, prompts of 60,000 to 200,000 tokens that
   grow by small turns.
 
-## Why twelve cards and three stages
+### Why twelve cards and three stages
 
 One expert at NVFP4 is 4,874,240 bytes on each of its four cards. Forty layers of 384 experts are 278.9 GiB of
 expert records. Eight 32 GB cards hold 254 GiB, so eight cards must compress some experts or read some from host
@@ -38,7 +66,7 @@ output head. That leaves one cut that is legal and fits: layers 0 to 13, 14 to 2
 layout of [1Cat-vLLM #1031](https://github.com/1CatAI/1Cat-vLLM/pull/1031) (PLI Labs, October 2026), which ran at
 about 3 tok/s on an engine without CUDA graphs (UPSTREAM, the pull request's figure).
 
-## What had to be built
+### What had to be built
 
 The engine change is published as install kits in the repository's
 [kit/](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/tree/main/kit)
@@ -53,7 +81,7 @@ folder; the design is its
 | No embedding on the middle stage; one Engram layer applied a stage earlier | The middle stage does not need the embedding table. The same idea as [1Cat-vLLM #1362](https://github.com/1CatAI/1Cat-vLLM/pull/1362) (Peuqui); the change is our own code | the fullest card's highest sample fell from 31,808 to 31,336 MiB at two slots | no | adopted |
 | A card memory limit | A fuse on every worker at a line below the card's capacity | on 12 of 12 workers; no token and no memory mark changed | no | adopted |
 
-## Adopted: configuration (the build's own settings against each other)
+### Adopted: configuration (the build's own settings against each other)
 
 | Change | Gave | Cost | Changes answers? |
 |---|---|---|---|
@@ -62,7 +90,7 @@ folder; the design is its
 | 200 W in place of 150 W per card | prefill 3,284 to 3,733 tok/s on a 62,263-token prompt (+13.7 %, one run) | power and heat; decode moved by under 2 % | no |
 | Checks on a test port before serving | Every check runs on a test port and writes a record of exactly which code and configuration passed. The serving boot sends no request and starts only on a matching record | a move or a return takes about 3 minutes without a server | - |
 
-## Adopted: engine changes (nine serving since 2026-11-18, the tenth and the eleventh since 2026-11-19)
+### Adopted: engine changes (nine serving since 2026-11-18, the tenth and the eleventh since 2026-11-19)
 
 Every row below was switched on by its own test window: the rule written before the data, one change per boot,
 a reference boot of the same window, the seven accepted long prompts answered token for token, and a rehearsal of
@@ -90,20 +118,21 @@ What 175 W costs against 200 W (MEASURED in two windows, not one boot pair): a r
 152.0 s at 150 W against 100.8 s at 200 W; decode moved little. The 175 W figures of the whole set are the bench of the afternoon of 2026-11-19 (the eleven
 switches), in [builds.md](../builds.md#volta-12x-amplify).
 
-## Tested, not yet in what serves
+### Tested, not yet in what serves
 
 | Change | Result | Changes answers? | Status |
 |---|---|---|---|
 | A fixed split count in the dense multiply library (`TM_GEMM_TUNE=max_splits=1`), first window (2026-11-17) | first divergence from the reference at 96 tokens where the rule asked for 104 | changes rounding | INCONCLUSIVE at its quality line then; adopted on 2026-11-19 in a window of its own with a scaled yardstick (the row in the adopted table) |
 
-## Rejected
+### Rejected
 
 Every row below ran in its own window with a rule written before the data, or was closed by a measurement before a
-window was spent on it. The four rows dated 2026-11-19 closed the campaign's list; the build serves without them.
+window was spent on it. The four rows dated 2026-11-19 closed the campaign's list. The first three were switched on
+later that day by the owner's decision, not by a new test.
 
 | Idea | Result | Why |
 |---|---|---|
-| **The conversation store** (a chat's state saved to disk; MEASURED 2026-11-19, 175 W, the serving set of the day) | Every state check passed again at four slots: the dump, a restart on the saved set with exact answers after it, the memory equal to the store-off boot, 0 waits over 1,704 and 624 saves. Its timing line failed: in a four-chat rehearsal (30 requests, largest prompt about 153,600 tokens, four boots off / on / on / off) the median first token of the larger turns was 4.718 and 3.722 s with the store on against 3.596 and 3.590 s off, limit 3.696; the small turns 3.029 and 0.999 s against 2.586 and 2.302 (INCONCLUSIVE, the two on-boots straddle the limit) | Correct in every state check, slower at the first token with it on; the cause is not established (the two on-boots differ from each other more than the off-boots do). Stays off |
+| **The conversation store** (a chat's state saved to disk; MEASURED 2026-11-19, 175 W, the serving set of the day) | Every state check passed again at four slots: the dump, a restart on the saved set with exact answers after it, the memory equal to the store-off boot, 0 waits over 1,704 and 624 saves. Its timing line failed: in a four-chat rehearsal (30 requests, largest prompt about 153,600 tokens, four boots off / on / on / off) the median first token of the larger turns was 4.718 and 3.722 s with the store on against 3.596 and 3.590 s off, limit 3.696; the small turns 3.029 and 0.999 s against 2.586 and 2.302 (INCONCLUSIVE, the two on-boots straddle the limit) | Correct in every state check, slower at the first token with it on; the cause is not established (the two on-boots differ from each other more than the off-boots do) |
 | **A leaner hand-off between stages** (fewer copies per step; MEASURED 2026-11-19, 175 W) | A first kit did not boot: it assumed a hidden size of 4,096 where the model's is 5,120. The fixed kit booted with twelve active hand-offs and answered token for token; the decode round after a cold read of about 128,000 tokens was 25.822 ms against 25.954 without it, 0.133 ms shorter where the rule asked at least 0.3; after a one-step turn 25.947 against 26.253, 0.306 ms shorter but with the two boots' spreads overlapping, unreadable | Under its line; the short-chat cells differed by 12 to 21 % only because the reference boot's short cells spread 24.7 to 44.1 ms, which is noise, not a gain |
 | **The zero padding out of each native expert record** (576 of 640 columns are data; re-cut packs and a sidecar kernel; MEASURED 2026-11-19, 175 W) | Answers identical 7 of 7; 756 to 878 MiB less card memory per card by stage; but the decode round LONGER: 25.990 ms against 25.895 after a one-step turn at 128K (+0.095) and 25.743 against 25.588 after a cold read (+0.155), where the rule asked at least 0.3 ms shorter; short chats +0.27 and +0.90 % | The prediction (0.33 to 0.41 ms shorter) was wrong in sign: the smaller records did not shorten the round. The memory they free is real and recorded |
 | **An exact four-card sum** (the large sums between the four cards of a stage added in one fixed order in single precision instead of the communication library's size-dependent order; MEASURED 2026-11-19, 175 W) | On the board, without a model, the exact sum cost 2.2 times the library's call on a large tile (2.632 against 1.180 ms, the four cards bit-identical). Served, it answered the seven accepted long prompts identically on 0 of 7, clean of early wrong tokens, but with the first divergence after a median of 13 tokens where the line asked at least 25 (the yardstick's 50 halved): its answers are farther from the reference than the fixed split count's, not nearer | An exact sum re-rounds every four-card sum of every layer at every row, and the reference was recorded under the library's arithmetic, so the distance measured is between two roundings of the whole network, not the chunk-dependence it was meant to remove. The speed line never ran. Whether an exact, chunking-independent answer is worth a new reference is the owner's decision; closed as built |
@@ -116,7 +145,7 @@ window was spent on it. The four rows dated 2026-11-19 closed the campaign's lis
 | Upstream's prompt pipeline across stages ([1Cat-vLLM #1482](https://github.com/1CatAI/1Cat-vLLM/pull/1482)) | nothing to port | This engine already keeps one prompt chunk per stage in flight |
 | Six and eight slots | no verdict | The six-slot arm died on a table sized for four slots; fixed, then not re-run by choice |
 
-## Where the time goes
+### Where the time goes
 
 MEASURED once, at 200 W, with the engine's own timers and a profiler that cost 5.67 % of a round
 ([the time budget](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/research/TWELVE-CARD-TIME-BUDGET.md)).
@@ -149,7 +178,7 @@ normalisation 92 ms; query and key projections 65 ms; index 53 ms. The index is 
 the scheduler sees the request (chat template, tokenization, hashing): about 3 microseconds per token of the whole
 prompt, on every request, cache hit or not.
 
-## Rounding: two findings about this engine family
+### Rounding: two findings about this engine family
 
 A long prompt read in differently cut chunks does not give bit-identical state. Two sources were found, each proven
 with a probe that needs no model:
@@ -171,7 +200,7 @@ one code prompt), the first difference after a median of 25 tokens on the rest. 
 another chunking over the cached blocks, through the four-card sums and the expert path, so the remaining
 chunk-dependence lies outside the dense multiplies; whether it is worth a lever is an open item.
 
-## What went wrong, and what the independent review found
+### What went wrong, and what the independent review found
 
 - **The first three-stage boot answered wrongly** (the scheduler spacing above). A diagnostic window run with the
   fault still in ended with four card errors (Xid 43) on the first stage.
@@ -199,9 +228,9 @@ chunk-dependence lies outside the dense multiplies; whether it is worth a lever 
   5. The estimate that ranked the work items had under-weighted decode. The order of work changed: decode for one
      request first.
 
-## Not established
+### Not established
 
 - Memory over hours of serving at four slots (at two slots the serving arm crept 58 MiB in half an hour).
 - Answer quality in use.
-- Anything at six or eight slots.
+- Anything at six or eight slots (on 1017; 1214 serves eight).
 - More than one run of most 200 W figures.
