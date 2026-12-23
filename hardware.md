@@ -85,7 +85,7 @@ memory channel threw uncorrected ECC errors at DDR4-3200 until the speed was low
   on each, every switch card in its own x16 slot. What that is worth, measured on the eight-card build: moving one
   switch card so that every switch had its own x16 slot gave about 2 % on long-prompt first token and nothing on
   decode
-  ([source](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#hardware)).
+  ([source](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements.md#the-pcie-switch-move-2026-11-03)).
 - **Twelve cards:** the board list three times. On the twelve-card server two boards sit behind one **PLX88096**
   (PCIe 4.0) switch card, x16 to ten SlimSAS ports, about $530
   ([listing](https://www.ebay.com/itm/820323407368) · [search](https://www.ebay.com/sch/i.html?_nkw=PLX88096+PCIe+4.0+x16+SlimSAS+SFF-8654+Switch+Adapter)); the
@@ -168,8 +168,8 @@ Uncapped clocks caused host resets under load ([what goes wrong](#what-goes-wron
 fork of vLLM with kernels for these cards. Each build's repository has a "Reproduce" section with its patches,
 weights, configuration and start command:
 
-- [Volta sPLIt, eight cards](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#reproduce)
-- [Volta Max uPLIft, eight cards](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#reproduce)
+- [Volta sPLIt, eight cards](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#running-it)
+- [Volta Max uPLIft, eight cards](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#running-it)
 - [every build](builds.md)
 
 Each board is one pipeline stage, with tensor parallelism across its four cards. The order in which the start
@@ -222,7 +222,7 @@ and the builds' pages:
 | **Memory errors** | "One memory channel threw four uncorrected ECC errors, three of them while loading the model, which killed two worker processes." | Memory speed lowered from DDR4-3200 to DDR4-2666; the counters have stayed clean |
 | **A card linked at half width** | "One GPU linked at x4 instead of x8 the last time I checked, with zero replays." | Reseating it was the plan |
 | **A slower boot after a memory change** | "Adding RAM changed how the BIOS lays out memory, and one boot that day read prompts 40 to 55 % slower with identical output." | Not explained. "Every boot now gets a 10 second speed probe before I trust it." |
-| **A transfer that hangs** | On the host with 1 TB of RAM, a direct transfer between two cards behind one PCIe host bridge hangs | The two pipeline stages pair their cards across bridges ([source](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#hardware)) |
+| **A transfer that hangs** | On the host with 1 TB of RAM, a direct transfer between two cards behind one PCIe host bridge hangs | The two pipeline stages pair their cards across bridges ([source](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#fourth-release-2026-11-13-commit-17f62d3-what-changed)) |
 | **Supplies tripping under load** | In October 2026, with twelve cards on the supplies and circuits then available, power supplies tripped under full load | A standing rule until the wiring changed: full load on no more than eight cards at once, and at most two requests per board; raised to three after other equipment was moved off the circuit |
 | **All twelve cards dropping off the bus** | Under load in October 2026 | Lower caps: 190 W per card and a 1,395 MHz clock cap, later 175 W, then 150 W |
 | **A failed power strip** | It dropped the host | Replaced. Power strips are part of the build |

@@ -34,7 +34,7 @@ gives and takes, with a parts list.
 Each card is one build on its own hardware, measured under its own conditions, and links to that build's
 repository. The conditions, the context and KV cache figures and the accuracy of each are in [builds.md](builds.md).
 
-[![Volta 12X AmPLIfy: 12x V100-SXM2-32GB; decode 157 to 175 tok/s for one code request at 128K tokens of context across the two benches of 2026-11-19 (a decode figure is the generated text's), about 93 on legal and 80 to 86 on prose; prefill 4,670 tok/s on a 128K code prompt, 4,518 at 256K; three code requests together 360 to 392 tok/s summed; KV cache: 524K tokens of context per request, four slots](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-12x-amplify.svg)](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4)
+[![Volta 12X AmPLIfy: 12x V100-SXM2-32GB; decode 157 to 175 tok/s for one code request at 128K tokens of context across the two benches of 2026-11-19 (a decode figure is the generated text's), about 93 on legal and 80 to 86 on prose; prefill 4,670 tok/s on a 128K code prompt, 4,518 at 256K; three code requests together 360 to 392 tok/s summed; KV cache: 524K tokens of context per request, four slots](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-12x-amplify.svg)](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4)
 
 [![Volta Max uPLIft: 8x V100-SXM2-32GB; at 128K context: decode 148 tok/s on code, 146 on JSON, 79 on legal text, 77 on prose; prefill 2,727 to 3,145 tok/s, first token after 43.8 s; three requests together 176 tok/s, same tokens as each alone; KV cache: 524K tokens of context per request, two slots, a follow-up resumes in 0.69 s](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-max-uplift.svg)](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4)
 
@@ -142,7 +142,7 @@ smaller**, and decode is limited by the read. v100-skinny's NVFP4 kernel reaches
 ceiling at one row (UPSTREAM). So "NVFP4 cannot help on a V100" is wrong, and so is "fewer bits are always
 faster": unpacking costs instructions per weight, not per bit. Our 2-bit expert kernels read at only 290 to 415
 GB/s because they were limited by instructions issued, not by memory (MEASURED,
-[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#hardware)).
+[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#speed)).
 
 **The comparison that surprised us.** One V100 has 3.3 times the memory bandwidth of a whole DGX Spark (900
 against 273 GB/s, both published). The Spark has the modern instructions; the old card has the wider road. For a
@@ -246,9 +246,9 @@ row.
 
 MEASURED 2026-11-17 and early 2026-11-18 on a twelve-V100 server, 150 W per card unless the row says 200 W, clock
 ceiling 1,477 MHz; the last row on 2026-11-19 at 175 W and a 1,452 MHz ceiling, the day's two benches
-([source](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4#measured)).
+([source](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/legacy-1017.md#first-release-2026-11-18-commit-2e291f3-what-it-held)).
 
-**Update 2026-11-24.** The tables below are the record as of 2026-11-19. That evening (window x2) the owner had everything built switched on, the conversation store included, and the server has served with it since. It serves `PP3KIT11-over-cut` from 2026-11-24 with twenty adopted lines: the eleven switches below plus the store, the lean stage hand-off, padding-free expert records, the mHC kernel and their settings. The repository's [fifth release](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4#readme) gives what serves now, its measured speeds and the levers closed since.
+**Update 2026-11-24.** The tables below are the record as of 2026-11-19. That evening (window x2) the owner had everything built switched on, the conversation store included, and the server has served with it since. It serves `PP3KIT11-over-cut` from 2026-11-24 with twenty adopted lines: the eleven switches below plus the store, the lean stage hand-off, padding-free expert records, the mHC kernel and their settings. The repository's [fifth release](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/legacy-1017.md) gives what serves now, its measured speeds and the levers closed since.
 
 | Change | Gave | Cost | Answers |
 |---|---|---|---|
@@ -452,7 +452,7 @@ agent from skipping the steps above.
 
 **The builds** ([numbers](builds.md)):
 
-- [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4): twelve cards, every routed expert at NVFP4 precision on the cards.
+- [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4): twelve cards, every routed expert at NVFP4 precision on the cards.
 - [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4): eight cards, the most-used experts at NVFP4 precision. [Hugging Face package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4).
 - [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4): eight cards, compressed experts, all on the cards.
 - [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100): eight cards, every expert at NVFP4 precision, the overflow in host RAM.

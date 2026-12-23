@@ -33,7 +33,7 @@ engines: the code of each build lives in that build's own repository, linked fro
 | Volta sPLIt | 8 | compressed (2-bit), all on the cards | [link](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4) |
 | Volta Max uPLIft | 8 | the most-used at NVIDIA's NVFP4 precision, all on the cards | [link](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) |
 | Volta Full NVFP4 | 8 | all at NVFP4 precision, the overflow in host RAM | [link](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100) |
-| Volta 12X AmPLIfy | 12 | all at NVFP4 precision, all on the cards | [link](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4) |
+| Volta 12X AmPLIfy | 12 | all at NVFP4 precision, all on the cards | [link](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) |
 
 ## How to read the numbers
 

@@ -12,9 +12,9 @@ request hold a long context.
 
 ## Volta 12X AmPLIfy
 
-[![Volta 12X AmPLIfy: 12x V100-SXM2-32GB; decode 157 to 175 tok/s for one code request at 128K tokens of context across the two benches of 2026-11-19 (a decode figure is the generated text's), about 93 on legal and 80 to 86 on prose; prefill 4,670 tok/s on a 128K code prompt, 4,518 at 256K; three code requests together 360 to 392 tok/s summed; KV cache: 524K tokens of context per request, four slots](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-12x-amplify.svg)](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4)
+[![Volta 12X AmPLIfy: 12x V100-SXM2-32GB; decode 157 to 175 tok/s for one code request at 128K tokens of context across the two benches of 2026-11-19 (a decode figure is the generated text's), about 93 on legal and 80 to 86 on prose; prefill 4,670 tok/s on a 128K code prompt, 4,518 at 256K; three code requests together 360 to 392 tok/s summed; KV cache: 524K tokens of context per request, four slots](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-12x-amplify.svg)](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4)
 
-Repository: <https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1017-NVFP4-12xV100-SXM2-PP3xTP4> ·
+Repository: <https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4> ·
 [its optimizations](optimizations/volta-12x-amplify.md)
 
 Every routed expert at NVIDIA's NVFP4 precision, all 15,360 in card memory. MEASURED 2026-11-19 (afternoon), the

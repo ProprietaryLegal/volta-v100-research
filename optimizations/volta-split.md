@@ -67,7 +67,7 @@ which holds every pair of every test. Nothing here was measured for this page.
 
 | Change | Gave | Source |
 |---|---|---|
-| Each PCIe switch on its own x16 root port (one switch card moved) | about 2 % on long-prompt first token, nothing on decode | [README, the progression table](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#the-progression-in-toks) |
+| Each PCIe switch on its own x16 root port (one switch card moved) | about 2 % on long-prompt first token, nothing on decode | [README, the progression table](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements.md#the-progression-in-toks) |
 | 200 W instead of 150 W per card | -0.06 ms per round: neutral. The cards run at 150 W | [docs/levers.md](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/levers.md#did-not-work) |
 
 ## Did not work

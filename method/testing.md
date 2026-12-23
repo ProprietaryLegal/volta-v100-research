@@ -160,7 +160,7 @@ cut): there is no identity to check, so the build is compared with a reference b
   sample size" does not mean equal.
 
 Published example with its limits stated:
-[Volta Max uPLIft, "Accuracy"](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#accuracy-how-close-to-nvfp4).
+[Volta Max uPLIft, "Gates"](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#gates).
 
 ## 8. What "identical" cannot mean on this engine
 

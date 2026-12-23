@@ -4,7 +4,8 @@
 Internal links: the target file must exist, and a #fragment must match a heading of the target
 (GitHub's heading-to-anchor rule) or an explicit <a id="..."> / <a name="...">.
 External links (http, https): listed and counted; with --external each is requested once and its
-status reported. A request that cannot be made is reported as INCONCLUSIVE, never as a pass.
+status reported. A #fragment on a GitHub README or Markdown file is checked against that file's headings too: GitHub
+answers 200 for a heading that no longer exists. A request that cannot be made is reported as INCONCLUSIVE, never as a pass.
 
 Usage:  python3 tools/check_links.py [--external] [ROOT]
 Exit:   0 = every internal link resolves (and, with --external, every external link answered 2xx/3xx)
@@ -14,7 +15,9 @@ Exit:   0 = every internal link resolves (and, with --external, every external l
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 LINK = re.compile(r"(?<!\!)\[(?:[^\]\[]|\[[^\]]*\])*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 IMAGE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
@@ -23,6 +26,7 @@ HTML_REF = re.compile(r"""(?:href|src)=["']([^"']+)["']""")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 ANCHOR = re.compile(r"""<a\s+(?:id|name)=["']([^"']+)["']""")
 FENCE = re.compile(r"^\s*(```|~~~)")
+GITHUB = re.compile(r"https://github\.com/(?P<repo>[^/#]+/[^/#]+)(?:/blob/(?P<path>[^#]+\.md))?#(?P<frag>.+)$")
 SPACED = re.compile(r"\]\(((?!https?://)[^)\s\"]+(?:\s+[^)\s\"]+)+)\)")
 
 
@@ -37,22 +41,41 @@ def slug(text):
     return text.replace(" ", "-")
 
 
-def read_lines(path):
-    """Lines of a Markdown file with fenced code blocks blanked (links inside code are not links)."""
+def blank_fences(lines):
+    """The lines with fenced code blocks blanked (links and headings inside code do not count)."""
     out, fenced = [], False
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            if FENCE.match(line):
-                fenced = not fenced
-                out.append("")
-                continue
-            out.append("" if fenced else line.rstrip("\n"))
+    for line in lines:
+        if FENCE.match(line):
+            fenced = not fenced
+            out.append("")
+            continue
+        out.append("" if fenced else line.rstrip("\n"))
     return out
 
 
-def anchors_of(path):
+def read_lines(path):
+    with open(path, encoding="utf-8") as f:
+        return blank_fences(f)
+
+
+def github_markdown(url):
+    """(raw address, fragment) of a link to a heading of a GitHub README or .md file; None for any other link."""
+    m = GITHUB.match(url)
+    if not m or re.fullmatch(r"L\d+(-L\d+)?|readme", m.group("frag")):
+        return None
+    path = m.group("path") or "HEAD/README.md"
+    return f"https://raw.githubusercontent.com/{m.group('repo')}/{path}", m.group("frag")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, method="GET", headers={"User-Agent": "Mozilla/5.0 (link checker)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status, r.read()
+
+
+def anchors_of(lines):
     seen, found = {}, set()
-    for line in read_lines(path):
+    for line in lines:
         m = HEADING.match(line)
         if m:
             s = slug(m.group(2))
@@ -109,27 +132,37 @@ def main():
                     continue
                 if frag and dest.endswith(".md"):
                     if dest not in anchor_cache:
-                        anchor_cache[dest] = anchors_of(dest)
+                        anchor_cache[dest] = anchors_of(read_lines(dest))
                     if frag not in anchor_cache[dest]:
                         broken.append(f"{rel}:{num}: no such heading #{frag} in {os.path.relpath(dest, root)}")
 
     inconclusive = []
     if external:
-        for url, where in sorted(ext.items()):
-            req = urllib.request.Request(url.split("#")[0], method="GET",
-                                         headers={"User-Agent": "Mozilla/5.0 (link checker)"})
+        def request(url):
+            """What one link answered: (status, body), or the network error that kept it from being decided."""
+            heading = github_markdown(url)
             try:
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    code = r.status
+                return fetch(heading[0] if heading else url.split("#")[0])
             except urllib.error.HTTPError as e:
-                code = e.code
-            except Exception as e:  # network failure: cannot decide
-                inconclusive.append(f"{where}: INCONCLUSIVE ({type(e).__name__}): {url}")
+                return e.code, b""
+            except OSError as e:
+                return e
+
+        urls = sorted(ext)
+        with ThreadPoolExecutor(max_workers=12) as pool:
+            answers = list(pool.map(request, urls))
+        for url, answer in zip(urls, answers):
+            where, heading = ext[url], github_markdown(url)
+            if isinstance(answer, OSError):  # network failure: cannot decide
+                inconclusive.append(f"{where}: INCONCLUSIVE ({type(answer).__name__}): {url}")
                 continue
+            code, body = answer
             if code in (401, 403, 429):
                 inconclusive.append(f"{where}: INCONCLUSIVE (HTTP {code}, the site refuses automated requests): {url}")
             elif code >= 400:
                 broken.append(f"{where}: HTTP {code}: {url}")
+            elif heading and heading[1] not in anchors_of(blank_fences(body.decode("utf-8").splitlines())):
+                broken.append(f"{where}: no such heading: {url}")
 
     for b in broken:
         print("BROKEN  " + b)

@@ -85,7 +85,7 @@ Tokens per second depends on the text more than on any lever here. On the same e
 | Legal writing | about 1.6 | about 2.6 | 118 tok/s |
 | Prose, chat | 1.1 to 1.2 | about 2.1 | 89 to 95 tok/s |
 
-Source: [Volta sPLIt, "Why the kinds differ"](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#why-the-kinds-differ).
+Source: [Volta sPLIt, "Speed"](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#speed).
 If your work is prose, the drafter is where the next gain is, and three attempts to tune it lost
 ([what did not work](../optimizations/what-did-not-work.md#3-the-round-got-shorter-and-the-tokens-got-fewer)).
 Coupling the drafter's random draws to the verifier's did win at temperatures above 0: +14 % tok/s.
