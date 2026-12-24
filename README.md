@@ -8,7 +8,7 @@ Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal
 
 ## What works today
 
-As of 2026-12-23. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
+As of 2026-12-24. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
 build's own page.
 
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
@@ -17,7 +17,7 @@ build's own page.
 | **8** (two boards) | [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4) | DeepSeek-V4.1-Flash-1017, experts at about 2 bits | after 128K: 183 tok/s code, 111 legal text | 128K: 2,200 tok/s, first token after 59 s | **Yes, built from source.** Public weights and 59 patches in order; one chat at a time |
 | **8** | [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) | 1017, the most-used experts at NVIDIA's 4-bit NVFP4 | after 128K: 148 tok/s code, 79 legal text | 128K: 2,727 to 3,145 tok/s, first token after 43.8 s | **Yes, built from source.** The Volta sPLIt engine, this repository's patches and one 556 GB package; 181 GB of host memory beyond the model's lookup tables |
 | **8** | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (new, 2026-12-21) | DeepSeek-V4.1-Flash-1214, every expert at 2.8 bits (EXL3) | after 1K: 150 tok/s; after 128K: 140 | 131K: 4,546 tok/s, first token after 28.8 s (observed; its own rule left this one unproven) | **Not yet.** Its kernels, packer and loader are public; some engine modules it needs are not |
-| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-20) | 1214, every expert at NVFP4 | after 128K: 214 tok/s code, 112 prose | 128K: 8,220 tok/s, first token after 15.9 s | **Not as published.** Its engine files and kernel sources are public; the weight converters and the conversation store are not |
+| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Not as published.** Its engine files and kernel sources are public; the weight converters and the conversation store are not |
 
 Each row has its own model, date, text and power settings ([builds.md](builds.md)), so the rows are not a ranking.
 *tok/s* is tokens per second; a token is about three quarters of a word. *Experts* are the parts of the model that take

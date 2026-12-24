@@ -111,6 +111,16 @@ card with clocks capped a little under the hardware maximum of 1,530 MHz. Two fi
 than power caps on these cards", and decode does not care about the power cap (200 W in place of 150 W measured
 neutral on eight cards and under 2 % on twelve), while prompt reading does (+13.7 % on twelve cards).
 
+### The memory clock, and the air it needs
+
+The HBM2 memory can be raised from its stock 877.5 MHz to 1,053 MHz with
+[FBR-RAM-Downloader](https://github.com/FBR-ROM/FBR-RAM-Downloader) (MIT; read the source before you run it as root). Our boot unit, tests, audit and results, the failed card included: [v100-memory-clock](https://github.com/ProprietaryLegal/v100-memory-clock). One card
+read its memory 19.7 % faster. It is not free: of three boards here one failed at once (a double-bit error, a retired page
+and a reboot), and one was stopped at 80 C after 231 seconds. That second board passed 600 seconds with its hottest card at
+56 C once every fan in the case blew the same way.
+Today two boards run at 1,053 MHz. One card of the third did not hold a raised clock, so that board runs at stock.
+Check answers and error counts, not only temperature, and expect to lose a card's page.
+
 ## How to build it
 
 In the founder's words: "Setting it up was almost plug and play, even on windows, and for certain on linux"
@@ -226,6 +236,7 @@ and the builds' pages:
 | **A slower boot after a memory change** | "Adding RAM changed how the BIOS lays out memory, and one boot that day read prompts 40 to 55 % slower with identical output." | Not explained. "Every boot now gets a 10 second speed probe before I trust it." |
 | **A transfer that hangs** | On the host with 1 TB of RAM, a direct transfer between two cards behind one PCIe host bridge hangs | The two pipeline stages pair their cards across bridges ([source](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#fourth-release-2026-11-13-commit-17f62d3-what-changed)) |
 | **Copies that lose words without an error** | On the twelve-card server (December 2026), direct copies between cards behind two different PCIe root ports lost about 1 % of the words, and nothing reported it. With PCIe ACS redirect set above the cards, such copies hang instead | ACS redirect cleared, and `NCCL_P2P_LEVEL=PXB`, which keeps direct copies inside one switch and sends the rest through host memory. Compare a full message in both directions on your own host before you trust it ([source](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4#what-it-needs)) |
+| **Host memory is a narrow door for writes** | On the twelve-card server (EPYC, PCIe 4.0 x16 to a switch with four cards behind it) one card writes into host memory at 6.6 GB/s and four together at 6.2; four together *read* at 26.5. The cause is not proven | Send as little as possible through host memory, and do not plan four times one card's rate |
 | **Supplies tripping under load** | In October 2026, with twelve cards on the supplies and circuits then available, power supplies tripped under full load | A standing rule until the wiring changed: full load on no more than eight cards at once, and at most two requests per board; raised to three after other equipment was moved off the circuit |
 | **All twelve cards dropping off the bus** | Under load in October 2026 | Lower caps: 190 W per card and a 1,395 MHz clock cap, later 175 W, then 150 W |
 | **A failed power strip** | It dropped the host | Replaced. Power strips are part of the build |

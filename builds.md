@@ -18,19 +18,24 @@ conversation's memory (its KV cache) on the cards, so that the next turn reads o
 Repository: <https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4> ·
 [its optimizations](optimizations/volta-12x-amplify.md)
 
-DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-20: 185 W per
-card, no clock ceiling, memory clock 1,053 MHz on the middle stage's four cards and the stock 877.5 MHz on the other
-eight, greedy, thinking off, prompts read cold, 1,024 tokens out, **one run per cell**.
+DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-24: 185 W a card, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
+greedy, thinking off, prompts read cold, 1,024 tokens out, **one run per cell**.
 
 ![Writing and reading speed of one request by prompt length, code and prose, on Volta 12X AmPLIfy](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-light.svg)
+
+![Reading and writing speed of one chat by prompt length, before and after the release of 2026-12-24](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-change-light.svg)
+
+![What one to four chats write together at 128K tokens each, before and after the release of 2026-12-24](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-chats-light.svg)
 
 | What | Figures |
 |---|---|
 | **Hardware** | 12x V100-SXM2-32GB on three NVLink boards; three pipeline stages of four tensor-parallel cards (layers 0-13, 14-27, 28-39) |
-| **Speed, one request** | Writing, code / prose: 207.2 / 104.8 tok/s after a 1K prompt, 218.8 / 102.2 after 32K, 213.7 / 112.4 after 128K, 188.2 / 106.3 after 256K. Reading: 8,220 tok/s at 128K (first token after 15.9 to 16.0 s), 7,838 at 256K (33.4 to 33.6 s) |
-| **Several requests together** | 32K tokens each, released together, each request's own writing rate summed: code 422 tok/s for two, 500 for three, 497 for four; prose 200 / 240 / 239. A pipeline step carries one request, so the sum stops growing at the number of stages. Eight at 64K each: 529 code, 239 prose, the first tokens after 60 to 62 s |
-| **Context and KV cache** | 524,288 tokens per request, eight slots |
-| **Accuracy** | It repeats its own seven long reference answers token for token. No benchmark set has been run on 1214: **quality not established** |
+| **Speed, one request** | Writing, code / prose: 273.5 / 146.0 tok/s after a 1K prompt, 283.7 / 141.5 after 32K, 286.8 / 154.9 after 128K, 252.0 / 147.7 after 256K. Reading: 9,715 tok/s at 128K (first token after 13.5 s), 9,442 at 256K (27.8 s) |
+| **A follow-up in a long chat** | On a chat of 131,072 tokens: first word after 0.52 s for 1,024 new tokens, 1.00 s for 4,096 |
+| **Several requests together** | 32K tokens each, released together, each request's own writing rate summed: code 508 tok/s for two, 660 for three, 709 for four; prose 264 / 347 / 353. A pipeline step carries one request, so the sum stops growing at the number of stages. Eight: 704 tok/s code and 392 prose at 1K (last first token after 3 to 4 s); 398 prose at 8K; 410 prose at 32K. With code at 8K and 32K the first of the eight had finished before the last began to write, so there is no sum. |
+| **A long read beside chats that write** | 128,000 tokens read beside one / two / three writers in 15.8 / 18.6 / 21.3 s, longest pause of a writer 0.09 to 0.12 s; with the read not cut into parts 22.5 / 23.6 / 24.2 s and 1.00 to 1.09 s |
+| **Context and KV cache** | 524,288 tokens per request, eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,593 of the 31,998 MiB we allow it, at 75 C at most. |
+| **Accuracy** | It repeats its own seven long reference answers token for token. No benchmark set for answer quality has been run on 1214: **quality not established** |
 | **Can you start it?** | Not from the public files alone. The kit, its kernels' sources and the settings are public; the tools that convert the weights and the conversation store's modules are not ([its list](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/NOT-YET-PUBLISHED.md)) |
 
 **Before December** this build served 1017 (first release 2026-11-18). Its November figures, benchmark scores (92.7 on

@@ -14,7 +14,7 @@ as plainly as the wins.*
 | **8** (two boards) | [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4) | DeepSeek-V4.1-Flash-1017, experts at about 2 bits | after 128K: 183 tok/s code, 111 legal text | 128K: 2,200 tok/s, first token after 59 s | **Yes, built from source.** Public weights and 59 patches in order; one chat at a time |
 | **8** | [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) | 1017, the most-used experts at NVIDIA's 4-bit NVFP4 | after 128K: 148 tok/s code, 79 legal text | 128K: 2,727 to 3,145 tok/s, first token after 43.8 s | **Yes, built from source.** The Volta sPLIt engine, this repository's patches and one 556 GB package; 181 GB of host memory beyond the model's lookup tables |
 | **8** | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (new, 2026-12-21) | DeepSeek-V4.1-Flash-1214, every expert at 2.8 bits (EXL3) | after 1K: 150 tok/s; after 128K: 140 | 131K: 4,546 tok/s, first token after 28.8 s (observed; its own rule left this one unproven) | **Not yet.** Its kernels, packer and loader are public; some engine modules it needs are not |
-| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-20) | 1214, every expert at NVFP4 | after 128K: 214 tok/s code, 112 prose | 128K: 8,220 tok/s, first token after 15.9 s | **Not as published.** Its engine files and kernel sources are public; the weight converters and the conversation store are not |
+| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Not as published.** Its engine files and kernel sources are public; the weight converters and the conversation store are not |
 
 Each row has its own model, date, text and power settings ([builds.md](builds.md)), so the rows are not a ranking.
 *tok/s* is tokens per second; a token is about three quarters of a word. *Experts* are the parts of the model that take
@@ -49,8 +49,8 @@ about $2,400 used when we bought ours ([part 8](#part-8-the-hardware-what-it-cos
 is what we learned from running DeepSeek-V4.1-Flash, a 40-layer mixture-of-experts model, on eight and then twelve of
 them since October 2026, after months of serving smaller models on the same hardware:
 
-- **It works, and it is fast enough to use.** On twelve cards, MEASURED 2026-12-20 (one run per cell): after a 128K-token
-  prompt, 214 tok/s writing code and 112 writing prose, the prompt read in 16 seconds
+- **It works, and it is fast enough to use.** On twelve cards, MEASURED 2026-12-24 (one run per cell): after a 128K-token
+  prompt, 287 tok/s writing code and 155 writing prose, the prompt read in 13.5 seconds
   ([Volta 12X AmPLIfy](builds.md#volta-12x-amplify)). On eight cards, with a build you can put together from public files,
   MEASURED 2026-11-05: 183 tok/s writing code and 111 writing legal text after 128K tokens, the prompt read in 59 seconds
   ([Volta sPLIt](builds.md#volta-split)).
@@ -199,7 +199,11 @@ tokens were almost tied; gated), *rounding* (a different but equally valid round
 Serves DeepSeek-V4.1-Flash-1214 since 2026-12-17. The December work was kernels for the exact shape of a writing step (six
 rows: one token and five drafts), and row work in prompt reading split across the four cards of a board instead of being
 done four times. Between the benches of 2026-12-17 and 2026-12-20 one request wrote 5.9 to 8.2 % faster and read long
-prompts 8.8 to 11.8 % faster; power and memory clock changed too, and the run does not separate the causes.
+prompts 8.8 to 11.8 % faster; power and memory clock changed too, and the run does not separate the causes. A second round of
+work on 2026-12-23 went over every kernel and every hand-off again: in a test with the same cards, power and clocks the wait for
+a follow-up's first word in a long chat changed by -31.3 % (1,024 new tokens) and -29.2 % (4,096), and the energy
+of the same requests by -23.7 %
+([what was done](optimizations/volta-12x-amplify.md#23-december-2026-every-kernel-and-every-hand-off-again)).
 
 The rows below are the November record on 1017, where each change was tested alone. MEASURED 2026-11-17 to 2026-11-19 at
 150 to 200 W per card ([source](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/legacy-1017.md)).
@@ -439,7 +443,7 @@ expert at the precision of NVIDIA's NVFP4 pack. The data stays in the room.
 | **Heat** | The same kilowatt leaves as heat: "they draw power. And throw off a lot of heat so they need their own room" ([comment](https://www.reddit.com/r/LocalAIServers/comments/1xouorj/8x_v100sxm232gb_in_late_2026_doing_real_work/19s7ixfgfphya/)) |
 | **Cooling and noise** | The modules have no fans. "V100s work, but are less practical in that they require active cooling and a good bit more power" ([comment](https://www.reddit.com/r/LocalLLM/comments/1xoujte/crazy_ai_lawyer_deepseekv41flash_on_eight_2018/19s76vjl79ajo/)). A blower or a server chassis does it; neither is quiet, and we have no noise measurement to give you ([cooling options](hardware.md#cooling-options)) |
 | **Age and the used market** | 2018 cards, bought used, at prices that more than doubled in 2026. "One GPU board's power connection had a burn mark. That board came out of the box. Check your connectors, people." Two host resets under load before the clocks were capped; a later run of faults that was probably one bad power supply ([what goes wrong](hardware.md#what-goes-wrong)) |
-| **No FP8 or FP4 tensor cores** | Every low-bit format is unpacked in software ([part 2](#part-2-how-it-compares-with-newer-chips)). Prompt reading suffers most: 2,200 tok/s on our first eight-card build, 8,220 on twelve cards after a month of kernels. On a 27B model, v100-skinny measured prompt reading about four times slower on four V100s than on one RTX 5090, at equal decode speed (UPSTREAM) |
+| **No FP8 or FP4 tensor cores** | Every low-bit format is unpacked in software ([part 2](#part-2-how-it-compares-with-newer-chips)). Prompt reading suffers most: 9,715 on twelve cards, after two months of kernels. On a 27B model, v100-skinny measured prompt reading about four times slower on four V100s than on one RTX 5090, at equal decode speed (UPSTREAM) |
 | **PCIe and NVLink topology** | NVLink only inside a board of four. "v100s are stuck at pcie3. 4 card board max out at x8" ([comment](https://www.reddit.com/r/homelab/comments/1xoumr9/lawyers_v100_homelab_update_two_4card_sxm2_nvlink/19s73lsd7uchs/)). Everything larger is pipeline stages over PCIe, and the layout rules of [part 3](#part-3-how-it-was-made-to-work-under-1cat-vllm) are not optional |
 | **Host memory matters too** | "One memory channel threw four uncorrected ECC errors, three of them while loading the model". The cure was a lower memory speed. The model's lookup tables alone want 110 GB of RAM, resident |
 | **Driver and CUDA support are ending** | "NVIDIA R580, the last driver branch that still supports Volta. These cards are on borrowed time software-wise and I've made peace with that." CUDA 13.0 removed Volta from its compiler; PyTorch keeps it only in CUDA 12.6 builds ([announcement](https://dev-discuss.pytorch.org/t/dropping-volta-support-from-cuda-12-8-binaries-for-release-2-11/3290)); upstream vLLM dropped it. You will pin versions and live on a fork |

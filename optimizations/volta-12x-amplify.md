@@ -12,7 +12,7 @@ November record on DeepSeek-V4.1-Flash-1017, kept because each row was tested al
 ## December 2026: what changed for 1214
 
 Source: the [README of kit 23](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/kit/PP3KIT23-over-cut/README.md),
-the engine files that serve now. Every switch defaults off and keeps the order of additions of the path it replaces; with
+the engine files that serve. Every switch defaults off and keeps the order of additions of the path it replaces; with
 all of them on, 1214 repeats its seven reference answers token for token.
 
 | Group | What it is |
@@ -23,7 +23,7 @@ all of them on, 1214 repeats its seven reference answers token for token.
 | **Next tile loaded during the current multiply** (`SCORE6`, `EXPERT_W2_K80`) | Volta's stand-in for the asynchronous copies of newer cards |
 | **Shared memory laid out against bank conflicts** (`QB6_XOR`, `WOB6_XOR`, `ATTN_BANKS`) | Neighbouring threads store to different banks |
 | **Replicated row work split across the four cards** (`HC_ROWS`, `GATE_ROWS`, `QKV_ROWS`, `C2_ROWS`) | In prompt reading, each card does a quarter of the rows and the results are gathered |
-| **Slots and memory** | Eight slots; key-value arrays that grow inside fixed address ranges, and lend their unused space to prompt reading |
+| **Slots and memory** | Eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,593 of the 31,998 MiB we allow it, at 75 C at most. Key-value arrays that grow inside fixed address ranges, and lend their unused space to prompt reading |
 
 **What it gave.** Between the benches of 2026-12-17 and 2026-12-20 one request wrote 5.9 to 8.2 % faster and read prompts
 of 32K and more 8.8 to 11.8 % faster. The last twelve switches, a higher memory clock on the middle stage and a lower power
@@ -31,6 +31,46 @@ limit all changed between the two, and the run does not separate them.
 
 **What lost.** Sending each rank's four hand-off fields in one gather (`PP_GATHER6`) gained 1.08 %, under the 1.8 % line,
 and stays off.
+
+## 23 December 2026: every kernel and every hand-off again
+
+Source: the [README of the kit](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/kit/PP3KIT23-over-cut/README.md#the-third-re-cut),
+"The third re-cut". Three questions were asked of the whole engine: which rows are computed that nobody reads, which launches
+can become one, and what does a copy between cards take from the work beside it.
+
+**What it gave**, in the whole server with the same cards, power and clocks (23 and 24 December, one start of each kit): a follow-up on a
+chat of 131,072 tokens starts after 0.52 s and not 0.76 (1,024 new tokens) and after 1.00 s and not
+1.41 (4,096). Energy for the same requests: -23.7 %. By context and by number of chats: [builds.md](../builds.md#volta-12x-amplify).
+
+The parts, each MEASURED alone on the cards (185 W; a part's time is not the server's gain):
+
+| What | Before | After | Why it works |
+|---|---:|---:|---|
+| Drafter context of a 4,092-row prompt chunk (`DRAFT_CONTEXT_ROWS`) | 255.0 ms | 6.9 ms | The drafter reads only the rows just before its anchor. The rest was computed, on all four cards, and never read |
+| Four-card sum of a 4,092-row chunk (`ROWS_EXCHANGE`) | 0.62 to 0.64 ms | 0.38 to 0.40 ms | Each card needs a quarter of the rows next, so it gets a quarter. NCCL's own order of adding is learned from NCCL at start, so the bits are the same |
+| Prompt hand-off inside one PCIe switch: work lost by the receiving card (`PP_BULK`) | 10 to 13 ms | 0.4 to 0.9 ms | NCCL receives with a kernel, and that kernel shares the card with the next chunk. The copy engine does not. In the whole server a 128,000-token read took the same time (+0.6 %, band 1.8 %): the first board sets the pace and the receivers wait anyway. It serves because the cut reads below need it |
+| The same through host memory, across root ports | 39 to 43 ms | 0.5 to 1.2 ms | As above; the transfer itself takes as long as before |
+| Six-row hand-off there and back, one switch (`PP_HOP6`) | 255 us | 119 us | One launch a side; the receiving card passes each tile to its three neighbours |
+| Prompt index at 131,070 keys, one call (`INDEX_PUSH`) | 50.0 ms | 36.3 ms | Scores go to the card that picks from them, not to all four |
+| Rotating a layer's queries, 4,092 rows at 128K (`STEP_ROPE`) | 718 us | 106 us | The chip's sine takes a slow road from position 105,615 on. The angles are now computed once a step, not in every layer |
+| Norms of a layer (`NORM_ROWS`) | 442 us | 219 us | Each card normalizes its own quarter, before a gather that was there anyway |
+| A layer's attention for six rows in one launch (`ATTEND6`) | 21.4 us | 24.6 us | Slower alone on a card, and still 2.7 to 3.0 % off a whole decode round in the server, in both pairs. A kernel alone in a loop keeps its program and data in the caches: [the server decides](../method/kernel-building.md#step-7-only-the-end-to-end-ab-decides) |
+| A whole six-row layer with its dense projections in small programs (`SLIM6`) | 274 to 278 us | 254 to 255 us | A layer runs more code than an SM keeps, so every launch waited for its program. Same sums, 48 KB of code down to 13. [How it was found](../method/kernel-building.md#step-7-only-the-end-to-end-ab-decides) |
+| From a layer's experts to its next half, six rows (`SETTLE6`) | 21.0 us | 15.5 us | Three sums and a mix in one launch, kept in registers |
+| A whole six-row layer with both changes between its halves in one small program (`SLIM_SETTLE6`) | 326 us | 319 to 321 us | 24 KB of code in place of 80. In the server it gave more than the layer said: every writing cell 3.6 to 5.3 % faster |
+
+**A long read beside chats that write** (`READ_SLICES`). A prompt chunk used to pass a board in one piece, and every writer waited behind it. Now it is cut
+between layers into parts of about 30 ms, with a round for every writer in between. One switch, off and on in one server, a 128,000-token read, every answer the same:
+
+| Chats writing | Read, off | Read, on | Writers together, off | On | Longest pause, off | On |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 22.5 s | 15.8 s | 48 tok/s | 63 tok/s | 1.08 s | 0.12 s |
+| 2 | 23.6 s | 18.6 s | 148 tok/s | 174 tok/s | 1.09 s | 0.09 s |
+| 3 | 24.2 s | 21.3 s | 192 tok/s | 202 tok/s | 1.00 s | 0.09 s |
+
+What serves of these is in the kit's table. **What lost** is on [the list of failures](what-did-not-work.md): asking for the next weights ahead,
+walking a program's code ahead of its launch, a router fused with the shared expert, the shared expert started before the router, copy engines through host memory where a direct way exists, and a second
+process on a card without NVIDIA's MPS service.
 
 ## The November record (1017)
 

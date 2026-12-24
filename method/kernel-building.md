@@ -78,6 +78,12 @@ Three caveats, each measured the hard way:
    never goes idle between two steps ([below](#one-kernel-for-a-whole-step-what-kernelbench-adds)).
 3. **Then cut bytes.** Only now is a new weight kernel worth writing.
 
+4. **Judge a copy between cards by the work beside it.** NCCL moves data with a kernel, and that kernel shares the card with
+   whatever else runs. Copying 84 MB to a card in the same PCIe switch took 12.9 ms by copy engine and 14 by NCCL, hardly a
+   difference; but the receiving card lost under 1 ms of its own work instead of 10 to 13. Time the neighbour, not the copy.
+5. **Ask who reads the result.** The largest cut of any one step in December was work nobody read: a drafter
+   computing context for every prompt row when it can reach only the last few (255 ms a chunk, now 7).
+
 On the twelve-card build the same order held one level up: 3.78 ms of a 26.25 ms round was outside any kernel, and
 the largest prompt-reading gain was not releasing memory that the next chunk asked for again.
 
@@ -116,6 +122,14 @@ Consequences:
   ([announcement](https://dev-discuss.pytorch.org/t/dropping-volta-support-from-cuda-12-8-binaries-for-release-2-11/3290)).
   Triton officially supports compute capability 8.0 and later, so check every Triton kernel on the card and prefer
   CUDA C++ for hot paths.
+
+**Two traps of the chip itself**, both MEASURED on V100s in December 2026:
+
+- **Sine and cosine have a slow road.** From position 105,615 on, rotary angles take about three and a half times as long (201 against 718
+  microseconds for one layer's queries, 4,092 rows). Compute a step's angles once and let every layer read them.
+- **A waiting kernel can lock a shared card.** Two processes on one card under NVIDIA's MPS service, each waiting for a flag the other
+  raises: if the waiting launch fills the card (2,048 blocks of 256 threads, or 320 of 512), the flag is never raised. A limit of 97 % of
+  the threads a process (`CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`) cured it. It does not help a launch whose blocks wait for each other.
 
 ## Step 4. State the numerics contract first
 
@@ -166,6 +180,8 @@ after the system was found skipping the correctness check). So:
   scale skipped, every expert given the same number of rows, last call's weights. In KernelBench an all-zeros kernel
   passed two of the cases for one problem, because the allowed error was larger than the answer
   ([record](https://github.com/Infatoshi/kernelbench.com/blob/88f5d5b23c6d49b3b63c703442813c3c5ec6d44c/benchmarks/hard/DEVLOG.md#L105-L120)). State the tolerance as a share of the output's size.
+- **When a broken kernel passes, the test is what you fix.** A build of ours that added the four cards' parts in another order
+  passed 192 random cases, because ordinary numbers rarely show the order. A case in which two cards' parts cancel caught it.
 - **Compute the reference in a separate process**, from the same packed weights, and save it. A kernel's library can
   change a global setting that also changes the reference.
 
@@ -221,6 +237,27 @@ A microbenchmark is still how you choose between versions of a kernel. Make it w
 When a microbenchmark is all you can afford, write the rule for it first too. The last row above is that case: the
 rule said what one-card result would justify an eight-card window, the result did not, and the work was closed
 honestly instead of being "probably a small win".
+
+**The bench can have the sign wrong.** In December 2026 one launch for a whole layer's attention took 24.6 microseconds on a card by
+itself, against 21.4 for the launches it was meant to replace. In the server the same kernel made a decode round 2.7 to 3.0 %
+shorter, off / on / on / off, on two kinds of text, with every answer the same. A rule that dropped it at the bench would have been wrong.
+
+**Why: a kernel alone in a loop keeps its program and its data in the card's caches.** Replayed inside a whole layer on one card, the same kernel took 35.3
+microseconds against 41 to 42 for the launches it replaces. The four dense multiplies of a layer show the program's share by itself:
+
+| Four dense launches, six rows, one V100, timing only | us |
+|---|---:|
+| in a loop | 51.8 |
+| with 100 MB of other data read between them | 50.2 |
+| with four copies of the same programs in turn | 55.7 |
+| with both | 70.7 |
+| in a whole layer | 72.8 |
+
+A layer runs about 245 KB of programs, an SM keeps 128 KB, and the experts' reads empty the cache behind it. So **time a decode kernel inside a replay of its
+whole layer**, and count its program size as a cost. Walking the code once ahead of each launch brought the 20 microseconds back and cost 74.
+
+What worked was less code. The four dense multiplies were unrolled for speed; written as loops, three of them share one program, 48 KB became 13, and
+every sum kept its order. Alone in a loop the small programs are 4.4 microseconds a layer slower. In the whole layer they are 20 faster.
 
 ## What does not port from Ampere or Hopper
 

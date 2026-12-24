@@ -198,6 +198,11 @@ These are the most useful part of this page.
   warning about an unregistered switch. **Rule since: every pattern a check applies to a server's log is first run
   against a real log of that kind of boot, and a new change's new log lines go through every pattern before its
   first window.**
+- **A check counted lines, not workers.** Fourteen processes share one log. A progress bar has no line end, so one worker's line
+  stood behind it, the count read 11 of 12, and a sound server was stopped before its first request. Rule since: a check names
+  the workers that spoke; it does not count lines.
+- **A test arm was staged from a working folder.** The folder lacked a file added since, so the server loaded, the start check failed and
+  four minutes of all twelve cards gave no data. Rule since: an arm copies from a commit, never from a working folder.
 - **CPU tests that did not go through the real entry point.** Two engine changes passed their CPU tests and failed
   on their first boot, because the tests called the new function directly and the server reached it through a
   loader and a scheduler that the tests skipped. Rule since: a table lists which entry point reaches each changed
@@ -213,6 +218,9 @@ These are the most useful part of this page.
   near a server.
 - **A rule scaled from the wrong data.** A long-prompt limit was taken from short prompts and closed a good
   configuration for one window.
+- **A checking tool disturbed its neighbours.** NVIDIA's compute-sanitizer attached to one card while tests ran on others; soon after,
+  a sound-looking kernel on another card was stopped by its own check. The link is suspected, not proven. Rule since: a checker runs alone,
+  with nothing else on any card.
 - **A sum is not a rate.** "Four requests together: 306.6 tok/s" was the sum of the four requests' own rates. By
   wall clock the same run was 242.6 tok/s. Both are now stated.
 - **A profile overstated a cause.** A time budget attributed all of the host's allocation time per prompt chunk
