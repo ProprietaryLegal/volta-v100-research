@@ -53,7 +53,7 @@ prompt set, and a change can look like a win because the test text changed.
 The engine's own speed is the time of one verify round, decode only (first to last streamed token, divided by the
 rounds). Every decode change is decided on milliseconds per round. Prompt-reading changes are decided on time to
 first token at fixed prompt lengths.
-Source: [Volta sPLIt, docs/method.md](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/method.md).
+Source: [Volta sPLIt, docs/method.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/method.md).
 
 ## 3. A rule is written before its data
 

@@ -11,10 +11,11 @@ as plainly as the wins.*
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
-| **8** (two boards) | [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4) | DeepSeek-V4.1-Flash-1017, experts at about 2 bits | after 128K: 183 tok/s code, 111 legal text | 128K: 2,200 tok/s, first token after 59 s | **Yes, built from source.** Public weights and 59 patches in order; one chat at a time |
-| **8** | [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) | 1017, the most-used experts at NVIDIA's 4-bit NVFP4 | after 128K: 148 tok/s code, 79 legal text | 128K: 2,727 to 3,145 tok/s, first token after 43.8 s | **Yes, built from source.** The Volta sPLIt engine, this repository's patches and one 556 GB package; 181 GB of host memory beyond the model's lookup tables |
-| **8** | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (new, 2026-12-21) | DeepSeek-V4.1-Flash-1214, every expert at 2.8 bits (EXL3) | after 1K: 150 tok/s; after 128K: 140 | 131K: 4,546 tok/s, first token after 28.8 s (observed; its own rule left this one unproven) | **Not yet.** Its kernels, packer and loader are public; some engine modules it needs are not |
-| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Not as published.** Its engine files and kernel sources are public; the weight converters and the conversation store are not |
+| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-21) | DeepSeek-V4.1-Flash-1214, every expert at 2.8 bits (EXL3) | after 1K: 150 tok/s; after 128K: 140 | 131K: 4,546 tok/s, first token after 28.8 s (observed; its own rule left this one unproven) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 318 GB of weights, conversion, start |
+| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start |
+
+Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
+[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017), [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) and [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100). Their figures are in [builds.md](builds.md).
 
 Each row has its own model, date, text and power settings ([builds.md](builds.md)), so the rows are not a ranking.
 *tok/s* is tokens per second; a token is about three quarters of a word. *Experts* are the parts of the model that take
@@ -106,7 +107,7 @@ thousands of rows at once, plenty of arithmetic per byte, and tensor-core kernel
 **4. The cards are joined by two very different wires.** Four cards share an SXM2 board with an NVLink 2.0 mesh.
 Boards reach each other, and the host, only through PCIe Gen3. MEASURED on our machines: adding four cards'
 partial results takes 5.28 microseconds inside a board and 30.8 across two boards
-([source](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/levers.md#did-not-work));
+([source](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/levers.md#did-not-work));
 a card reads weights from host memory at 3.5 to 4.9 GB/s
 ([source](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100#what-did-not-work-or-is-not-yet-good)),
 about two hundred times slower than it reads its own.
@@ -142,7 +143,7 @@ smaller**, and decode is limited by the read. v100-skinny's NVFP4 kernel reaches
 ceiling at one row (UPSTREAM). So "NVFP4 cannot help on a V100" is wrong, and so is "fewer bits are always
 faster": unpacking costs instructions per weight, not per bit. Our 2-bit expert kernels read at only 290 to 415
 GB/s because they were limited by instructions issued, not by memory (MEASURED,
-[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#speed)).
+[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017#speed)).
 
 **The comparison that surprised us.** One V100 has 3.3 times the memory bandwidth of a whole DGX Spark (900
 against 273 GB/s, both published). The Spark has the modern instructions; the old card has the wider road. For a
@@ -177,7 +178,7 @@ for three.
 
 **What the port was.** #1277 serves this model on one board by keeping a third of the experts in host memory. On
 fresh text it then ran at 25 tok/s against 97 warm, because of the fetches (MEASURED on one of our boards,
-[source](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/four-card.md)).
+[source](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/four-card.md)).
 Putting the second half of the model on a second board means no expert is ever fetched. That is Volta sPLIt:
 99 tok/s on the day of the port, before any optimization.
 
@@ -480,7 +481,7 @@ agent from skipping the steps above.
 - [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4): twelve cards, 1214, every routed expert at NVFP4 precision on the cards.
 - [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4): eight cards, 1214, every routed expert at 2.8 bits on the cards.
 - [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4): eight cards, the most-used experts at NVFP4 precision. [Hugging Face package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4).
-- [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4): eight cards, compressed experts, all on the cards.
+- [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017): eight cards, compressed experts, all on the cards.
 - [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100): eight cards, every expert at NVFP4 precision, the overflow in host RAM.
 - Earlier: [deepseek-v4-flash-v100](https://github.com/ProprietaryLegal/deepseek-v4-flash-v100), [swift-1.5-v100](https://github.com/ProprietaryLegal/swift-1.5-v100), [deepseek-v4.1-v100](https://github.com/ProprietaryLegal/deepseek-v4.1-v100) (a mirror of Phil Tompkins' engine), [the V100 notes in pli-labs](https://github.com/ProprietaryLegal/pli-labs/tree/main/research/v100).
 - Sister work on two DGX Sparks, a different chip: [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload).

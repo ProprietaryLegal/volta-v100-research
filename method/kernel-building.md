@@ -316,7 +316,7 @@ code is copied.
   (see also [research/](../research/README.md)).
 - The same on twelve cards: [optimizations/volta-12x-amplify.md](../optimizations/volta-12x-amplify.md#where-the-time-goes).
 - The published kernels: the production patches of
-  [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/tree/main/engine/production)
+  [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017/engine/production)
   and the prompt-reading kernel source of
   [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/engine/kernels/prefill-rb4).
 - The kernels these builds stand on: [v100-skinny](https://github.com/dnv2003/v100-skinny) and the SM70 kernels of

@@ -36,7 +36,7 @@ greedy, thinking off, prompts read cold, 1,024 tokens out, **one run per cell**.
 | **A long read beside chats that write** | 128,000 tokens read beside one / two / three writers in 15.8 / 18.6 / 21.3 s, longest pause of a writer 0.09 to 0.12 s; with the read not cut into parts 22.5 / 23.6 / 24.2 s and 1.00 to 1.09 s |
 | **Context and KV cache** | 524,288 tokens per request, eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,593 of the 31,998 MiB we allow it, at 75 C at most. |
 | **Accuracy** | It repeats its own seven long reference answers token for token. No benchmark set for answer quality has been run on 1214: **quality not established** |
-| **Can you start it?** | Not from the public files alone. The kit, its kernels' sources and the settings are public; the tools that convert the weights and the conversation store's modules are not ([its list](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/NOT-YET-PUBLISHED.md)) |
+| **Can you start it?** | Yes, since 2026-12-25: the repository holds the whole engine, every kernel's source, the converters and the scripts, and `scripts/install.sh` does the rest ([RUNNING.md](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md)) |
 
 **Before December** this build served 1017 (first release 2026-11-18). Its November figures, benchmark scores (92.7 on
 HumanEval+, 97.0 on MATH-500, 86.4 on MMLU-Pro) and release history are in its
@@ -62,7 +62,7 @@ stock on the other four, public text, greedy.
 | **Several requests together** | Four prompts of about 128K with 200-token answers: all done in 122 s |
 | **Context and KV cache** | 524,288 tokens per request, four slots, all four filled at once in test |
 | **Accuracy** | No benchmark set has been run, and its quality against the original weights is **not established** |
-| **Can you start it?** | Not from the public files alone. The EXL3 kernels, the packer and the loader are public; it also needs engine modules that the twelve-card build withholds ([its list](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/NOT-YET-PUBLISHED.md)) |
+| **Can you start it?** | Yes, since 2026-12-25: the repository holds the whole engine, every kernel's source, the converters and the scripts, and `scripts/install.sh` does the rest. What of it was not run yet stands in its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md) |
 
 ## Volta Max uPLIft
 
@@ -82,14 +82,14 @@ unless the row gives another date.
 | **Speed** | At 128K of context: decode 147.9 tok/s on code, 145.5 on JSON, 79.1 on legal text, 76.9 on prose. Short sets: 117.7 tok/s general, 94.7 legal-style. Prefill 2,727 to 3,145 tok/s at 128K and 2,876 to 3,132 at 256K; first token after 43.8 s at 128K |
 | **Context and KV cache** | 524,288 tokens per request. A follow-up after a changed reply resumes from a snapshot: first token 0.69 s where a cold read takes 31.0 s at 100K tokens |
 | **Concurrency** | Two slots by default, one and three as options. Two requests together 158.7 tok/s in total; three together on three slots 176.2. Every request gave the same token ids as the same prompt alone |
-| **Can you start it?** | Yes, from source, by its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md): build the Volta sPLIt engine, apply five patches, download one 556 GB package |
+| **Can you start it?** | No. Superseded in December 2026 and kept as a record; it needs the Volta sPLIt engine, whose repository alone does not make a running server |
 | **Accuracy** | First release (one slot, native prompt reading), 2026-11-11, rules fixed before any capture: the same next token as NVIDIA's NVFP4 pack on 95.1 % of compared tokens; KL divergence from it 0.079 nats; 83.6 % on 513 MMLU questions. The default since 2026-11-12 (two slots, fast prompt reading): **quality not established** |
 
 ## Volta sPLIt
 
-[![Volta sPLIt: 8x V100-SXM2-32GB; at 128K context: decode 183 tok/s on code, 197 on JSON, 111 on legal text, 91 on prose; prefill 2,200 tok/s, first token after 59 s; one request at a time; KV cache: 524K tokens of context per request](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-split.svg)](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4)
+[![Volta sPLIt: 8x V100-SXM2-32GB; at 128K context: decode 183 tok/s on code, 197 on JSON, 111 on legal text, 91 on prose; prefill 2,200 tok/s, first token after 59 s; one request at a time; KV cache: 524K tokens of context per request](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-split.svg)](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017)
 
-Repository: <https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4> ·
+Repository: <https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017> ·
 [Hugging Face card](https://huggingface.co/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-GGUF) ·
 [its optimizations](optimizations/volta-split.md)
 
@@ -103,7 +103,7 @@ build, one request at a time, thinking off, greedy, 150 W per card, clock ceilin
 | **Speed** | At 128K of context: decode 182.8 tok/s on code, 196.5 on JSON, 110.9 on legal text, 91.1 on prose. At 1K: 215.0 on code, 117.6 on legal text. Prefill 2,198 to 2,220 tok/s at 128K; first token after 59.2 s at 128K, 17.2 s at 32K |
 | **Context and KV cache** | 524,288 tokens per request; KV pool 2,076,870 tokens. Needles found at about 450K and 498K tokens: 6 of 6 in 4 of 4 runs |
 | **Concurrency** | One request at a time. Three chat slots (since 2026-11-11) keep three chats' caches: a return to a chat reaches its first token in 0.57 to 0.88 s where a re-read took 20.6 to 49.2 s |
-| **Can you start it?** | Yes, from source, by its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md): 59 patches on a pinned 1Cat-vLLM commit, public weights. The published engine serves one slot; the change behind the three slots above is not published |
+| **Can you start it?** | No. Superseded in December 2026 by Volta 8X AmPLIfy and kept as a record on the [branch volta-split-1017](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017) of that repository |
 | **Accuracy** | LegalBench 0.716 balanced accuracy (22 tasks); MMLU-Pro 79.9 % (700 items); HumanEval+ 89.6 %. The same next token as the original model 89.0 % of the time on a general panel, 92.5 % on a legal panel |
 
 ## Volta Full NVFP4
@@ -131,7 +131,7 @@ ceiling 1,522 MHz.
 | Repository | What it is |
 |---|---|
 | [deepseek-v4-flash-v100](https://github.com/ProprietaryLegal/deepseek-v4-flash-v100) | DeepSeek-V4-Flash on eight V100s with llama.cpp (July 2026): 12.2 tok/s generation, 209 tok/s prefill at 8K (MEASURED, 245 W per card); the root cause and fix of a silent quantized-KV corruption; and the interim DeepSeek-V4.1 results of 2026-11-01 on the EXL3 engine |
-| [Volta sPLIt, `previous-build/`](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/tree/main/previous-build) | The first DeepSeek-V4.1 build on eight cards, on Phil Tompkins' EXL3 engine (2026-11-01): 42 to 46 tok/s decode by its own method |
+| [Volta sPLIt, `previous-build/`](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017/previous-build) | The first DeepSeek-V4.1 build on eight cards, on Phil Tompkins' EXL3 engine (2026-11-01): 42 to 46 tok/s decode by its own method |
 | [deepseek-v4.1-v100](https://github.com/ProprietaryLegal/deepseek-v4.1-v100) | A fork of [philbert440's engine snapshot](https://github.com/philbert440/deepseek-v4.1-v100). Phil Tompkins' work |
 | GLM-5.3-Flash NVFP4 on eight V100s with 1Cat-vLLM (September 2026; no repository of its own) | The first fast large-model build on these boards: about 49 tok/s without a drafter, 78.8 to 113.8 tok/s with the DFlash2 drafter on short prompts, 204,800 tokens of context (MEASURED; [earlier builds](optimizations/earlier-builds.md#glm-53-flash-nvfp4-on-eight-v100s-with-1cat-vllm-september-2026)) |
 | **[swift-1.5-v100](https://github.com/ProprietaryLegal/swift-1.5-v100)** (start here with one board) | Swift 1.5 (a 27B model) on four V100s with the stock 1Cat-vLLM wheel: 247.7 tok/s decode at a 12K prompt, 203.5 at 96K, where the first token takes 41.6 s (MEASURED, 180 W, 1,477 MHz) |

@@ -85,7 +85,7 @@ memory channel threw uncorrected ECC errors at DDR4-3200 until the speed was low
   on each, every switch card in its own x16 slot. What that is worth, measured on the eight-card build: moving one
   switch card so that every switch had its own x16 slot gave about 2 % on long-prompt first token and nothing on
   decode
-  ([source](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements.md#the-pcie-switch-move-2026-11-03)).
+  ([source](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/measurements.md#the-pcie-switch-move-2026-11-03)).
 - **Twelve cards:** the board list three times. On the twelve-card server two boards sit behind one **PLX88096**
   (PCIe 4.0) switch card, x16 to ten SlimSAS ports, about $530
   ([listing](https://www.ebay.com/itm/820323407368) · [search](https://www.ebay.com/sch/i.html?_nkw=PLX88096+PCIe+4.0+x16+SlimSAS+SFF-8654+Switch+Adapter)); the
@@ -178,7 +178,7 @@ Uncapped clocks caused host resets under load ([what goes wrong](#what-goes-wron
 fork of vLLM with kernels for these cards. These repositories give the patches,
 weights, configuration and start command in their "Running it" section:
 
-- [Volta sPLIt, eight cards](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4#running-it)
+- [Volta sPLIt, eight cards](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017#running-it)
 - [Volta Max uPLIft, eight cards](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#running-it)
 - [Swift 1.5, one board](https://github.com/ProprietaryLegal/swift-1.5-v100#install): an unmodified 1Cat-vLLM release, the
   quickest proof that the hardware works

@@ -61,13 +61,13 @@ with packed key-value storage ([#1277](https://github.com/1CatAI/1Cat-vLLM/pull/
 
 ## DeepSeek-V4.1-Flash on the EXL3 engine (2026-11-01)
 
-Repository: [Volta sPLIt, `previous-build/`](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/tree/main/previous-build)
+Repository: [Volta sPLIt, `previous-build/`](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017/previous-build)
 and the interim report in [deepseek-v4-flash-v100](https://github.com/ProprietaryLegal/deepseek-v4-flash-v100#deepseek-v41-flash-1017-on-8-v100-with-1cat-vllm-results-so-far-2026-11-01).
 The engine and the EXL3 pack are Phil Tompkins' ([philbert440/deepseek-v4.1-v100](https://github.com/philbert440/deepseek-v4.1-v100)).
 
 | Finding | Number (MEASURED, eight V100-SXM2-32GB, 180 W, 1,425 MHz ceiling, its own method) | Source |
 |---|---|---|
-| Decode | 42 to 46 tok/s, 31.4 with thinking on; 71.2 to 71.6 ms per verify round | [Volta sPLIt README, the progression](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements.md#the-progression-in-toks) |
+| Decode | 42 to 46 tok/s, 31.4 with thinking on; 71.2 to 71.6 ms per verify round | [Volta sPLIt README, the progression](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/measurements.md#the-progression-in-toks) |
 | Engram tables resident in RAM instead of read from disk | cold first token on a 75K-token prompt 46.00 to 26.94 s (-41.4 %); warm first token unchanged; three concurrent 300K prompts 476 to 368 s; 16 of 16 greedy outputs byte-identical | [interim report](https://github.com/ProprietaryLegal/deepseek-v4-flash-v100#deepseek-v41-flash-1017-on-8-v100-with-1cat-vllm-results-so-far-2026-11-01) |
 | A shared-memory-staged prefill kernel for the EXL3 experts | -7.5 to -13.2 % per tiled pass on one card, bit-identical. Kernel level only; no server measurement | same |
 | Hardware faults found on the way | PCIe completion-timeout resets at a higher power limit with uncapped clocks; ECC errors that stopped when memory speed was lowered | same |
@@ -77,7 +77,7 @@ moved with the test text; the round did not.
 
 ## The 1Cat package on one four-card board (2026-11-02)
 
-Record: [Volta sPLIt, docs/four-card.md](https://github.com/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-SXM2-PP2xTP4/blob/main/docs/four-card.md).
+Record: [Volta sPLIt, docs/four-card.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/four-card.md).
 The package is [1Cat-vLLM #1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) by yangzhuxinyzx.
 
 | Finding | Number (MEASURED on one board, #1277 with no changes) | Source |
