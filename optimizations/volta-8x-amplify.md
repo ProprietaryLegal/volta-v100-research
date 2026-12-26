@@ -1,4 +1,6 @@
-# Volta 8X AmPLIfy: every optimization
+# Volta 8X AmPLIfy: every optimization of the first release
+
+**This page is the release of 2026-12-21.** The release of 2026-12-26 has other experts, new kernels and other figures; its own list is [docs/what-worked.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/what-worked.md).
 
 Build: DeepSeek-V4.1-Flash-1214 on eight V100-SXM2-32GB, two pipeline stages of four tensor-parallel cards (layers 0 to
 19, 20 to 39). All 15,360 routed experts are in card memory at 2.8 bits a weight.
