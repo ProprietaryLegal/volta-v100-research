@@ -4,7 +4,7 @@ Every build of PLI Labs on Tesla V100 (Volta, sm_70) cards: its link, what it ru
 start it from the public files. The [front page](index.md#what-works-today) has the same builds in one table. Each is
 described on its own; what was tried and what lost is on its page under [optimizations/](optimizations/README.md).
 
-The three AmPLIfy builds serve **DeepSeek-V4.1-Flash-1214** (December 2026). The three others serve the version before it,
+Three AmPLIfy builds serve **DeepSeek-V4.1-Flash-1214** (December 2026). Three earlier DeepSeek builds serve the version before it,
 **1017**. Both have 40 layers, 384 routed experts per layer, the DSpark drafter (a small model that proposes five tokens
 ahead) and the Engram memory (large lookup tables kept in host memory).
 
@@ -12,6 +12,18 @@ Every number is **MEASURED** on our hardware with its date, power limit and cloc
 **UPSTREAM** (someone else's, linked) or **ESTIMATE** (arithmetic). "Quality not established" means no accuracy test
 has run on that configuration. tok/s is tokens per second; "prefill" is prompt reading; a *slot* keeps one
 conversation's memory (its KV cache) on the cards, so that the next turn reads only what is new.
+
+## Inkling 2 Small on Volta 12X AmPLIfy
+
+[Serving build](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) · [Model files and download status](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) · [Installation](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md) · [The second question](posts/inkling-2-small.md)
+
+We built a text server for twelve 32 GB V100-SXM2 cards. Each group of four shares work over NVLink. The input, middle and output groups hold 17, 16 and 15 layers respectively. We kept the experts in NVFP4 and calibrated the dense weights at 8 or 9 bits. See [the design](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/design.md) and [the changes we kept and dropped](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md).
+
+**MEASURED on December 26, 2026.** The input and middle groups were limited to 185 W per card and the output group to 200 W. Memory clocks were 1,053 MHz on the outer groups and 877 MHz in the middle. We used local HTTP requests on one machine. [All measurements and conditions](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4#measurements).
+
+- **Reading.** The answer began after 11.56 seconds for a cold prompt of 128,000 tokens. A follow-up with 877 new tokens took 0.279 seconds and one with 4,181 took 0.807 seconds. Each figure averages three trials with Title 28 of the United States Code.
+- **Writing.** With 127,642 tokens at the opening of the chat, we measured 277 tok/s on law and 383 on code. We averaged two questions each at temperature zero, with up to 500 output tokens. With four legal prompts at the same length and temperature, the combined rate averaged 554.5 tok/s over two runs of 768 output tokens per chat.
+- **Limits.** Up to 425,000 tokens including the answer in each chat. Eight active turns share 1,398,080 token positions on the cards. In a separate arithmetic check on an RTX 3090, the next token agreed with the maker's FP32 result at 97.23% of 5,124 positions in one public opinion. We did not grade legal answers.
 
 ## Volta 12X AmPLIfy
 

@@ -8,6 +8,8 @@ If we have missed or misdescribed a contribution, please open an issue and we wi
 
 | Who | What | Licence |
 |---|---|---|
+| **Thinking Machines Lab** | [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), its tokenizer and draft model. See the [Model Acceptable Use Policy](https://thinkingmachines.ai/model-acceptable-use-policy). | Apache-2.0 |
+| **btbtyler09** | [Inkling 2 Small NVFP4](https://huggingface.co/btbtyler09/Inkling-2-Small-NVFP4/tree/b3ad9efcc3821a212aa3a87ee33fc96aa94465bf), the checkpoint we rearranged and calibrated. Our [Inkling credits](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/CREDITS.md) identify the kernel and reference sources. | Apache-2.0 |
 | **DeepSeek** | [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) and [1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214): the model, its official MXFP4 experts, the DSpark speculative drafter, the Engram design | MIT |
 | **NVIDIA** | [DeepSeek-V4.1-Flash-1017-NVFP4](https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4): the NVFP4 pack whose experts the NVFP4 builds serve, and its accuracy table | MIT |
 | **ISTA-DASLab** | [DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF): the 2-bit quantization Volta sPLIt serves, and the non-expert tensors of the 1017 builds; the 1214 builds take from it only tensor names, shapes, types and four small integer tables, no weights | MIT |
