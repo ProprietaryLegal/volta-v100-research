@@ -98,6 +98,10 @@ The method behind these builds is packaged as a skill for coding agents, **PLI V
 <https://github.com/ProprietaryLegal/pli-volta-builder>. It leads from what fits on your cards over the first launch to
 a staged campaign with many builders at once, one bench and the pages.
 
+If the model and the chats will not fit, use [PLI Custom Quant](https://github.com/ProprietaryLegal/pli-custom-quant).
+It measures what each smaller form costs, chooses a mix for the available memory and checks the result
+against the original. It sends work on missing or slow kernels back to Volta Builder.
+
 ## Work with PLI Labs
 
 [PLI Labs](https://proprietarylegal.ai/labs.html) is the open research arm of Proprietary Legal Intelligence. PLI
