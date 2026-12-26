@@ -74,7 +74,7 @@ text, greedy. Lengths are rounded.
 | **Several requests together** | Four prompts of 128,000: all read after 55 s, then 340 tok/s in sum |
 | **Context and KV cache** | 524,288 tokens per request, four slots, all four filled at once in test; the fullest card then held 32,263 MiB |
 | **Accuracy** | The same next token as the full model at 95.2 % of the positions, the mean of six kinds of public text (142,214 positions; the full model with itself: 98.5 % on five texts). No benchmark set has been run |
-| **Can you start it?** | **Upload in progress on December 26.** The installer stops at a missing file and can continue later. What we tried of it, and how long a start takes, stands in its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md) |
+| **Can you start it?** | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4). What we tried of it, and how long a start takes, stands in its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md) |
 
 The first release, of 2026-12-21, had every expert at 2.8 bits, from [Avifenesh's pack](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw).
 Its [figures](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements-2026-12-21.md) and [its optimizations](optimizations/volta-8x-amplify.md) are kept.
@@ -181,7 +181,7 @@ What each of these found: [optimizations/earlier-builds.md](optimizations/earlie
 
 | Mirror | Original | Licence |
 |---|---|---|
-| [ProprietaryLegal/1Cat-vLLM](https://github.com/ProprietaryLegal/1Cat-vLLM) | [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the Volta and Turing vLLM fork every build here runs on | Apache-2.0 |
+| [ProprietaryLegal/1Cat-vLLM](https://github.com/ProprietaryLegal/1Cat-vLLM) | [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the Volta and Turing vLLM fork our DeepSeek builds use | Apache-2.0 |
 | [ProprietaryLegal/v100-skinny](https://github.com/ProprietaryLegal/v100-skinny) | [dnv2003/v100-skinny](https://github.com/dnv2003/v100-skinny), Dennis Vertzyas' hand-written NVFP4 and FP8 kernels for Volta | MIT (kernels, docs), Apache-2.0 (fork patches) |
 
 ## Sister work (not Volta)

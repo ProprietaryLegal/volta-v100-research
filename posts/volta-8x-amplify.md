@@ -26,6 +26,6 @@ One chat at that length wrote 212 tokens a second on legal text, 183 on prose an
 
 ## Running it
 
-Follow the [Ubuntu 24.04 instructions](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4#run-it) for the custom engine. You need two NVLink boards of four 32 GB V100 SXM2 cards, 64 GiB of memory and about 382 GB of NVMe space. The upload is still in progress. Once the files are available, clone the repository, install the packages it lists and run `scripts/install.sh`. While files are missing the installer stops. It can continue when you run it again.
+Follow the [Ubuntu 24.04 instructions](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4#run-it) for the custom engine. You need two NVLink boards of four 32 GB V100 SXM2 cards, 64 GiB of memory and about 382 GB of NVMe space. Clone the repository, install the packages it lists and run `scripts/install.sh`. It builds the engine, downloads the [model files](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4), starts the server and tests it.
 
 [All build notes](index.md)

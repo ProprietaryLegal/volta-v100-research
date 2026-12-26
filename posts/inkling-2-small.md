@@ -22,7 +22,7 @@ We also changed how the cards read the earlier text. In one part of the calculat
 
 Across three trials with a new 128,000-token prompt, the answer began after **11.56 seconds** on average. A token is often part of a word. When we added 877 tokens to a conversation of that size, the average wait was **0.279 seconds**. Adding 4,181 took **0.807 seconds**.
 
-Then we gave every seat to another chat. With two other answers still coming out, a follow-up of 877 tokens took 0.475 seconds after the server brought the conversation back. It took 0.375 seconds with the conversation still on the cards. We ran that pair once.
+With two other chats writing, we waited 0.375 seconds for an 877-token follow-up while the conversation was on the cards. We gave all eight seats to other chats and tried another 877-token follow-up. The wait was 0.475 seconds, including the time to bring the conversation back. We ran that pair once.
 
 For a single chat starting at 127,642 tokens, we measured 277 tokens a second writing legal text and 383 writing code. Those are means of two questions each at temperature zero, with up to 500 tokens per answer. The [full results](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4#measurements) give the clocks and power limits. We timed one machine. We checked the arithmetic behind the model’s choices, but we did not grade the legal answers.
 

@@ -29,7 +29,7 @@ notes under [research/](research/README.md) carry their own reference lists, the
 
 | Source | Used for |
 |---|---|
-| [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) (Apache-2.0) | The engine of every build. Pull requests: [CREDITS.md](CREDITS.md) |
+| [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) (Apache-2.0) | The engine for our DeepSeek builds. Pull requests: [CREDITS.md](CREDITS.md) |
 | [dnv2003/v100-skinny](https://github.com/dnv2003/v100-skinny) (MIT; fork patches Apache-2.0) | The NVFP4 and FP8 kernels for Volta; the measured read ceiling of 879 GB/s; kernel throughput by row count; the comparison with an RTX 5090 |
 | [vllm-project/vllm](https://github.com/vllm-project/vllm) (Apache-2.0) | The serving engine underneath; Model Runner V2 |
 | [Infatoshi/kernelbench.com](https://github.com/Infatoshi/kernelbench.com) at `88f5d5b` (2026-12-23), by Elliot Arledge (MIT in the folders used) | How kernel tests fail to see wrong kernels; whole-step kernels. All its figures are UPSTREAM and from newer cards |

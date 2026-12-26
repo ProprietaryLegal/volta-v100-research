@@ -1,10 +1,10 @@
 # Optimizations, build by build
 
-One page per build; the newest builds keep theirs in their own repositories. Each page has one table of what was adopted (what it is, what it gave, what it cost, whether it
-changes answers, the link to its code or record) and one table of what lost.
+The newest builds keep their notes in their own repositories. Each page covers the changes we tried, what we kept and why.
 
 | Page | Build | Cards |
 |---|---|---|
+| [What worked and what lost time](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md) | Inkling 2 Small on Volta 12X AmPLIfy | 12 |
 | [volta-12x-amplify.md](volta-12x-amplify.md) | Volta 12X AmPLIfy: every expert at NVFP4 precision on the cards | 12 |
 | [volta-8x-amplify.md](volta-8x-amplify.md) | Volta 8X AmPLIfy, first release (2026-12-21): every expert at 2.8 bits (EXL3), all on the cards | 8 |
 | [how it works](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md), [what was tried](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/tried.md) (in its repository) | Volta 4X AmPLIfy: every expert at NVFP4 precision in host RAM, two fifths on the cards as well | 4 |
@@ -12,7 +12,7 @@ changes answers, the link to its code or record) and one table of what lost.
 | [volta-max-uplift.md](volta-max-uplift.md) | Volta Max uPLIft: the most-used experts at NVFP4 precision, all on the cards | 8 |
 | [volta-full-nvfp4.md](volta-full-nvfp4.md) | Volta Full NVFP4: every expert at NVFP4 precision, the overflow in host RAM (a reference build) | 8 |
 | [earlier-builds.md](earlier-builds.md) | The builds before these: llama.cpp, the first twelve-card port, the EXL3 engine, one board, Swift 1.5 | 4 to 12 |
-| [what-did-not-work.md](what-did-not-work.md) | Every idea that lost, across all builds, grouped by why it lost | |
+| [what-did-not-work.md](what-did-not-work.md) | Experiments from earlier builds grouped by why they lost | |
 
 Headline numbers of each build: [../builds.md](../builds.md). When a given optimization is likely to apply to your
 machine: [../method/decision-table.md](../method/decision-table.md).

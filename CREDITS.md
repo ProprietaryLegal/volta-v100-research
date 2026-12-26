@@ -22,11 +22,11 @@ If we have missed or misdescribed a contribution, please open an issue and we wi
 ## The engine: 1Cat-vLLM
 
 [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) (Apache-2.0) is the vLLM fork that keeps Volta and Turing
-cards serving current models. Every build here runs on it. The work of its authors that these builds use directly:
+cards serving current models. Our DeepSeek builds run on it. Inkling uses our own text engine. The work of its authors that these builds use directly:
 
 | Pull request or issue | Author | State (2026-11-18) | What it is | How these builds use it |
 |---|---|---|---|---|
-| [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) | yangzhuxinyzx | merged 2026-10-27 | DeepSeek-V4.1-Flash on four V100s: 512K packed key-value storage, faster prompt reading, the model's kernels | **The base of every build here.** Volta sPLIt is its port to two boards |
+| [#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) | yangzhuxinyzx | merged 2026-10-27 | DeepSeek-V4.1-Flash on four V100s: 512K packed key-value storage, faster prompt reading, the model's kernels | **The base of our DeepSeek V4.1 builds.** Volta sPLIt is its port to two boards |
 | [#1482](https://github.com/1CatAI/1Cat-vLLM/pull/1482) | yangzhuxinyzx | merged 2026-11-11 | The official checkpoint in four stages of four cards on sixteen V100s, with batched decode | Not in our engine. The upstream reference for several requests per step |
 | [#274](https://github.com/1CatAI/1Cat-vLLM/pull/274), [#308](https://github.com/1CatAI/1Cat-vLLM/pull/308), [#344](https://github.com/1CatAI/1Cat-vLLM/pull/344) | yangzhuxinyzx | merged 2026-08 | The gated DSpark verifier; decode hot paths for two stages of four cards; quality gates on the fast paths (DeepSeek-V4) | The speculative decoding path and the two-stage precedent |
 | [#183](https://github.com/1CatAI/1Cat-vLLM/pull/183) | yangzhuxinyzx | merged 2026-08-03 | Probabilistic DSpark drafting | Tested here as a variant; lost |
@@ -40,7 +40,7 @@ cards serving current models. Every build here runs on it. The work of its autho
 | [#1243](https://github.com/1CatAI/1Cat-vLLM/pull/1243) | rivetphilbot | open | DeepSeek-V4.1-Flash on eight V100s with EXL3 experts, CUDA graphs, DSpark and 1M context | The engine of our first eight-card build |
 | [#1157](https://github.com/1CatAI/1Cat-vLLM/pull/1157) | kezboard233 | merged 2026-11-10 | A native block-scale FP8 GEMM for 17 to 32 rows | Covers the row range where our FP8 dense kernel loses |
 | [#1325](https://github.com/1CatAI/1Cat-vLLM/pull/1325), [#1537](https://github.com/1CatAI/1Cat-vLLM/pull/1537), [issue #1341](https://github.com/1CatAI/1Cat-vLLM/issues/1341) | squibloads | merged; open; closed | Row staging for large prefill batches; a pipeline speculation fix; the bug report on stale rows after a cache hit | Issue #1341 is the bug our hot-ring refill fixes |
-| [issue #852](https://github.com/1CatAI/1Cat-vLLM/issues/852) | zambalee | open | Turning off asynchronous scheduling gives +55 % single-stream decode on a two-stage V100 build | Why every build here schedules synchronously |
+| [issue #852](https://github.com/1CatAI/1Cat-vLLM/issues/852) | zambalee | open | Turning off asynchronous scheduling gives +55 % single-stream decode on a two-stage V100 build | Why our DeepSeek builds schedule synchronously |
 
 Peuqui also maintains the [Triton fork](https://github.com/Peuqui/triton) those prefill routes need.
 
