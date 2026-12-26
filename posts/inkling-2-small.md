@@ -26,6 +26,8 @@ With two other chats writing, we waited 0.375 seconds for an 877-token follow-up
 
 For a single chat starting at 127,642 tokens, we measured 277 tokens a second writing legal text and 383 writing code. Those are means of two questions each at temperature zero, with up to 500 tokens per answer. The [full results](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4#measurements) give the clocks and power limits. We timed one machine. We checked the arithmetic behind the model’s choices, but we did not grade the legal answers.
 
+We took those measurements before a [repair to the part that guesses the next few words](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md#a-reader-could-miss-a-layer). The server stopped 38 minutes into a load test. One part of the card could write over a result before another part had read it. We gave each layer its own space to write in.
+
 ## Running it
 
 You need three NVLink groups of four V100s, at least 130 GiB of available host memory and about 400 GB of disk space. Check the [model files and download status](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4). Follow the [Linux setup and device order](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md), clone the repository and run `scripts/install.sh`. The installer builds the engine and tests the server. Use `scripts/bench.sh` to time it and `scripts/stop.sh` when you finish.
