@@ -8,13 +8,13 @@ Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal
 
 ## What works today
 
-As of 2026-12-25. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
+As of 2026-12-26. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
 build's own page.
 
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
-| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-21) | DeepSeek-V4.1-Flash-1214, every expert at 2.8 bits (EXL3) | after 1K: 150 tok/s; after 128K: 140 | 131K: 4,546 tok/s, first token after 28.8 s (observed; its own rule left this one unproven) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 318 GB of weights, conversion, start |
+| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits ([model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4)) | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 352 GB of weights, start. Its model files are still being uploaded (26 December); until they are all there the script stops at the first missing one and goes on when started again. |
 | **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start |
 
 Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
@@ -91,7 +91,8 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
 ## The builder skill
 
 The method behind these builds is packaged as a skill for coding agents, **PLI Volta Builder**:
-<https://github.com/ProprietaryLegal/pli-volta-builder>.
+<https://github.com/ProprietaryLegal/pli-volta-builder>. It leads from what fits on your cards over the first launch to
+a staged campaign with many builders at once, one bench and the pages.
 
 ## Work with PLI Labs
 

@@ -6,7 +6,7 @@ changes answers, the link to its code or record) and one table of what lost.
 | Page | Build | Cards |
 |---|---|---|
 | [volta-12x-amplify.md](volta-12x-amplify.md) | Volta 12X AmPLIfy: every expert at NVFP4 precision on the cards | 12 |
-| [volta-8x-amplify.md](volta-8x-amplify.md) | Volta 8X AmPLIfy: part of the experts in the original 4-bit form, the others in EXL3, all on the cards | 8 |
+| [volta-8x-amplify.md](volta-8x-amplify.md) | Volta 8X AmPLIfy, first release (2026-12-21): every expert at 2.8 bits (EXL3), all on the cards | 8 |
 | [volta-split.md](volta-split.md) | Volta sPLIt: every expert from a compressed record, all on the cards | 8 |
 | [volta-max-uplift.md](volta-max-uplift.md) | Volta Max uPLIft: the most-used experts at NVFP4 precision, all on the cards | 8 |
 | [volta-full-nvfp4.md](volta-full-nvfp4.md) | Volta Full NVFP4: every expert at NVFP4 precision, the overflow in host RAM (a reference build) | 8 |

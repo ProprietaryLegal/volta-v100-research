@@ -45,24 +45,28 @@ HumanEval+, 97.0 on MATH-500, 86.4 on MMLU-Pro) and release history are in its
 ## Volta 8X AmPLIfy
 
 Repository: <https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4> ·
-[its optimizations](optimizations/volta-8x-amplify.md)
+[model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) ·
+[what worked, and what did not](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/what-worked.md)
 
-DeepSeek-V4.1-Flash-1214 on eight cards with every routed expert on the cards at 2.8 bits a weight, in the EXL3 format
-([the pack](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw), by Avifenesh). First release
-2026-12-21, measured that day: 185 W per card, no clock ceiling, memory clock 1,053 MHz on the first stage's four cards and
-stock on the other four, public text, greedy.
+DeepSeek-V4.1-Flash-1214 on eight cards with all 15,360 routed experts on the cards: 7,449 in the model's own 4-bit
+form, the others in EXL3 at 2.4 bits a weight on average, most of them encoded by us. Release of 2026-12-26, measured that
+day: 230 W per card on the first stage's four, 185 W on the other four, no clock ceiling, memory clock 1,053 MHz on all eight, public
+text, greedy. Lengths are rounded.
 
-![Seconds to the first token by prompt length, and writing speed, with the build's settings off and on](https://raw.githubusercontent.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/main/docs/img/speed-light.svg)
+![Seconds to the first token by prompt length, and writing speed](https://raw.githubusercontent.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/main/docs/img/speed-light.svg)
 
 | What | Figures |
 |---|---|
 | **Hardware** | 8x V100-SXM2-32GB on two NVLink boards; two pipeline stages of four tensor-parallel cards (layers 0-19, 20-39) |
-| **Speed, one request** | Writing 150.3 tok/s after 1,024 tokens, 140.1 after about 128K, 116.0 after a short follow-up on a 131,072-token chat. The follow-up's first token comes after 0.66 s |
-| **Reading a prompt cold** | 131,072 tokens in 28.8 s (4,546 tok/s), about 252K in 58.8 s (4,287 tok/s). **Observed, not measured**: one card started a run 5 C warmer than its rule allows |
-| **Several requests together** | Four prompts of about 128K with 200-token answers: all done in 122 s |
-| **Context and KV cache** | 524,288 tokens per request, four slots, all four filled at once in test |
-| **Accuracy** | No benchmark set has been run, and its quality against the original weights is **not established** |
-| **Can you start it?** | Yes, since 2026-12-25: the repository holds the whole engine, every kernel's source, the converters and the scripts, and `scripts/install.sh` does the rest. What of it was not run yet stands in its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md) |
+| **Speed, one request** | Writing, the mean of prose, law, code and reasoning: 239 tok/s after 1,024 tokens, 245 after 128,000, 230 after 252,000. After 128,000 tokens by kind: prose 183, law 212, reasoning 266, code 319. In a chat of 128,000 tokens the first token comes 0.33 s after 900 new ones, 0.73 s after 4,200 |
+| **Reading a prompt cold** | 128,000 tokens in 11.2 s (11,457 tok/s), 13.4 s beside other long chats; beside such chats 252,000 in 24.2 to 26.9 s and 420,000 in 46.8 s |
+| **Several requests together** | Four prompts of 128,000: all read after 55 s, then 340 tok/s in sum |
+| **Context and KV cache** | 524,288 tokens per request, four slots, all four filled at once in test; the fullest card then held 32,263 MiB |
+| **Accuracy** | The same next token as the full model at 95.2 % of the positions, the mean of six kinds of public text (142,214 positions; the full model with itself: 98.5 % on five texts). No benchmark set has been run |
+| **Can you start it?** | Yes: `git clone` and `scripts/install.sh` bring the compiler, the engine, 352 GB of weights and the start. Its model files are still being uploaded (26 December); until they are all there the script stops at the first missing one and goes on when started again. What we tried of it, and how long a start takes, stands in its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md) |
+
+The first release, of 2026-12-21, had every expert at 2.8 bits, from [Avifenesh's pack](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw).
+Its [figures](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements-2026-12-21.md) and [its optimizations](optimizations/volta-8x-amplify.md) are kept.
 
 ## Volta Max uPLIft
 

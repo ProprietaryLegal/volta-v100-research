@@ -7,8 +7,8 @@ Build: DeepSeek-V4.1-Flash-1214 on eight V100-SXM2-32GB, two pipeline stages of 
 Repository: <https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4>.
 
 Sources: its [docs/what-worked.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/what-worked.md)
-and [docs/measurements.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements.md).
-Nothing here was measured for this page. Headline figures and what is still withheld: [../builds.md](../builds.md#volta-8x-amplify).
+and [docs/measurements-2026-12-21.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements-2026-12-21.md).
+Nothing here was measured for this page. Figures of the present release: [../builds.md](../builds.md#volta-8x-amplify).
 
 **What EXL3 asks of a V100.** EXL3 stores weights as paths through a trellis: a kernel must decode bits before it can
 multiply. Volta has no hardware for that, so the format trades reading fewer bytes for more instructions per weight. The

@@ -48,7 +48,7 @@ notes under [research/](research/README.md) carry their own reference lists, the
 | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) (MIT) | The model, its drafter, config and tokenizer |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214), [LibertAIDAI's NVFP4 pack](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4), [Avifenesh's EXL3 pack](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw) (MIT) | The December builds' model and experts |
 | [nvidia/DeepSeek-V4.1-Flash-1017-NVFP4](https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4) (MIT) | The NVFP4 experts; NVIDIA's accuracy table (UPSTREAM) |
-| [ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF) (MIT) | The 2-bit experts of Volta sPLIt; the non-expert tensors and Engram tables of every build |
+| [ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF) (MIT) | The 2-bit experts of Volta sPLIt; the non-expert tensors and Engram tables of the 1017 builds |
 
 ## Vendor documents
 

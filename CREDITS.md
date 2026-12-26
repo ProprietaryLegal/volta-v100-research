@@ -10,10 +10,10 @@ If we have missed or misdescribed a contribution, please open an issue and we wi
 |---|---|---|
 | **DeepSeek** | [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) and [1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214): the model, its official MXFP4 experts, the DSpark speculative drafter, the Engram design | MIT |
 | **NVIDIA** | [DeepSeek-V4.1-Flash-1017-NVFP4](https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4): the NVFP4 pack whose experts the NVFP4 builds serve, and its accuracy table | MIT |
-| **ISTA-DASLab** | [DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF): the 2-bit quantization Volta sPLIt serves, and the non-expert tensors of every build | MIT |
-| **LibertAIDAI** | [DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4): the 1214 weights of the twelve-card build | MIT |
-| **Avifenesh** | [DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw): the experts of Volta 8X AmPLIfy | MIT |
-| **turboderp** | [exllamav3](https://github.com/turboderp-org/exllamav3): the EXL3 format | MIT |
+| **ISTA-DASLab** | [DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF): the 2-bit quantization Volta sPLIt serves, and the non-expert tensors of the 1017 builds; the 1214 builds take from it only tensor names, shapes, types and four small integer tables, no weights | MIT |
+| **LibertAIDAI** | [DeepSeek-V4.1-Flash-1214-NVFP4](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1214-NVFP4): the 1214 weights of the twelve-card build; the original 4-bit experts, dense weights, Engram tables and drafter of the eight-card build | MIT |
+| **Avifenesh** | [DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw): 707 of the experts of Volta 8X AmPLIfy, and all of them in its first release | MIT |
+| **turboderp** | [exllamav3](https://github.com/turboderp-org/exllamav3): the EXL3 format, and the encoder of our own EXL3 experts | MIT |
 | **ggml** | [ggml](https://github.com/ggml-org/ggml): the GGUF container and the IQ quantization formats | MIT |
 | **Phil Tompkins** (`philbert440`) | The [EXL3 pack](https://huggingface.co/philbert440/DeepSeek-V4.1-Flash-1017-EXL3-franken-v100) and [engine](https://github.com/philbert440/deepseek-v4.1-v100) our first eight-card build ran on | see the repositories |
 

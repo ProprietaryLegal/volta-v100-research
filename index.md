@@ -2,7 +2,7 @@
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
-*Published 2026-11-18, brought up to date 2026-12-23. Every number is labelled MEASURED (on our hardware, with its
+*Published 2026-11-18, brought up to date 2026-12-26. Every number is labelled MEASURED (on our hardware, with its
 conditions), UPSTREAM (someone else's, linked) or ESTIMATE (arithmetic), and links to its source. The failures are told
 as plainly as the wins.*
 
@@ -11,7 +11,7 @@ as plainly as the wins.*
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
-| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits ([model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4)) | after 1K: 239 tok/s; after 128K: 245 | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 352 GB of weights, start |
+| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits ([model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4)) | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 352 GB of weights, start. Its model files are still being uploaded (26 December); until they are all there the script stops at the first missing one and goes on when started again. |
 | **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start |
 
 Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
@@ -52,9 +52,9 @@ them since October 2026, after months of serving smaller models on the same hard
 
 - **It works, and it is fast enough to use.** On twelve cards, MEASURED 2026-12-24 (one run per cell): after a 128K-token
   prompt, 287 tok/s writing code and 155 writing prose, the prompt read in 13.5 seconds
-  ([Volta 12X AmPLIfy](builds.md#volta-12x-amplify)). On eight cards, with a build you can put together from public files,
-  MEASURED 2026-11-05: 183 tok/s writing code and 111 writing legal text after 128K tokens, the prompt read in 59 seconds
-  ([Volta sPLIt](builds.md#volta-split)).
+  ([Volta 12X AmPLIfy](builds.md#volta-12x-amplify)). On eight cards, MEASURED 2026-12-26: after a prompt of 128,000
+  tokens, 319 tok/s writing code and 212 writing law, the prompt read in 11.2 seconds
+  ([Volta 8X AmPLIfy](builds.md#volta-8x-amplify)).
 - **Most of that speed is other people's work**, chiefly the [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) fork
   and the [v100-skinny](https://github.com/dnv2003/v100-skinny) kernels. [Part 3](#part-3-how-it-was-made-to-work-under-1cat-vllm)
   says who did what.
@@ -222,9 +222,21 @@ The rows below are the November record on 1017, where each change was tested alo
 | *Lost:* one stage on the same eight cards with no pipeline | one request -3 %, three at once -41 %, long reads -26 % | - | - |
 | *Lost:* an exact four-card sum | 2.2 times the library's cost, and answers farther from the reference, not nearer | - | rounding |
 
-### Volta 8X AmPLIfy (eight cards, every expert at 2.8 bits) · [full table](optimizations/volta-8x-amplify.md)
+### Volta 8X AmPLIfy (eight cards, all experts on the cards) · [full table](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/what-worked.md)
 
-DeepSeek-V4.1-Flash-1214, MEASURED 2026-12-21, 185 W per card.
+DeepSeek-V4.1-Flash-1214. The release of 2026-12-26 has new kernels for writing and for reading and gives each expert
+the form that its use pays for. Four of the steps, each MEASURED 2026-12-24 or 25 at 185 W per card in four boots, off, on, on, off, with the same
+seven long answers every time:
+
+- attention and dense products of a writing round in one small program each, a drafter that computes only the rows it reads, and some
+  twenty more settings: a round after 1,024 tokens 22.9 to 19.1 ms;
+- blocks handed between the boards by the cards' copy engines, the next block's inputs made while one computes: a prompt of 131,072 tokens
+  22.5 to 19.6 s;
+- cached memory given back every 8,192 rows and not every 2,048: 24.4 to 22.6 s;
+- index search in two passes over packed keys, the rest of a round in joined launches, sums without NCCL: a round
+  after 1,024 tokens 16.6 to 15.5 ms.
+
+The first release, with every expert at 2.8 bits, MEASURED 2026-12-21, 185 W per card ([its table](optimizations/volta-8x-amplify.md)):
 
 | Optimization | Gave | Cost | Answers |
 |---|---|---|---|
@@ -468,10 +480,12 @@ I can't say these were a stupid decision at least."
 **PLI Volta Builder** packages the method on this page as a skill for coding agents:
 <https://github.com/ProprietaryLegal/pli-volta-builder>. It carries the research context and the rules of this
 repository, and runs the same campaign in order: read upstream first; do the layout arithmetic; bring up a proven
-recipe; build a test harness with strict judges; measure a time budget; test one change per boot under a rule
+recipe; build a test harness with strict judges; measure a time budget; prove each change alone under a rule
 written before its data; write `sm_70` kernels by the kernel guide; ask for an independent review; research the
-next lever; publish the losses with the wins. Its automated optimization loop is borrowed, with credit, from the
-hill-climbing scripts published at <https://github.com/0xsero>. It builds nothing a person could not; it keeps an
+next lever; publish the losses with the wins. Since version 0.3 it also carries the staged campaign by which the
+December 26 release of the eight-card build was made: many builders at once, each improvement proven alone on one
+card, everything launched together, one bench on a quiet machine, then the pages, with a tested tool for each step.
+Its automated optimization loop is borrowed, with credit, from the hill-climbing scripts published at <https://github.com/0xsero>. It builds nothing a person could not; it keeps an
 agent from skipping the steps above.
 
 ## Part 10: Every final build and every source
@@ -479,7 +493,7 @@ agent from skipping the steps above.
 **The builds** ([numbers](builds.md)):
 
 - [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4): twelve cards, 1214, every routed expert at NVFP4 precision on the cards.
-- [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4): eight cards, 1214, every routed expert at 2.8 bits on the cards.
+- [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4): eight cards, 1214, all routed experts on the cards: nearly half in the model's own 4-bit form, the others in EXL3 at 2.4 bits on average. [Model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4).
 - [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4): eight cards, the most-used experts at NVFP4 precision. [Hugging Face package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4).
 - [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017): eight cards, compressed experts, all on the cards.
 - [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100): eight cards, every expert at NVFP4 precision, the overflow in host RAM.
