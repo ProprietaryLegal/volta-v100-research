@@ -1,12 +1,13 @@
 # Optimizations, build by build
 
-One page per build. Each page has one table of what was adopted (what it is, what it gave, what it cost, whether it
+One page per build; the newest builds keep theirs in their own repositories. Each page has one table of what was adopted (what it is, what it gave, what it cost, whether it
 changes answers, the link to its code or record) and one table of what lost.
 
 | Page | Build | Cards |
 |---|---|---|
 | [volta-12x-amplify.md](volta-12x-amplify.md) | Volta 12X AmPLIfy: every expert at NVFP4 precision on the cards | 12 |
 | [volta-8x-amplify.md](volta-8x-amplify.md) | Volta 8X AmPLIfy, first release (2026-12-21): every expert at 2.8 bits (EXL3), all on the cards | 8 |
+| [how it works](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md), [what was tried](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/tried.md) (in its repository) | Volta 4X AmPLIfy: every expert at NVFP4 precision in host RAM, two fifths on the cards as well | 4 |
 | [volta-split.md](volta-split.md) | Volta sPLIt: every expert from a compressed record, all on the cards | 8 |
 | [volta-max-uplift.md](volta-max-uplift.md) | Volta Max uPLIft: the most-used experts at NVFP4 precision, all on the cards | 8 |
 | [volta-full-nvfp4.md](volta-full-nvfp4.md) | Volta Full NVFP4: every expert at NVFP4 precision, the overflow in host RAM (a reference build) | 8 |

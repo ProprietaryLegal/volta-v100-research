@@ -11,6 +11,7 @@ as plainly as the wins.*
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
+| **4** (one board) | [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form: all of them in host memory (260 GiB), two fifths on the cards as well | short prompts: 133 tok/s code, 114 prose; after 128K: 108 code, 107 prose | 128K: 6,804 tok/s, first token after 19.3 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start. It needs 308 GiB of memory |
 | **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits ([model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4)) | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 352 GB of weights, start. Its model files are still being uploaded (26 December); until they are all there the script stops at the first missing one and goes on when started again. |
 | **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start |
 
@@ -23,8 +24,8 @@ most of its memory. Which one to clone, and four things to know before you start
 [the repository's front page](https://github.com/ProprietaryLegal/volta-v100-research#which-one-to-clone).
 
 This page is the long read. It explains the V100's architecture and how it compares with newer chips, how the 1Cat-vLLM
-community made it serve current models, every speed optimization we made in five builds of DeepSeek-V4.1-Flash on eight
-and twelve V100s (with the ones that lost), how each was tested, when each is likely to apply to another machine, how to
+community made it serve current models, every speed optimization we made in six builds of DeepSeek-V4.1-Flash on four,
+eight and twelve V100s (with the ones that lost), how each was tested, when each is likely to apply to another machine, how to
 write a kernel for this chip, and what the hardware costs, gives and takes.
 
 ## Contents
@@ -47,14 +48,16 @@ write a kernel for this chip, and what the hardware costs, gives and takes.
 
 A Tesla V100 is a datacenter GPU from 2017. Four of them on an NVLink board hold 128 GB of fast memory and cost
 about $2,400 used when we bought ours ([part 8](#part-8-the-hardware-what-it-costs-and-what-it-gives)). This page
-is what we learned from running DeepSeek-V4.1-Flash, a 40-layer mixture-of-experts model, on eight and then twelve of
+is what we learned from running DeepSeek-V4.1-Flash, a 40-layer mixture-of-experts model, on four, eight and twelve of
 them since October 2026, after months of serving smaller models on the same hardware:
 
 - **It works, and it is fast enough to use.** On twelve cards, MEASURED 2026-12-24 (one run per cell): after a 128K-token
   prompt, 287 tok/s writing code and 155 writing prose, the prompt read in 13.5 seconds
   ([Volta 12X AmPLIfy](builds.md#volta-12x-amplify)). On eight cards, MEASURED 2026-12-26: after a prompt of 128,000
   tokens, 319 tok/s writing code and 212 writing law, the prompt read in 11.2 seconds
-  ([Volta 8X AmPLIfy](builds.md#volta-8x-amplify)).
+  ([Volta 8X AmPLIfy](builds.md#volta-8x-amplify)). On four cards with every expert in host memory, MEASURED 2026-12-26:
+  short prompts, 133 tok/s writing code and 114 writing prose; a prompt of 128K tokens read in 19.3 seconds
+  ([Volta 4X AmPLIfy](builds.md#volta-4x-amplify)).
 - **Most of that speed is other people's work**, chiefly the [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) fork
   and the [v100-skinny](https://github.com/dnv2003/v100-skinny) kernels. [Part 3](#part-3-how-it-was-made-to-work-under-1cat-vllm)
   says who did what.
@@ -73,7 +76,7 @@ an idea applies to your machine, go to the [decision table](method/decision-tabl
 
 ![The build family tree: other people's work, PLI Labs' earlier builds, and the four Volta builds of November 2026](assets/family-tree.svg)
 
-*The family tree as of November 2026. Volta 8X AmPLIfy (December) is not drawn: it runs on the twelve-card build's engine.*
+*The family tree as of November 2026. Volta 8X and 4X AmPLIfy (December) are not drawn: they run on the twelve-card build's engine.*
 
 ## Part 1: Volta's architecture
 
@@ -246,6 +249,19 @@ The first release, with every expert at 2.8 bits, MEASURED 2026-12-21, 185 W per
 | *Lost:* decoding the weights with a lookup table | 1,722 against 240 microseconds a layer | - | - |
 | *Lost:* three prompt chunks in flight | changed all seven reference answers | - | rounding |
 
+### Volta 4X AmPLIfy (four cards, every expert native, all of them in host RAM) · [how it works](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md)
+
+DeepSeek-V4.1-Flash-1214. The cards have room for two fifths of the experts. MEASURED 2026-12-25 and 26, 200 W per card:
+
+- **the experts on the cards follow the chat.** A round needs 400 to 730 experts and misses 18 to 79 of them, by kind of text;
+- **the processor computes a missing expert where it lies**: 0.25 ms for the few rows of a round, where fetching it over PCIe takes
+  0.69. The cards compute part of it meanwhile, so in a whole round it costs 0.20 ms: a round takes 13.2 ms and 0.20 for each one missing;
+- **a long prompt fetches instead**, because one expert serves many rows there. Up to eight chunks go through a layer together, and a missing
+  expert crosses PCIe once for all of them;
+- **the next round is launched before the answer goes out**: the cards stand still 0.7 ms between two rounds.
+
+What lost, each with its number: [the build's own list](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/tried.md).
+
 ### Volta sPLIt (eight cards, compressed experts) · [full table](optimizations/volta-split.md)
 
 MEASURED 2026-11-03 to 11-05, 150 W per card, clock ceiling 1,522 MHz, milliseconds per verify round in mirrored
@@ -361,7 +377,7 @@ The long form is [method/decision-table.md](method/decision-table.md). The short
 |---|---|---|
 | The model fits one four-card board | tensor parallel 4, nothing else | the fast case |
 | It needs two or three boards | one pipeline stage per board; never one tensor-parallel group across boards | one hand-off per step over PCIe; a third stage adds capacity, not single-request speed |
-| It does not fit the cards at the precision you want | lower the precision of the least-used weights, or add a board. Do not read weights from host RAM in decode | about a millisecond per expert per layer if you do |
+| It does not fit the cards at the precision you want | lower the precision of the least-used weights, or add a board. Do not fetch weights from host RAM in decode; with fast host memory the processor can compute the missing experts where they lie ([how](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md#what-a-missing-expert-costs)) | about a millisecond per expert per layer if you fetch, 0.20 to 0.25 if the processor computes |
 | One request at a time | the decode-round levers; synchronous scheduling | 31 ms down to 23 ms per round on our eight cards |
 | Several long chats taking turns | one slot per chat, for its cache | seconds, not tens of seconds, to the first token |
 | Several requests truly at once | slots up to the number of stages | 1.3 to 1.5 times one stream; little beyond. The aim was high total throughput from several long requests at once; on this engine a pipeline step carries one request, so the gain stops at the number of stages. Batched decode inside a step exists upstream ([#1482](https://github.com/1CatAI/1Cat-vLLM/pull/1482)) and is not in these builds |
@@ -494,6 +510,7 @@ agent from skipping the steps above.
 
 - [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4): twelve cards, 1214, every routed expert at NVFP4 precision on the cards.
 - [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4): eight cards, 1214, all routed experts on the cards: nearly half in the model's own 4-bit form, the others in EXL3 at 2.4 bits on average. [Model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4).
+- [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4): four cards, 1214, every routed expert in the model's own 4-bit form in host memory, two fifths of them on the cards as well.
 - [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4): eight cards, the most-used experts at NVFP4 precision. [Hugging Face package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4).
 - [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017): eight cards, compressed experts, all on the cards.
 - [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100): eight cards, every expert at NVFP4 precision, the overflow in host RAM.

@@ -4,7 +4,7 @@ Every build of PLI Labs on Tesla V100 (Volta, sm_70) cards: its link, what it ru
 start it from the public files. The [front page](index.md#what-works-today) has the same builds in one table. Each is
 described on its own; what was tried and what lost is on its page under [optimizations/](optimizations/README.md).
 
-The two AmPLIfy builds serve **DeepSeek-V4.1-Flash-1214** (December 2026). The three others serve the version before it,
+The three AmPLIfy builds serve **DeepSeek-V4.1-Flash-1214** (December 2026). The three others serve the version before it,
 **1017**. Both have 40 layers, 384 routed experts per layer, the DSpark drafter (a small model that proposes five tokens
 ahead) and the Engram memory (large lookup tables kept in host memory).
 
@@ -67,6 +67,28 @@ text, greedy. Lengths are rounded.
 
 The first release, of 2026-12-21, had every expert at 2.8 bits, from [Avifenesh's pack](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw).
 Its [figures](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements-2026-12-21.md) and [its optimizations](optimizations/volta-8x-amplify.md) are kept.
+
+## Volta 4X AmPLIfy
+
+Repository: <https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4> ·
+[how it works](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md) ·
+[what was tried and did not make it](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/tried.md)
+
+DeepSeek-V4.1-Flash-1214 on one board of four cards. All 15,360 routed experts lie in host memory in DeepSeek's own 4-bit form, two fifths of them on the cards as well; that part follows the chat, and the processor computes what a round of
+writing misses. MEASURED 2026-12-26: 200 W a card, memory clock 1,053 MHz, a 12-core Threadripper PRO 3945WX with eight channels of memory, public text, greedy, prompts read cold, one run a cell.
+
+![Tokens a second of one chat: writing by kind of text, writing and reading by length of the prompt](https://raw.githubusercontent.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/main/docs/img/speed-light.svg)
+
+| What | Figures |
+|---|---|
+| **Hardware** | 4x V100-SXM2-32GB on one NVLink board, one stage of four tensor-parallel cards; 308 GiB of host memory at least |
+| **Speed, one request** | Writing, short prompts, medians: code 133 tok/s, reasoning 133, law 118, prose 114. After 128K tokens: code 108, prose 107, law 101 |
+| **Reading a prompt cold** | 128K tokens in 19.1 to 19.5 s (6,804 tok/s), 256K in 37.5 to 38.1 s |
+| **A follow-up in a long chat** | On a chat of 128K: first token after 0.33 s for 20 new tokens, 1.24 s for 900, 1.83 s for 4,000 |
+| **Several requests together** | They share the speed of one: three chats of 8K tokens that write code, 108 tok/s all together |
+| **Context and KV cache** | 524,288 tokens per request, three slots; three chats of 522,900 tokens each were read together in 279 s, and each found the three lines hidden in it |
+| **Accuracy** | The same first choice for the next token as DeepSeek's exact experts and dense matrices at 96.3 % of 22,098 places in 38 texts, KL 0.016. No benchmark set has been run |
+| **Can you start it?** | Yes: `git clone` and `scripts/install.sh` bring the compiler, the engine, 429 GB of weights, the conversion and the start. What was tried of it and what was not stands on its [front page](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4#run-it) |
 
 ## Volta Max uPLIft
 

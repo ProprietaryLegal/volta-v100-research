@@ -71,7 +71,7 @@ One host serves every board.
 | Qty | Part | What it is for | Roughly | Links |
 |---|---|---|---|---|
 | 1 | CPU and board with a free PCIe x16 slot for every switch card. The eight-card builds use an AMD Threadripper PRO 3945WX (12 cores) on a Gigabyte MC62-G40 (WRX80, seven slots) | Runs the server; every card's PCIe link ends here | about $150 for the CPU and $530 for the board | CPU: [search](https://www.ebay.com/sch/i.html?_nkw=Threadripper+Pro+3945WX). Board: [search](https://www.ebay.com/sch/i.html?_nkw=Gigabyte+MC62-G40+WRX80) |
-| 256 GB or more | DDR4 ECC registered memory | The model's lookup tables live in host RAM (110 GB for this model). A build that keeps weights in host RAM needs far more | varies with the market | [search](https://www.ebay.com/sch/i.html?_nkw=128GB+DDR4+2666+ECC+RDIMM+3DS) |
+| 256 GB or more | DDR4 ECC registered memory | The model's lookup tables live in host RAM (110 GB for this model). A build that keeps weights in host RAM needs far more: 308 GiB at least for Volta 4X AmPLIfy, 411 is better, and its speed follows the memory's | varies with the market | [search](https://www.ebay.com/sch/i.html?_nkw=128GB+DDR4+2666+ECC+RDIMM+3DS) |
 | 1 | The host's own ATX power supply | Powers the board, the CPU and the switch cards | - | [search](https://www.ebay.com/sch/i.html?_nkw=ATX+power+supply+1000W+80+Plus) |
 | 1 | A drive with room for the model files. They are large: the published package of one eight-card build is 556 GB | Holds the model. A slow drive only makes loading slower | - | [search](https://www.ebay.com/sch/i.html?_nkw=2TB+NVMe+SSD) |
 | as needed | Power strips rated for the load | Part of the build: a failed power strip has taken the host down | - | [search](https://www.ebay.com/sch/i.html?_nkw=heavy+duty+power+strip+15A) |
@@ -180,6 +180,7 @@ weights, configuration and start command in their "Running it" section:
 
 - [Volta sPLIt, eight cards](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017#running-it)
 - [Volta Max uPLIft, eight cards](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#running-it)
+- [Volta 4X AmPLIfy, one board and much host memory](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4#run-it)
 - [Swift 1.5, one board](https://github.com/ProprietaryLegal/swift-1.5-v100#install): an unmodified 1Cat-vLLM release, the
   quickest proof that the hardware works
 - [every build](builds.md), with what each one still withholds
