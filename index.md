@@ -507,6 +507,11 @@ card, everything launched together, one bench on a quiet machine, then the pages
 Its automated optimization loop is borrowed, with credit, from the hill-climbing scripts published at <https://github.com/0xsero>. It builds nothing a person could not; it keeps an
 agent from skipping the steps above.
 
+When the layout leaves too little room for the weights, [PLI Custom Quant](https://github.com/ProprietaryLegal/pli-custom-quant)
+takes the memory and time budgets from Volta Builder. It measures which experts the model uses on your texts,
+how much each smaller form changes the result and where an extra bit helps most. The skill also covers dense
+models. It includes the eight-card example above and a smaller one you can run on a processor.
+
 ## Part 10: Every final build and every source
 
 **The builds** ([numbers](builds.md)):
