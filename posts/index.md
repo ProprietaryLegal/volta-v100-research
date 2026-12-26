@@ -1,0 +1,11 @@
+# Notes from the V100 builds
+
+Nick Mermiges, Esq., PLI Labs · December 26, 2026
+
+Each post follows one decision we made on our own hardware, what we measured and where the approach falls short.
+
+- [Volta 12X AmPLIfy and the pause in the middle of an answer](volta-12x-amplify.md) — What happens to your answer when somebody else opens a long file?
+- [Volta 8X AmPLIfy and the cost of making an expert smaller](volta-8x-amplify.md) — Which parts of a model get the space when the whole thing won’t fit?
+- [Volta 4X AmPLIfy and the work we left to the processor](volta-4x-amplify.md) — When is moving the weights slower than doing the work where they sit?
+
+[Volta V100 research](../index.md) · [Builds and measurements](../builds.md)

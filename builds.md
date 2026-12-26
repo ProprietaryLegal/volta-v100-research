@@ -45,7 +45,6 @@ HumanEval+, 97.0 on MATH-500, 86.4 on MMLU-Pro) and release history are in its
 ## Volta 8X AmPLIfy
 
 Repository: <https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4> ·
-[model card](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) ·
 [what worked, and what did not](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/what-worked.md)
 
 DeepSeek-V4.1-Flash-1214 on eight cards with all 15,360 routed experts on the cards: 7,449 in the model's own 4-bit
@@ -63,7 +62,7 @@ text, greedy. Lengths are rounded.
 | **Several requests together** | Four prompts of 128,000: all read after 55 s, then 340 tok/s in sum |
 | **Context and KV cache** | 524,288 tokens per request, four slots, all four filled at once in test; the fullest card then held 32,263 MiB |
 | **Accuracy** | The same next token as the full model at 95.2 % of the positions, the mean of six kinds of public text (142,214 positions; the full model with itself: 98.5 % on five texts). No benchmark set has been run |
-| **Can you start it?** | Yes: `git clone` and `scripts/install.sh` bring the compiler, the engine, 352 GB of weights and the start. Its model files are still being uploaded (26 December); until they are all there the script stops at the first missing one and goes on when started again. What we tried of it, and how long a start takes, stands in its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md) |
+| **Can you start it?** | **Upload in progress on December 26.** The installer stops at a missing file and can continue later. What we tried of it, and how long a start takes, stands in its [RUNNING.md](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/RUNNING.md) |
 
 The first release, of 2026-12-21, had every expert at 2.8 bits, from [Avifenesh's pack](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw).
 Its [figures](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/measurements-2026-12-21.md) and [its optimizations](optimizations/volta-8x-amplify.md) are kept.
