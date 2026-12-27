@@ -10,7 +10,7 @@ Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal
 
 ## What works today
 
-As of 2026-12-26. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
+As of 2026-12-27. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
 build's own page.
 
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
