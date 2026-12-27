@@ -169,7 +169,7 @@ pipeline parallelism. Everything on this page runs on it. The pieces, and whose 
 | The QPN kernels for NVFP4 and FP8 | 4-bit and 8-bit weights unpacked into FP16 tensor-core operands, with no shared memory in the main loop | Dennis Vertzyas, [v100-skinny](https://github.com/dnv2003/v100-skinny); packaged into 1Cat by Peuqui, [#742](https://github.com/1CatAI/1Cat-vLLM/pull/742) |
 | The speculative drafter (DSpark) | A small model proposes five tokens; the big model checks all five in one pass and keeps the ones it agrees with | DeepSeek's design; the 1Cat verifier by yangzhuxinyzx, [#274](https://github.com/1CatAI/1Cat-vLLM/pull/274) |
 | The EXL3 engine for this model | EXL3 experts, attention inside CUDA graphs, the drafter, a 1M-token context. Our first eight-card build ran on it | rivetphilbot, [#1243](https://github.com/1CatAI/1Cat-vLLM/pull/1243); published by Phil Tompkins as [deepseek-v4.1-v100](https://github.com/philbert440/deepseek-v4.1-v100) |
-| Synchronous scheduling | Turning asynchronous scheduling off gave +55 % decode on a two-stage V100 build (UPSTREAM) | zambalee, [issue #852](https://github.com/1CatAI/1Cat-vLLM/issues/852) |
+| Synchronous scheduling | Turning asynchronous scheduling off gave +55 % decode on a two-stage V100 build (UPSTREAM) | zambalee, [issue #852](https://github.com/1CatAI/1CatRT/issues/852) |
 | The first run of the official checkpoint on twelve and on eight V100s | Three stages of four, or two; the legal stage cuts. About 3 tok/s (UPSTREAM) | PLI Labs, [#1031](https://github.com/1CatAI/1Cat-vLLM/pull/1031) |
 | The port of #1277 to two boards, and then to three | Below | PLI Labs |
 
