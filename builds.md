@@ -56,22 +56,22 @@ We built a text server for twelve 32 GB V100-SXM2 cards. Each group of four shar
 Repository: <https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4> ·
 [its optimizations](optimizations/volta-12x-amplify.md)
 
-DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-24: 185 W a card, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
-greedy, thinking off, prompts read cold, 1,024 tokens out, **one run per cell**.
+DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-27: 185 W on eight cards and 200 W on four, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
+greedy, thinking off, prompts read cold, 1,024 tokens out, **median of three runs per cell**.
 
 ![Writing and reading speed of one request by prompt length, code and prose, on Volta 12X AmPLIfy](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-light.svg)
 
-![Reading and writing speed of one chat by prompt length, before and after the release of 2026-12-24](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-change-light.svg)
+![Reading and writing speed of one chat by prompt length, before and after the release of 2026-12-27](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-change-light.svg)
 
-![What one to four chats write together at 128K tokens each, before and after the release of 2026-12-24](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-chats-light.svg)
+![What one to four chats write together at 128K tokens each, before and after the release of 2026-12-27](https://raw.githubusercontent.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/main/docs/img/speed-1214-chats-light.svg)
 
 | What | Figures |
 |---|---|
 | **Hardware** | 12x V100-SXM2-32GB on three NVLink boards; three pipeline stages of four tensor-parallel cards (layers 0-13, 14-27, 28-39) |
-| **Speed, one request** | Writing, code / prose: 273.5 / 146.0 tok/s after a 1K prompt, 283.7 / 141.5 after 32K, 286.8 / 154.9 after 128K, 252.0 / 147.7 after 256K. Reading: 9,715 tok/s at 128K (first token after 13.5 s), 9,442 at 256K (27.8 s) |
-| **A follow-up in a long chat** | On a chat of 131,072 tokens: first word after 0.52 s for 1,024 new tokens, 1.00 s for 4,096 |
-| **Several requests together** | 32K tokens each, released together, each request's own writing rate summed: code 508 tok/s for two, 660 for three, 709 for four; prose 264 / 347 / 353. A pipeline step carries one request, so the sum stops growing at the number of stages. Eight: 704 tok/s code and 392 prose at 1K (last first token after 3 to 4 s); 398 prose at 8K; 410 prose at 32K. With code at 8K and 32K the first of the eight had finished before the last began to write, so there is no sum. |
-| **A long read beside chats that write** | 128,000 tokens read beside one / two / three writers in 15.8 / 18.6 / 21.3 s, longest pause of a writer 0.09 to 0.12 s; with the read not cut into parts 22.5 / 23.6 / 24.2 s and 1.00 to 1.09 s |
+| **Speed, one request** | Code / prose after 1K, 312.0 / 169.2 tok/s. After 32K, 325.9 / 164.1. After 128K, 329.8 / 181.9. After 256K, 292.6 / 174.2. Code reads at 10,652 tok/s at 128K (12.3 s) and 10,300 at 256K (25.5 s). |
+| **A follow-up in a long chat** | On chats starting at 131,072 tokens, median first token after 0.45 s for 1,024 new tokens and 0.84 s for 4,096. |
+| **Several requests together** | At 32K per request, two, three and four chats wrote 587, 743 and 604 tok/s for code and 306, 387 and 258 for prose. Eight at 1K wrote 447 for code and 246 for prose. |
+| **A long read beside chats that write** | At 128,000 tokens the read took 14.20–14.37 s with one writer, 16.68–16.82 s with two and 20.78–21.00 s with three. The worst pause was 149 ms with slicing and 923 ms without. |
 | **Context and KV cache** | 524,288 tokens per request, eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,593 of the 31,998 MiB we allow it, at 75 C at most. |
 | **Accuracy** | It repeats its own seven long reference answers token for token. No benchmark set for answer quality has been run on 1214: **quality not established** |
 | **Can you start it?** | Yes, since 2026-12-25: the repository holds the whole engine, every kernel's source, the converters and the scripts, and `scripts/install.sh` does the rest ([RUNNING.md](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md)) |

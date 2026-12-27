@@ -60,13 +60,16 @@ The parts, each MEASURED alone on the cards (185 W; a part's time is not the ser
 | A whole six-row layer with both changes between its halves in one small program (`SLIM_SETTLE6`) | 326 us | 319 to 321 us | 24 KB of code in place of 80. In the server it gave more than the layer said: every writing cell 3.6 to 5.3 % faster |
 
 **A long read beside chats that write** (`READ_SLICES`). A prompt chunk used to pass a board in one piece, and every writer waited behind it. Now it is cut
-between layers into parts of about 30 ms, with a round for every writer in between. One switch, off and on in one server, a 128,000-token read, every answer the same:
+between layers into parts of about 30 ms, with a round for every writer in between. On December 27 we ran twice without slicing and three times with it. At 128K on December 27, one chat wrote 329.8 tokens/s for code and 181.9 for prose. The first token arrived in 12.3 seconds. Eight cards ran at a 185 W limit and four at 200 W.
 
-| Chats writing | Read, off | Read, on | Writers together, off | On | Longest pause, off | On |
-|---|---:|---:|---:|---:|---:|---:|
-| 1 | 22.5 s | 15.8 s | 48 tok/s | 63 tok/s | 1.08 s | 0.12 s |
-| 2 | 23.6 s | 18.6 s | 148 tok/s | 174 tok/s | 1.09 s | 0.09 s |
-| 3 | 24.2 s | 21.3 s | 192 tok/s | 202 tok/s | 1.00 s | 0.09 s |
+|Writers|Read slices|Read (s)|Writing sum (tok/s)|Longest pause (ms)|
+|---:|---|---:|---:|---:|
+|1|off|20.11–20.14|55.4–55.7|897–900|
+|1|on|14.2–14.37|71.4–72.2|61–149|
+|2|off|20.9–20.93|168.2–168.6|911–912|
+|2|on|16.68–16.82|195.3–198|68–148|
+|3|off|21.79–21.91|210.4–212.3|921–923|
+|3|on|20.78–21|206.2–208.6|73–79|
 
 What serves of these is in the kit's table. **What lost** is on [the list of failures](what-did-not-work.md): asking for the next weights ahead,
 walking a program's code ahead of its launch, a router fused with the shared expert, the shared expert started before the router, copy engines through host memory where a direct way exists, and a second

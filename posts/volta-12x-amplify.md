@@ -2,9 +2,11 @@
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 
+Updated December 27, 2026
+
 An answer is coming across your screen. Somebody else hands the server a long file. How long do you have to sit there before the next word appears?
 
-We put that question to Volta 12X AmPLIfy, our build of DeepSeek V4.1 Flash 1214 on twelve Tesla V100 cards. With one chat writing prose, the longest pause we saw was 1.08 seconds. After we changed the way the server reads, it was 0.12 seconds. And the other person got an answer sooner, too.
+We put that question to Volta 12X AmPLIfy, our build of DeepSeek V4.1 Flash 1214 on twelve Tesla V100 cards. With one chat writing prose, cutting the read into smaller pieces reduced the longest pause from 900 milliseconds to 149.
 
 ## Who gets the next turn?
 
@@ -12,15 +14,15 @@ The cards come four to a board. Each board runs a section of the model. Between 
 
 The server can keep eight conversations ready. But a board that is busy reading a long document can keep another conversation waiting. We cut a long read into pieces of about 30 milliseconds. Between pieces we let every writer take a turn.
 
-On December 24 we sent a prompt of 128,000 tokens while the server was writing. A token is a piece of text, often part of a word. We ran the test four times on the same running server, with the change on, off, off and on. We averaged the two runs in each state and took the worst pause in each pair. The answers were identical in all four runs.
+On December 27 we sent a prompt of 128,000 tokens while the server was writing. We ran four laps with slicing on, off, off and on. The answers matched over the parts we could compare. We ran one more lap with slicing on to measure the variation in pauses.
 
-With one writer, the read took 22.5 seconds before the change and 15.8 after. The writer went from 48 to 63 tokens a second. There was a price. When we sent two to four equal prompts at the same instant, the median finish time was 1.2 to 1.5 percent later. One group of four took 7 percent longer. We kept the change.
+With one writer, the read took 20.11 to 20.14 seconds without slicing and 14.20 to 14.37 with it. The writer went from about 56 to 72 tokens a second. With three writers, the worst pause fell from 923 to 79 milliseconds, though the writers together lost a little speed.
 
 ## What one person sees
 
-In the [December 24 speed tests](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/speed-1214.md), a single new prompt of 131,072 tokens took 13.5 seconds to get an answer started. Once it started, we saw 286.8 tokens a second on code and 154.9 on prose.
+In the [December 27 speed tests](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/speed-1214.md), a single new prompt of 131,072 tokens took 12.3 seconds to get an answer started. Once it started, we saw 329.8 tokens a second on code and 181.9 on prose.
 
-We limited each card to 185 watts. Memory ran at 1,053 MHz on eight cards and 877.5 MHz on four. We ran each case once, with nothing saved from the prompt, thinking off and 1,024 tokens out, taking the most likely token each time. The published build includes three subsequent fixes with the same settings.
+We limited eight cards to 185 watts and four to 200 watts. Memory ran at 1,053 MHz on eight cards and 877.5 MHz on four. We report medians of three cold runs with thinking off and 1,024 output tokens, taking the most likely token each time.
 
 Even a greeting can go wrong. Without a system prompt, 17 of 36 short greetings produced stray tags or line breaks. We have no benchmark score for the quality of this model’s answers.
 
