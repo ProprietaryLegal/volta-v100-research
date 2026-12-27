@@ -520,6 +520,7 @@ models. It includes the eight-card example above and a smaller one you can run o
 - [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4): twelve cards, 1214, every routed expert at NVFP4 precision on the cards.
 - [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4): eight cards, 1214, all routed experts on the cards: nearly half in the model's own 4-bit form, the others in EXL3 at 2.4 bits on average.
 - [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4): four cards, 1214, every routed expert in the model's own 4-bit form in host memory, two fifths of them on the cards as well.
+- [V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4): four cards, NemoChonk-Nano 95B in Mistral's own 4-bit weights, every expert on the cards.
 - [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4): eight cards, the most-used experts at NVFP4 precision. [Hugging Face package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4).
 - [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017): eight cards, compressed experts, all on the cards.
 - [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100): eight cards, every expert at NVFP4 precision, the overflow in host RAM.
@@ -532,7 +533,7 @@ models. It includes the eight-card example above and a smaller one you can run o
 [the decision table](method/decision-table.md) · [the source research](research/README.md) ·
 [every external source](sources.md) · [credits](CREDITS.md).
 
-**Upstream, where the work that matters most lives:** [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) ·
+**Upstream, where the work that matters most lives:** [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) · [1CatRT](https://github.com/1CatAI/1CatRT) ·
 [v100-skinny](https://github.com/dnv2003/v100-skinny) · [vLLM](https://github.com/vllm-project/vllm).
 
 *Published by [PLI Labs](https://proprietarylegal.ai/labs.html), the open research arm of Proprietary Legal
