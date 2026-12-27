@@ -13,6 +13,18 @@ Every number is **MEASURED** on our hardware with its date, power limit and cloc
 has run on that configuration. tok/s is tokens per second; "prefill" is prompt reading; a *slot* keeps one
 conversation's memory (its KV cache) on the cards, so that the next turn reads only what is new.
 
+## V100 Mega Speed Honeypot
+
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/ROADMAP.md)
+
+NemoChonk-Nano 95B (Mistral 5 Nano, a mixture of experts) on the four 32 GB V100-SXM2 cards of one NVLink board, in Mistral's own MXFP4 weights. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with 18 kernels of ours.
+
+**MEASURED on December 27, 2026.** 200 W a card, memory clock 1,053 MHz, nothing else running, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4#measurements).
+
+- **Reading.** A cold prompt of 115,808 tokens: 14,478 tok/s, first token after 8.0 s; 1CatRT v2.1.0 reads it at 9,582. The best length gives 15,300, against 10,000. A follow-up of 1,200 tokens in a chat of 174,526 starts after 0.13 s.
+- **Writing.** 270 to 380 tok/s in one chat, by the kind of text and the temperature; 24 chats together 1,550.
+- **Limits.** One machine, one night. The model is a preview, and we did not test its answers for quality.
+
 ## Inkling 2 Small on Volta 12X AmPLIfy
 
 [Serving build](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) · [Model files and download status](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) · [Installation](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md) · [The second question](posts/inkling-2-small.md)
