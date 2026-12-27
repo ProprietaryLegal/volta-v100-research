@@ -4,6 +4,7 @@ The newest builds keep their notes in their own repositories. Each page covers t
 
 | Page | Build | Cards |
 |---|---|---|
+| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/docs/kernels.md) | Qwen4-35B-A3B on four 16 GB V100s, on 1CatRT | 4 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) | V100 Mega Speed Honeypot: NemoChonk-Nano 95B on 1CatRT | 4 |
 | [What worked and what lost time](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md) | Inkling 2 Small on Volta 12X AmPLIfy | 12 |
 | [volta-12x-amplify.md](volta-12x-amplify.md) | Volta 12X AmPLIfy: every expert at NVFP4 precision on the cards | 12 |

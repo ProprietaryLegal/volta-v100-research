@@ -8,6 +8,9 @@ If we have missed or misdescribed a contribution, please open an issue and we wi
 
 | Who | What | Licence |
 |---|---|---|
+| **Qwen** | [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | Apache-2.0 |
+| **RadixArk** | [Qwen4-35B-A3B-NVFP4](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4), the weights our Qwen4 build serves unchanged, and the [drafter](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2) that Inco AI started from | Apache-2.0 |
+| **Inco AI** | [Qwen4-35B-A3B-DFlash2](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2), the drafter of our Qwen4 build | Apache-2.0 |
 | **Mistral AI** | [NemoChonk-Nano 95B](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) and its MXFP4 weights, served unchanged | Mistral 5 Ecosystem Open Weight License |
 | **Thinking Machines Lab** | [Inkling 2 Small](https://huggingface.co/thinkingmachines/Inkling-2-Small), its tokenizer and draft model. See the [Model Acceptable Use Policy](https://thinkingmachines.ai/model-acceptable-use-policy). | Apache-2.0 |
 | **btbtyler09** | [Inkling 2 Small NVFP4](https://huggingface.co/btbtyler09/Inkling-2-Small-NVFP4/tree/b3ad9efcc3821a212aa3a87ee33fc96aa94465bf), the checkpoint we rearranged and calibrated. Our [Inkling credits](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/CREDITS.md) identify the kernel and reference sources. | Apache-2.0 |
@@ -23,7 +26,7 @@ If we have missed or misdescribed a contribution, please open an issue and we wi
 ## The engine: 1Cat-vLLM
 
 [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) (Apache-2.0) is the vLLM fork that keeps Volta and Turing
-cards serving current models. Our DeepSeek builds run on it. Inkling uses our own text engine. NemoChonk runs on [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's engine in Rust (MIT + NO CLAUDE License); [its credits](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/CREDITS.md) name the authors of the changes we took. The work of its authors that these builds use directly:
+cards serving current models. Our DeepSeek builds run on it. Inkling uses our own text engine. NemoChonk and Qwen4 run on [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's engine in Rust (MIT + NO CLAUDE License); the credits of [NemoChonk](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/CREDITS.md) and [Qwen4](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/CREDITS.md) name the authors of the changes we took. The work of its authors that these builds use directly:
 
 | Pull request or issue | Author | State (2026-11-18) | What it is | How these builds use it |
 |---|---|---|---|---|

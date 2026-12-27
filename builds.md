@@ -13,6 +13,20 @@ Every number is **MEASURED** on our hardware with its date, power limit and cloc
 has run on that configuration. tok/s is tokens per second; "prefill" is prompt reading; a *slot* keeps one
 conversation's memory (its KV cache) on the cards, so that the next turn reads only what is new.
 
+## Qwen4-35B-A3B on four 16 GB V100s
+
+[Serving build](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4) · [Installation](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/ROADMAP.md)
+
+Qwen4-35B-A3B (a mixture of experts) in RadixArk's NVFP4 weights with Inco AI's DFlash 2 drafter, for four V100 cards of 16 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. The scripts look at the links between the cards. With NVLink every card works on every layer. Without it each card holds a run of the layers, or `LAYOUT=tensor` puts all cards on every layer there too.
+
+**MEASURED on December 27, 2026** on four V100-SXM2-32GB cards, each held to 16,144 MiB, which is what the driver gives on a real 16 GB card. 185 W a card, memory clock 1,053 MHz, the other model servers on the machine stopped, every figure the mean of two runs unless it says one. "Without NVLink" is the same board with its links switched off in the engine. 1CatRT v2.1.0 answered the same questions on the same cards. Writing is prose, law and code in one chat of about 1,000 tokens at temperature 0. [All measurements](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4#measurements).
+
+- **Without NVLink, layers split.** A cold prompt of 149,194 tokens: 9,746 tok/s, first token after 15.3 s; 1CatRT v2.1.0 reads it at 1,229. Writing 186 to 251 tok/s, against 172 to 199. Four chats of 8,000 tokens together 600, against 379; one or two of them are no faster than in v2.1.0. Text only.
+- **Without NVLink, `LAYOUT=tensor`.** The same prompt at 2,341 tok/s, writing 218 to 266. It takes pictures, and it repeats a passage from 55,000 tokens back at 618 tok/s, where v2.1.0 and the split give 222.
+- **Two pairs of cards, NVLink inside each pair, `LAYOUT=tensor`, directly over PCIe.** A cold prompt of 29,366 tokens: 6,332 tok/s, writing 304 to 363. These were other cards, with mixed power limits and memory clocks ([conditions](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4#directly-over-pcie)).
+- **With NVLink.** A cold prompt of 115,395 tokens: 16,660 tok/s, first token after 6.9 s. Writing 428 to 541 tok/s. On ordinary text that is as fast as 1CatRT v2.1.0, not faster. A passage from 80,000 to 225,000 tokens back is repeated 2.1 times as fast (the farthest in one run).
+- **Limits.** Not run on real 16 GB cards, and not on cards without NVLink. One machine, one night. We did not test the model's answers for quality.
+
 ## V100 Mega Speed Honeypot
 
 [Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/ROADMAP.md)
