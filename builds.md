@@ -4,7 +4,7 @@ Every build of PLI Labs on Tesla V100 (Volta, sm_70) cards: its link, what it ru
 start it from the public files. The [front page](index.md#what-works-today) has the same builds in one table. Each is
 described on its own; what was tried and what lost is on its page under [optimizations/](optimizations/README.md).
 
-The V100 Mega Speed Honeypots V-12, V-8 and V-4 serve **DeepSeek-V4.1-Flash-1214**, each named for its number of cards (December 2026; called Volta 12X, 8X and 4X AmPLIfy until December 28). Three earlier DeepSeek builds serve the version before it,
+The number in V-4, V-8 and V-12 is the number of cards. The DeepSeek Honeypots V-12, V-8 and V-4 serve **DeepSeek-V4.1-Flash-1214** (December 2026; called Volta 12X, 8X and 4X AmPLIfy until December 28). Three earlier DeepSeek builds serve the version before it,
 **1017**. Both have 40 layers, 384 routed experts per layer, the DSpark drafter (a small model that proposes five tokens
 ahead) and the Engram memory (large lookup tables kept in host memory).
 
@@ -26,39 +26,45 @@ Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights wi
 - **Reading.** A cold prompt of 119,846 tokens on four cards: 3,950 tok/s, first token after 30.3 s; on eight 7,200 tok/s and 16.6 s. 1CatRT v2.1.0 reads it at 3,600 on four.
 - **Limits.** One machine, one day. We did not test the model's answers for quality.
 
-## Qwen4-35B-A3B on four 16 GB V100s
+## V100 Mega Speed Honeypot V-4: Qwen4-35B-A3B on four 16 GB cards
 
-[Serving build](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4) · [Installation](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/ROADMAP.md)
+Short: Qwen4 Honeypot V-4. Until December 28, 2026: V100-4x16GB-Qwen4-35B-A3B-NVFP4.
+
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/ROADMAP.md)
 
 Qwen4-35B-A3B (a mixture of experts) in RadixArk's NVFP4 weights with Inco AI's DFlash 2 drafter, for four V100 cards of 16 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. The scripts look at the links between the cards. With NVLink every card works on every layer. Without it each card holds a run of the layers, or `LAYOUT=tensor` puts all cards on every layer there too.
 
-**MEASURED on December 27, 2026** on four V100-SXM2-32GB cards, each held to 16,144 MiB, which is what the driver gives on a real 16 GB card. 185 W a card, memory clock 1,053 MHz, the other model servers on the machine stopped, every figure the mean of two runs unless it says one. "Without NVLink" is the same board with its links switched off in the engine. 1CatRT v2.1.0 answered the same questions on the same cards. Writing is prose, law and code in one chat of about 1,000 tokens at temperature 0. [All measurements](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4#measurements).
+**MEASURED on December 27, 2026** on four V100-SXM2-32GB cards, each held to 16,144 MiB, which is what the driver gives on a real 16 GB card. 185 W a card, memory clock 1,053 MHz, the other model servers on the machine stopped, every figure the mean of two runs unless it says one. "Without NVLink" is the same board with its links switched off in the engine. 1CatRT v2.1.0 answered the same questions on the same cards. Writing is prose, law and code in one chat of about 1,000 tokens at temperature 0. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#measurements).
 
 - **Without NVLink, layers split.** A cold prompt of 149,194 tokens: 9,746 tok/s, first token after 15.3 s; 1CatRT v2.1.0 reads it at 1,229. Writing 186 to 251 tok/s, against 172 to 199. Four chats of 8,000 tokens together 600, against 379; one or two of them are no faster than in v2.1.0. Text only.
 - **Without NVLink, `LAYOUT=tensor`.** The same prompt at 2,341 tok/s, writing 218 to 266. It takes pictures, and it repeats a passage from 55,000 tokens back at 618 tok/s, where v2.1.0 and the split give 222.
-- **Two pairs of cards, NVLink inside each pair, `LAYOUT=tensor`, directly over PCIe.** A cold prompt of 29,366 tokens: 6,332 tok/s, writing 304 to 363. These were other cards, with mixed power limits and memory clocks ([conditions](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4#directly-over-pcie)).
+- **Two pairs of cards, NVLink inside each pair, `LAYOUT=tensor`, directly over PCIe.** A cold prompt of 29,366 tokens: 6,332 tok/s, writing 304 to 363. These were other cards, with mixed power limits and memory clocks ([conditions](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#directly-over-pcie)).
 - **With NVLink.** A cold prompt of 115,395 tokens: 16,660 tok/s, first token after 6.9 s. Writing 428 to 541 tok/s. On ordinary text that is as fast as 1CatRT v2.1.0, not faster. A passage from 80,000 to 225,000 tokens back is repeated 2.1 times as fast (the farthest in one run).
 - **Limits.** Not run on real 16 GB cards, and not on cards without NVLink. One machine, one night. We did not test the model's answers for quality.
 
-## V100 Mega Speed Honeypot
+## V100 Mega Speed Honeypot V-4: NemoChonk-Nano 95B on four cards
 
-[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/ROADMAP.md)
+Short: NemoChonk Honeypot V-4.
+
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/ROADMAP.md)
 
 NemoChonk-Nano 95B (Mistral 5 Nano, a mixture of experts) on the four 32 GB V100-SXM2 cards of one NVLink board, in Mistral's own MXFP4 weights. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with 18 kernels of ours.
 
-**MEASURED on December 27, 2026.** 200 W a card, memory clock 1,053 MHz, nothing else running, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4#measurements).
+**MEASURED on December 27, 2026.** 200 W a card, memory clock 1,053 MHz, nothing else running, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4#measurements).
 
 - **Reading.** A cold prompt of 115,808 tokens: 14,478 tok/s, first token after 8.0 s; 1CatRT v2.1.0 reads it at 9,582. The best length gives 15,300, against 10,000. A follow-up of 1,200 tokens in a chat of 174,526 starts after 0.13 s.
 - **Writing.** 270 to 380 tok/s in one chat, by the kind of text and the temperature; 24 chats together 1,550.
 - **Limits.** One machine, one night. The model is a preview, and we did not test its answers for quality.
 
-## Inkling 2 Small on Volta 12X AmPLIfy
+## V100 Mega Speed Honeypot V-12: Inkling 2 Small on twelve cards
 
-[Serving build](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) · [Model files and download status](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) · [Installation](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md) · [The second question](posts/inkling-2-small.md)
+Short: Inkling Honeypot V-12. Until December 28, 2026: Volta 12X AmPLIfy.
 
-We built a text server for twelve 32 GB V100-SXM2 cards. Each group of four shares work over NVLink. The input, middle and output groups hold 17, 16 and 15 layers respectively. We kept the experts in NVFP4 and calibrated the dense weights at 8 or 9 bits. See [the design](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/design.md) and [the changes we kept and dropped](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md).
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) · [Model files and download status](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/RUNNING.md) · [The second question](posts/inkling-2-small.md)
 
-**MEASURED on December 26, 2026.** We measured these speeds before repairing a timing fault that could stop the server. The input and middle groups were limited to 185 W per card and the output group to 200 W. Memory clocks were 1,053 MHz on the outer groups and 877 MHz in the middle. We used local HTTP requests on one machine. [All measurements and conditions](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4#measurements).
+We built a text server for twelve 32 GB V100-SXM2 cards. Each group of four shares work over NVLink. The input, middle and output groups hold 17, 16 and 15 layers respectively. We kept the experts in NVFP4 and calibrated the dense weights at 8 or 9 bits. See [the design](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/design.md) and [the changes we kept and dropped](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/what-worked.md).
+
+**MEASURED on December 26, 2026.** We measured these speeds before repairing a timing fault that could stop the server. The input and middle groups were limited to 185 W per card and the output group to 200 W. Memory clocks were 1,053 MHz on the outer groups and 877 MHz in the middle. We used local HTTP requests on one machine. [All measurements and conditions](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4#measurements).
 
 - **Reading.** The answer began after 11.56 seconds for a cold prompt of 128,000 tokens. A follow-up with 877 new tokens took 0.279 seconds and one with 4,181 took 0.807 seconds. Each figure averages three trials with Title 28 of the United States Code.
 - **Writing.** With 127,642 tokens at the opening of the chat, we measured 277 tok/s on law and 383 on code. We averaged two questions each at temperature zero, with up to 500 output tokens. With four legal prompts at the same length and temperature, the combined rate averaged 554.5 tok/s over two runs of 768 output tokens per chat.
@@ -121,7 +127,7 @@ text, greedy. Lengths are rounded.
 | **Several requests together** | Four prompts of 128,000: all read after 55 s, then 340 tok/s in sum |
 | **Context and KV cache** | 524,288 tokens per request, four slots, all four filled at once in test; the fullest card then held 32,263 MiB |
 | **Accuracy** | The same next token as the full model at 95.2 % of the positions, the mean of six kinds of public text (142,214 positions; the full model with itself: 98.5 % on five texts). No benchmark set has been run |
-| **Can you start it?** | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4). What we tried of it, and how long a start takes, stands in its [RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/RUNNING.md) |
+| **Can you start it?** | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4). What we tried of it, and how long a start takes, stands in its [RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/RUNNING.md) |
 
 The first release, of 2026-12-21, had every expert at 2.8 bits, from [Avifenesh's pack](https://huggingface.co/Avifenesh/DeepSeek-V4.1-Flash-1214-EXL3-2.8bpw).
 Its [figures](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/measurements-2026-12-21.md) and [its optimizations](optimizations/volta-8x-amplify.md) are kept.

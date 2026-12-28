@@ -5,9 +5,9 @@ The newest builds keep their notes in their own repositories. Each page covers t
 | Page | Build | Cards |
 |---|---|---|
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/docs/kernels.md) | Muse Glimmer 1.5 30B V100 Mega Speed Honeypot, on 1CatRT | 1, 2, 4 and 8 |
-| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/docs/kernels.md) | Qwen4-35B-A3B on four 16 GB V100s, on 1CatRT | 4 |
-| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) | V100 Mega Speed Honeypot: NemoChonk-Nano 95B on 1CatRT | 4 |
-| [What worked and what lost time](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md) | Inkling 2 Small on Volta 12X AmPLIfy | 12 |
+| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) | Qwen4 Honeypot V-4: Qwen4-35B-A3B on four 16 GB cards, on 1CatRT | 4 |
+| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) | NemoChonk Honeypot V-4: NemoChonk-Nano 95B on four cards, on 1CatRT | 4 |
+| [What worked and what lost time](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/what-worked.md) | Inkling Honeypot V-12: Inkling 2 Small on twelve cards | 12 |
 | [volta-12x-amplify.md](volta-12x-amplify.md) | DeepSeek Honeypot V-12: every expert at NVFP4 precision on the cards | 12 |
 | [volta-8x-amplify.md](volta-8x-amplify.md) | DeepSeek Honeypot V-8, first release (2026-12-21): every expert at 2.8 bits (EXL3), all on the cards | 8 |
 | [how it works](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/design.md), [what was tried](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/tried.md) (in its repository) | DeepSeek Honeypot V-4: every expert at NVFP4 precision in host RAM, two fifths on the cards as well | 4 |
