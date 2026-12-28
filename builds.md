@@ -13,6 +13,19 @@ Every number is **MEASURED** on our hardware with its date, power limit and cloc
 has run on that configuration. tok/s is tokens per second; "prefill" is prompt reading; a *slot* keeps one
 conversation's memory (its KV cache) on the cards, so that the next turn reads only what is new.
 
+## Muse Glimmer 1.5 30B V100 Mega Speed Honeypot
+
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/ROADMAP.md)
+
+Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights with Meta's drafter, for one, two, four or eight V100 cards of 32 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. Up to four cards of a board work on every layer. Eight are two boards that read one long prompt together, or two servers beside each other.
+
+**MEASURED on December 28, 2026.** Power limit 200 W a card (185 W on the second board), memory clock 1,053 MHz, no other program on the cards, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards at the same power limit. Writing is one chat of about 1,000 tokens at temperature 1, the model's own setting, and low reasoning effort. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB#measurements).
+
+- **Writing.** One card 106 tok/s, two 196, four 329, the mean of four kinds of text; on four cards 246 for prose and 325 for code. 1CatRT v2.1.0 gives 233 on four.
+- **Several chats.** Four cards write 16 chats together at 1,270 tok/s, two servers of four 16 at 1,990.
+- **Reading.** A cold prompt of 119,846 tokens on four cards: 3,950 tok/s, first token after 30.3 s; on eight 7,200 tok/s and 16.6 s. 1CatRT v2.1.0 reads it at 3,600 on four.
+- **Limits.** One machine, one day. We did not test the model's answers for quality.
+
 ## Qwen4-35B-A3B on four 16 GB V100s
 
 [Serving build](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4) · [Installation](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/ROADMAP.md)

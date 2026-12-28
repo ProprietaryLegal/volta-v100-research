@@ -15,6 +15,7 @@ build's own page.
 
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
+| **1, 2, 4 or 8** | [Muse Glimmer 1.5 30B V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB) (2026-12-28) | Muse Glimmer 1.5 30B, text and pictures, in Meta's own NVFP4 weights | after 1K, temperature 1, the mean of prose, law, code and reasoning: one card 106 tok/s, two 196, four 329 | 30K: one card 1,290 tok/s, two 2,480, four 4,600, eight 7,960 | **Yes, it installs itself.** `git clone` and one script: engine, 19 GB of weights, start. It needs CUDA 12.8, Rust and 24 GB of memory |
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
 | **4**, 16 GB each, with or without NVLink (measured on 32 GB cards held to 16 GB, not run on real 16 GB cards) | [Qwen4-35B-A3B on four 16 GB V100s](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4) (2026-12-27) | Qwen4-35B-A3B in NVFP4: with NVLink text and pictures; without it text only, or pictures too at a slower reading speed | after 1K: with NVLink 541 tok/s code, 428 prose; without it 251 code, 186 prose | with NVLink 115K: 16,660 tok/s, first token after 6.9 s; without it 149K: 9,746 tok/s, 15.3 s | **Yes, it installs itself.** `git clone` and one script: engine, 47 GB of weights, start. It needs CUDA 12.8, Rust and 44 GB of memory, 31 without NVLink |
 | **4** (one board) | [V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) (2026-12-27) | NemoChonk-Nano 95B, text and pictures, in Mistral's own MXFP4 weights | after 1K: 324 tok/s code, 295 prose; after about 120K: 319 code, 294 prose | 116K: 14,478 tok/s, first token after 8.0 s | **Yes, it installs itself.** `git clone` and one script: kernels, engine, 63 GB of weights, start. It needs CUDA 12.8 and Rust |
@@ -33,6 +34,7 @@ most of its memory. In the DeepSeek builds, a small helper model guesses the nex
 
 ### Which one to clone
 
+- **One card, or two, or eight:** [Muse Glimmer 1.5 30B V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB). The cards that you name decide.
 - **One board of four cards:** [swift-1.5-v100](https://github.com/ProprietaryLegal/swift-1.5-v100). It runs on an
   unmodified 1Cat-vLLM release, so it also proves your hardware before you build anything.
 - **Four cards of 16 GB, with or without NVLink:** [Qwen4-35B-A3B on four 16 GB V100s](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4), measured on 32 GB cards held to 16 GB, not run on real 16 GB cards.
@@ -47,7 +49,7 @@ most of its memory. In the DeepSeek builds, a small helper model guesses the nex
 **Four things to know first**
 
 1. Volta needs CUDA 12 and driver branch 580. CUDA 13 removed it.
-2. Our DeepSeek builds use [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a fork of vLLM. Upstream vLLM no longer supports these cards. Inkling has its own text engine. NemoChonk and Qwen4 run on [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's engine in Rust.
+2. Our DeepSeek builds use [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a fork of vLLM. Upstream vLLM no longer supports these cards. Inkling has its own text engine. NemoChonk, Qwen4 and Muse Glimmer run on [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's engine in Rust.
 3. Keep tensor parallelism inside a board of four and put one pipeline stage on each board. Only the four cards of a
    board share fast links.
 4. Test card-to-card copies on your own host before you trust an answer. On ours, direct copies between cards behind
