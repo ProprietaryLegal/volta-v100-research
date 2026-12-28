@@ -8,9 +8,9 @@ The newest builds keep their notes in their own repositories. Each page covers t
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4/blob/main/docs/kernels.md) | Qwen4-35B-A3B on four 16 GB V100s, on 1CatRT | 4 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) | V100 Mega Speed Honeypot: NemoChonk-Nano 95B on 1CatRT | 4 |
 | [What worked and what lost time](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/what-worked.md) | Inkling 2 Small on Volta 12X AmPLIfy | 12 |
-| [volta-12x-amplify.md](volta-12x-amplify.md) | Volta 12X AmPLIfy: every expert at NVFP4 precision on the cards | 12 |
-| [volta-8x-amplify.md](volta-8x-amplify.md) | Volta 8X AmPLIfy, first release (2026-12-21): every expert at 2.8 bits (EXL3), all on the cards | 8 |
-| [how it works](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md), [what was tried](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/tried.md) (in its repository) | Volta 4X AmPLIfy: every expert at NVFP4 precision in host RAM, two fifths on the cards as well | 4 |
+| [volta-12x-amplify.md](volta-12x-amplify.md) | DeepSeek Honeypot 12X: every expert at NVFP4 precision on the cards | 12 |
+| [volta-8x-amplify.md](volta-8x-amplify.md) | DeepSeek Honeypot 8X, first release (2026-12-21): every expert at 2.8 bits (EXL3), all on the cards | 8 |
+| [how it works](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/design.md), [what was tried](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/tried.md) (in its repository) | DeepSeek Honeypot 4X: every expert at NVFP4 precision in host RAM, two fifths on the cards as well | 4 |
 | [volta-split.md](volta-split.md) | Volta sPLIt: every expert from a compressed record, all on the cards | 8 |
 | [volta-max-uplift.md](volta-max-uplift.md) | Volta Max uPLIft: the most-used experts at NVFP4 precision, all on the cards | 8 |
 | [volta-full-nvfp4.md](volta-full-nvfp4.md) | Volta Full NVFP4: every expert at NVFP4 precision, the overflow in host RAM (a reference build) | 8 |

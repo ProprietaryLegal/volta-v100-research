@@ -56,7 +56,7 @@
 <text x="530" y="196" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">Pipeline parallel (PP): the layers are cut</text>
 <text x="530" y="213" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">into runs. Only the hand-off between runs</text>
 <text x="530" y="230" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">crosses PCIe.</text>
-<text x="20" y="262" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b1f24" text-anchor="start">Twelve cards, three stages (Volta 12X AmPLIfy)</text>
+<text x="20" y="262" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b1f24" text-anchor="start">Twelve cards, three stages (DeepSeek Honeypot 12X)</text>
 <rect x="20" y="274" width="200" height="150" rx="6" fill="#f6f8fa" stroke="#57606a" stroke-width="1.2"/>
 <text x="32" y="296" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1b1f24" text-anchor="start">Stage 0: board 1</text>
 <text x="32" y="314" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1b1f24" text-anchor="start">layers 0 to 13</text>

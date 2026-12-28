@@ -15,14 +15,14 @@ as plainly as the wins.*
 | **1, 2, 4 or 8** | [Muse Glimmer 1.5 30B V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB) (2026-12-28) | Muse Glimmer 1.5 30B, text and pictures, in Meta's own NVFP4 weights | after 1K, temperature 1, the mean of prose, law, code and reasoning: one card 106 tok/s, two 196, four 329 | 30K: one card 1,290 tok/s, two 2,480, four 4,600, eight 7,960 | **Yes, it installs itself.** `git clone` and one script: engine, 19 GB of weights, start. It needs CUDA 12.8, Rust and 24 GB of memory |
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
 | **4**, 16 GB each, with or without NVLink (measured on 32 GB cards held to 16 GB, not run on real 16 GB cards) | [Qwen4-35B-A3B on four 16 GB V100s](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4) (2026-12-27) | Qwen4-35B-A3B in NVFP4: with NVLink text and pictures; without it text only, or pictures too at a slower reading speed | after 1K: with NVLink 541 tok/s code, 428 prose; without it 251 code, 186 prose | with NVLink 115K: 16,660 tok/s, first token after 6.9 s; without it 149K: 9,746 tok/s, 15.3 s | **Yes, it installs itself.** `git clone` and one script: engine, 47 GB of weights, start. It needs CUDA 12.8, Rust and 44 GB of memory, 31 without NVLink |
-| **4** (one board) | [V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) (2026-12-27) | NemoChonk-Nano 95B, text and pictures, in Mistral's own MXFP4 weights | after 1K: 324 tok/s code, 295 prose; after about 120K: 319 code, 294 prose | 116K: 14,478 tok/s, first token after 8.0 s | **Yes, it installs itself.** `git clone` and one script: kernels, engine, 63 GB of weights, start. It needs CUDA 12.8 and Rust |
-| **4** (one board) | [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form: all of them in host memory (260 GiB), two fifths on the cards as well | short prompts: 133 tok/s code, 114 prose; after 128K: 108 code, 107 prose | 128K: 6,804 tok/s, first token after 19.3 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start. It needs 308 GiB of memory |
-| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4). |
-| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-27) | 1214, experts in MXFP4 with the NVFP4 pack’s exact values | after 128K: 329.8 tok/s code, 181.9 prose | 128K: 10,652 tok/s, first token after 12.3 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 415 GB of converted weights, start |
+| **4** (one board) | [NemoChonk-Nano 95B V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) (2026-12-27) | NemoChonk-Nano 95B, text and pictures, in Mistral's own MXFP4 weights | after 1K: 324 tok/s code, 295 prose; after about 120K: 319 code, 294 prose | 116K: 14,478 tok/s, first token after 8.0 s | **Yes, it installs itself.** `git clone` and one script: kernels, engine, 63 GB of weights, start. It needs CUDA 12.8 and Rust |
+| **4** (one board) | [DeepSeek Honeypot 4X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form: all of them in host memory (260 GiB), two fifths on the cards as well | short prompts: 133 tok/s code, 114 prose; after 128K: 108 code, 107 prose | 128K: 6,804 tok/s, first token after 19.3 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start. It needs 308 GiB of memory |
+| **8** (two boards) | [DeepSeek Honeypot 8X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4). |
+| **12** (three boards) | [DeepSeek Honeypot 12X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) (2026-12-27) | 1214, experts in MXFP4 with the NVFP4 pack’s exact values | after 128K: 329.8 tok/s code, 181.9 prose | 128K: 10,652 tok/s, first token after 12.3 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 415 GB of converted weights, start |
 | **12** (three boards) | [Inkling 2 Small](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-26) | Volta 12X AmPLIfy, text only, NVFP4 experts and 8- and 9-bit dense matrices | 277 tok/s legal text and 383 code, two questions each at temperature zero in chats starting at 127,642 tokens | 128,000 tokens cold in 11.56 s, then a follow-up of 877 new tokens in 0.279 s, three trials each | See the [model files and download status](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) and [installation guide](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md). |
 
 Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
-[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017), [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) and [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100). Their figures are in [builds.md](builds.md).
+[Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017), [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) and [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100). Their figures are in [builds.md](builds.md).
 
 Each row has its own model, date, text and power settings ([builds.md](builds.md)), so the rows are not a ranking.
 *tok/s* is tokens per second; a token is about three quarters of a word. *Experts* are the parts of the model that take
@@ -59,11 +59,11 @@ them since October 2026, after months of serving smaller models on the same hard
 
 - **It works, and it is fast enough to use.** On twelve cards, MEASURED 2026-12-27 (median of three runs): after a 128K-token
   prompt, 329.8 tok/s writing code and 181.9 writing prose, the prompt read in 12.3 seconds
-  ([Volta 12X AmPLIfy](builds.md#volta-12x-amplify)). On eight cards, MEASURED 2026-12-26: after a prompt of 128,000
+  ([DeepSeek Honeypot 12X](builds.md#volta-12x-amplify)). On eight cards, MEASURED 2026-12-26: after a prompt of 128,000
   tokens, 319 tok/s writing code and 212 writing law, the prompt read in 11.2 seconds
-  ([Volta 8X AmPLIfy](builds.md#volta-8x-amplify)). On four cards with every expert in host memory, MEASURED 2026-12-26:
+  ([DeepSeek Honeypot 8X](builds.md#volta-8x-amplify)). On four cards with every expert in host memory, MEASURED 2026-12-26:
   short prompts, 133 tok/s writing code and 114 writing prose; a prompt of 128K tokens read in 19.3 seconds
-  ([Volta 4X AmPLIfy](builds.md#volta-4x-amplify)).
+  ([DeepSeek Honeypot 4X](builds.md#volta-4x-amplify)).
 - **Most of that speed is other people's work**, chiefly the [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) fork
   and the [v100-skinny](https://github.com/dnv2003/v100-skinny) kernels. [Part 3](#part-3-how-it-was-made-to-work-under-1cat-vllm)
   says who did what.
@@ -82,7 +82,7 @@ an idea applies to your machine, go to the [decision table](method/decision-tabl
 
 ![The build family tree: other people's work, PLI Labs' earlier builds, and the four Volta builds of November 2026](assets/family-tree.svg)
 
-*The family tree as of November 2026. Volta 8X and 4X AmPLIfy (December) are not drawn: they run on the twelve-card build's engine.*
+*The family tree as of November 2026. DeepSeek Honeypot 8X and 4X (December) are not drawn: they run on the twelve-card build's engine.*
 
 ## Part 1: Volta's architecture
 
@@ -116,7 +116,7 @@ thousands of rows at once, plenty of arithmetic per byte, and tensor-core kernel
 **4. The cards are joined by two very different wires.** Four cards share an SXM2 board with an NVLink 2.0 mesh.
 Boards reach each other, and the host, only through PCIe Gen3. MEASURED on our machines: adding four cards'
 partial results takes 5.28 microseconds inside a board and 30.8 across two boards
-([source](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/levers.md#did-not-work));
+([source](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/docs/levers.md#did-not-work));
 a card reads weights from host memory at 3.5 to 4.9 GB/s
 ([source](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100#what-did-not-work-or-is-not-yet-good)),
 about two hundred times slower than it reads its own.
@@ -152,7 +152,7 @@ smaller**, and decode is limited by the read. v100-skinny's NVFP4 kernel reaches
 ceiling at one row (UPSTREAM). So "NVFP4 cannot help on a V100" is wrong, and so is "fewer bits are always
 faster": unpacking costs instructions per weight, not per bit. Our 2-bit expert kernels read at only 290 to 415
 GB/s because they were limited by instructions issued, not by memory (MEASURED,
-[Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017#speed)).
+[Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017#speed)).
 
 **The comparison that surprised us.** One V100 has 3.3 times the memory bandwidth of a whole DGX Spark (900
 against 273 GB/s, both published). The Spark has the modern instructions; the old card has the wider road. For a
@@ -187,7 +187,7 @@ for three.
 
 **What the port was.** #1277 serves this model on one board by keeping a third of the experts in host memory. On
 fresh text it then ran at 25 tok/s against 97 warm, because of the fetches (MEASURED on one of our boards,
-[source](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/volta-split-1017/docs/four-card.md)).
+[source](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/docs/four-card.md)).
 Putting the second half of the model on a second board means no expert is ever fetched. That is Volta sPLIt:
 99 tok/s on the day of the port, before any optimization.
 
@@ -204,7 +204,7 @@ whether the change can alter the model's output: *bitwise* (same bits), *near-ti
 tokens were almost tied; gated), *rounding* (a different but equally valid rounding, judged by closeness) or
 *changes* (it does, and the row says what was done about it).
 
-### Volta 12X AmPLIfy (twelve cards, every expert native, all on the cards) · [full table](optimizations/volta-12x-amplify.md)
+### DeepSeek Honeypot 12X (twelve cards, every expert native, all on the cards) · [full table](optimizations/volta-12x-amplify.md)
 
 Serves DeepSeek-V4.1-Flash-1214 since 2026-12-17. The December work was kernels for the exact shape of a writing step (six
 rows: one token and five drafts), and row work in prompt reading split across the four cards of a board instead of being
@@ -216,7 +216,7 @@ of the same requests by -23.7 %
 ([what was done](optimizations/volta-12x-amplify.md#23-december-2026-every-kernel-and-every-hand-off-again)).
 
 The rows below are the November record on 1017, where each change was tested alone. MEASURED 2026-11-17 to 2026-11-19 at
-150 to 200 W per card ([source](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/docs/legacy-1017.md)).
+150 to 200 W per card ([source](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/legacy-1017.md)).
 
 | Change | Gave | Cost | Answers |
 |---|---|---|---|
@@ -231,7 +231,7 @@ The rows below are the November record on 1017, where each change was tested alo
 | *Lost:* one stage on the same eight cards with no pipeline | one request -3 %, three at once -41 %, long reads -26 % | - | - |
 | *Lost:* an exact four-card sum | 2.2 times the library's cost, and answers farther from the reference, not nearer | - | rounding |
 
-### Volta 8X AmPLIfy (eight cards, all experts on the cards) · [full table](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/blob/main/docs/what-worked.md)
+### DeepSeek Honeypot 8X (eight cards, all experts on the cards) · [full table](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md)
 
 DeepSeek-V4.1-Flash-1214. The release of 2026-12-26 has new kernels for writing and for reading and gives each expert
 the form that its use pays for. Four of the steps, each MEASURED 2026-12-24 or 25 at 185 W per card in four boots, off, on, on, off, with the same
@@ -255,7 +255,7 @@ The first release, with every expert at 2.8 bits, MEASURED 2026-12-21, 185 W per
 | *Lost:* decoding the weights with a lookup table | 1,722 against 240 microseconds a layer | - | - |
 | *Lost:* three prompt chunks in flight | changed all seven reference answers | - | rounding |
 
-### Volta 4X AmPLIfy (four cards, every expert native, all of them in host RAM) · [how it works](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md)
+### DeepSeek Honeypot 4X (four cards, every expert native, all of them in host RAM) · [how it works](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/design.md)
 
 DeepSeek-V4.1-Flash-1214. The cards have room for two fifths of the experts. MEASURED 2026-12-25 and 26, 200 W per card:
 
@@ -266,7 +266,7 @@ DeepSeek-V4.1-Flash-1214. The cards have room for two fifths of the experts. MEA
   expert crosses PCIe once for all of them;
 - **the next round is launched before the answer goes out**: the cards stand still 0.7 ms between two rounds.
 
-What lost, each with its number: [the build's own list](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/tried.md).
+What lost, each with its number: [the build's own list](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/tried.md).
 
 ### Volta sPLIt (eight cards, compressed experts) · [full table](optimizations/volta-split.md)
 
@@ -383,7 +383,7 @@ The long form is [method/decision-table.md](method/decision-table.md). The short
 |---|---|---|
 | The model fits one four-card board | tensor parallel 4, nothing else | the fast case |
 | It needs two or three boards | one pipeline stage per board; never one tensor-parallel group across boards | one hand-off per step over PCIe; a third stage adds capacity, not single-request speed |
-| It does not fit the cards at the precision you want | lower the precision of the least-used weights, or add a board. Do not fetch weights from host RAM in decode; with fast host memory the processor can compute the missing experts where they lie ([how](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4/blob/main/docs/design.md#what-a-missing-expert-costs)) | about a millisecond per expert per layer if you fetch, 0.20 to 0.25 if the processor computes |
+| It does not fit the cards at the precision you want | lower the precision of the least-used weights, or add a board. Do not fetch weights from host RAM in decode; with fast host memory the processor can compute the missing experts where they lie ([how](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/design.md#what-a-missing-expert-costs)) | about a millisecond per expert per layer if you fetch, 0.20 to 0.25 if the processor computes |
 | One request at a time | the decode-round levers; synchronous scheduling | 31 ms down to 23 ms per round on our eight cards |
 | Several long chats taking turns | one slot per chat, for its cache | seconds, not tens of seconds, to the first token |
 | Several requests truly at once | slots up to the number of stages | 1.3 to 1.5 times one stream; little beyond. The aim was high total throughput from several long requests at once; on this engine a pipeline step carries one request, so the gain stops at the number of stages. Batched decode inside a step exists upstream ([#1482](https://github.com/1CatAI/1Cat-vLLM/pull/1482)) and is not in these builds |
@@ -519,14 +519,14 @@ models. It includes the eight-card example above and a smaller one you can run o
 
 **The builds** ([numbers](builds.md)):
 
-- [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4): twelve cards, 1214, every routed expert at NVFP4 precision on the cards.
-- [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4): eight cards, 1214, all routed experts on the cards: nearly half in the model's own 4-bit form, the others in EXL3 at 2.4 bits on average.
-- [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4): four cards, 1214, every routed expert in the model's own 4-bit form in host memory, two fifths of them on the cards as well.
+- [DeepSeek Honeypot 12X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4): twelve cards, 1214, every routed expert at NVFP4 precision on the cards.
+- [DeepSeek Honeypot 8X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4): eight cards, 1214, all routed experts on the cards: nearly half in the model's own 4-bit form, the others in EXL3 at 2.4 bits on average.
+- [DeepSeek Honeypot 4X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4): four cards, 1214, every routed expert in the model's own 4-bit form in host memory, two fifths of them on the cards as well.
 - [Muse Glimmer 1.5 30B V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB): one, two, four or eight cards, Muse Glimmer 1.5 30B in Meta's own 4-bit weights.
 - [Qwen4-35B-A3B on four 16 GB V100s](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4): four cards of 16 GB, Qwen4-35B-A3B in NVFP4, with or without NVLink.
-- [V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4): four cards, NemoChonk-Nano 95B in Mistral's own 4-bit weights, every expert on the cards.
+- [NemoChonk-Nano 95B V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4): four cards, Mistral's own 4-bit weights, every expert on the cards.
 - [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4): eight cards, the most-used experts at NVFP4 precision. [Hugging Face package](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4).
-- [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017): eight cards, compressed experts, all on the cards.
+- [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017): eight cards, compressed experts, all on the cards.
 - [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100): eight cards, every expert at NVFP4 precision, the overflow in host RAM.
 - Earlier: [deepseek-v4-flash-v100](https://github.com/ProprietaryLegal/deepseek-v4-flash-v100), [swift-1.5-v100](https://github.com/ProprietaryLegal/swift-1.5-v100), [deepseek-v4.1-v100](https://github.com/ProprietaryLegal/deepseek-v4.1-v100) (a mirror of Phil Tompkins' engine), [the V100 notes in pli-labs](https://github.com/ProprietaryLegal/pli-labs/tree/main/research/v100).
 - Sister work on two DGX Sparks, a different chip: [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload).
