@@ -160,7 +160,7 @@ writing misses. MEASURED 2026-12-26: 200 W a card, memory clock 1,053 MHz, a 12-
 
 ## Volta Max uPLIft
 
-[![Volta Max uPLIft: 8x V100-SXM2-32GB; at 128K context: decode 148 tok/s on code, 146 on JSON, 79 on legal text, 77 on prose; prefill 2,727 to 3,145 tok/s, first token after 43.8 s; three requests together 176 tok/s, same tokens as each alone; KV cache: 524K tokens of context per request, two slots, a follow-up resumes in 0.69 s](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-max-uplift.svg)](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4)
+[![Volta Max uPLIft, a build for an October model on eight V100s, superseded by V-8](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/max-uplift.png)](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4)
 
 Repository: <https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4> ·
 [Hugging Face package, 556 GB](https://huggingface.co/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-hot_iq-8xV100-SXM2-PP2xTP4) ·
@@ -181,7 +181,7 @@ unless the row gives another date.
 
 ## Volta sPLIt
 
-[![Volta sPLIt: 8x V100-SXM2-32GB; at 128K context: decode 183 tok/s on code, 197 on JSON, 111 on legal text, 91 on prose; prefill 2,200 tok/s, first token after 59 s; one request at a time; KV cache: 524K tokens of context per request](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-split.svg)](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017)
+[![Volta sPLIt, a build for an October model on eight V100s, superseded by V-8](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/split.png)](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017)
 
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017> ·
 [Hugging Face card](https://huggingface.co/ProprietaryLegal/Volta-sPLIt-DeepSeek-V4.1-Flash-1017-8xV100-GGUF) ·
@@ -202,7 +202,7 @@ build, one request at a time, thinking off, greedy, 150 W per card, clock ceilin
 
 ## Volta Full NVFP4
 
-[![Volta Full NVFP4: 8x V100-SXM2-32GB plus host RAM; decode 28 to 30 tok/s on legal-style text; prefill 1,419 to 1,595 tok/s, a 498K-token prompt read in 326.6 s; one request at a time; KV pool 2.08M tokens, 524K context per request](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/volta-full-nvfp4.svg)](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100)
+[![Volta Full NVFP4, a build for an October model on eight V100s, superseded by V-8](https://raw.githubusercontent.com/ProprietaryLegal/ProprietaryLegal/main/assets/full-nvfp4.png)](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100)
 
 Repository: <https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100> ·
 [its optimizations](optimizations/volta-full-nvfp4.md)
