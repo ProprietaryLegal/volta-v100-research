@@ -2,7 +2,7 @@
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 
-Updated December 27, 2026
+Updated December 28, 2026
 
 An answer is coming across your screen. Somebody else hands the server a long file. How long do you have to sit there before the next word appears?
 
@@ -20,9 +20,9 @@ With one writer, the read took 20.11 to 20.14 seconds without slicing and 14.20 
 
 ## What one person sees
 
-In the [December 27 speed tests](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/speed-1214.md), a single new prompt of 131,072 tokens took 12.3 seconds to get an answer started. Once it started, we saw 329.8 tokens a second on code and 181.9 on prose.
+In the [December 28 speed tests](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/speed-1214.md), a single new prompt of 131,072 tokens took 9.0 seconds to get an answer started. Once it started, we saw 340.2 tokens a second on code and 191.4 on prose.
 
-We limited eight cards to 185 watts and four to 200 watts. Memory ran at 1,053 MHz on eight cards and 877.5 MHz on four. We report medians of three cold runs with thinking off and 1,024 output tokens, taking the most likely token each time.
+We limited eight cards to 185 watts and four to 200 watts. Memory ran at 1,053 MHz on eight cards and 877.5 MHz on four. We report medians of two or three cold runs with thinking off and 1,024 output tokens, taking the most likely token each time.
 
 Even a greeting can go wrong. Without a system prompt, 17 of 36 short greetings produced stray tags or line breaks. We have no benchmark score for the quality of this model’s answers.
 

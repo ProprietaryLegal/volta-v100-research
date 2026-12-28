@@ -23,7 +23,7 @@ all of them on, 1214 repeats its seven reference answers token for token.
 | **Next tile loaded during the current multiply** (`SCORE6`, `EXPERT_W2_K80`) | Volta's stand-in for the asynchronous copies of newer cards |
 | **Shared memory laid out against bank conflicts** (`QB6_XOR`, `WOB6_XOR`, `ATTN_BANKS`) | Neighbouring threads store to different banks |
 | **Replicated row work split across the four cards** (`HC_ROWS`, `GATE_ROWS`, `QKV_ROWS`, `C2_ROWS`) | In prompt reading, each card does a quarter of the rows and the results are gathered |
-| **Slots and memory** | Eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,593 of the 31,998 MiB we allow it, at 75 C at most. Key-value arrays that grow inside fixed address ranges, and lend their unused space to prompt reading |
+| **Slots and memory** | Eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,651 of the 31,998 MiB we allow it, at 68 C at most. Key-value arrays that grow inside fixed address ranges, and lend their unused space to prompt reading |
 
 **What it gave.** Between the benches of 2026-12-17 and 2026-12-20 one request wrote 5.9 to 8.2 % faster and read prompts
 of 32K and more 8.8 to 11.8 % faster. The last twelve switches, a higher memory clock on the middle stage and a lower power
@@ -74,6 +74,32 @@ between layers into parts of about 30 ms, with a round for every writer in betwe
 What serves of these is in the kit's table. **What lost** is on [the list of failures](what-did-not-work.md): asking for the next weights ahead,
 walking a program's code ahead of its launch, a router fused with the shared expert, the shared expert started before the router, copy engines through host memory where a direct way exists, and a second
 process on a card without NVIDIA's MPS service.
+
+## 28 December 2026: two boards read a long prompt
+
+Source: the [README](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/README.md#before-and-after-this-release) and the [kernel guide](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/LLM-README.md). In a long read the first board set the pace, and the
+other two waited for it. So the last board now does the attention of the first board's layers (`READ_HALF`), when one chat reads alone.
+
+**What it gave**, all fifteen changes together, against the bench of the day before at the same power and clocks: one chat reads 128K tokens at 14,577 tok/s and
+not 10,652 (+36.8 %), and 256K at 14,483 and not 10,300 (+40.6 %). When several chats read at once the gain is about 5 %. One chat writes 3 to 6 % faster. A follow-up on a chat of
+131,072 tokens starts after 0.40 s and not 0.45 (1,024 new tokens), and after 0.76 s and not 0.84 (4,096). [Every case](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/speed-1214.md).
+
+The kernels, each MEASURED alone on the cards (a part's time is not the server's gain):
+
+| What | Gave | Why it works |
+|---|---|---|
+| One card's quarter of the experts for a prompt step (`NATIVE_PROMPT`) | 4,092 rows: 10.30 to 9.30 ms | Gate and up together, then down, from the packed weights that are on the card already |
+| The index search of a prompt step, dealt by place (`INDEX_PLACE`) | an index layer: 0.4 to 1.1 ms at 90,000 keys, 5.8 to 17.9 ms at 400,000 | Each card scores a quarter of the keys with all 32 heads, not all keys with its own eight |
+| Small tiles for 65 to 256 rows (`FEW_ROWS`) | 0.16 to 0.22 ms a layer | cuBLAS cuts so few rows into too few tiles, and most of the card stands still |
+| The drafter's whole round in one graph (`DRAFT5`, `TAIL6`) | 661 to 552 us, and 220 to 36 us for the part that `TAIL6` replaces | Fewer launches, all in one captured graph |
+| The hand-off to the last board in two pieces (`PP_INPUT_FIRST`) | 57 to 70 us a round | What the next attention needs goes first |
+| Attention of the first two layers in one launch (`NEAR6`) | 24 us a round | One launch in place of seven |
+
+No figure of their own: only the rows that something still needs go through the last layers of a prompt (`LAST_ROWS`); NVIDIA's CUTLASS programs where they beat cuBLAS's choice (`CUTLASS`); weights that are read
+once a round leave the second-level cache first (`EVICT6`, `DOWN_Q5`); copies beside the work and not before it (`ENGRAM_BESIDE`, `RINGS_BESIDE`); and where an answer copies text from its chat, the next round
+starts before the last one has ended (`COPY_AHEAD`).
+
+**What lost.** A coarse output head that ranks the drafter's words before the exact one (`GUESS6`) cost 1.7 % more rounds and made writing slower. It stays off.
 
 ## The November record (1017)
 

@@ -79,23 +79,23 @@ Short: DeepSeek Honeypot V-12. Until December 28, 2026: Volta 12X AmPLIfy.
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4> ·
 [its optimizations](optimizations/volta-12x-amplify.md)
 
-DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-27: 185 W on eight cards and 200 W on four, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
-greedy, thinking off, prompts read cold, 1,024 tokens out, **median of three runs per cell**.
+DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-28: 185 W on eight cards and 200 W on four, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
+greedy, thinking off, prompts read cold, 1,024 tokens out, **medians: one to four chats up to 128K ran three times, the other cases twice**.
 
 ![Writing and reading speed of one request by prompt length, code and prose, on DeepSeek Honeypot V-12](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-light.svg)
 
-![Reading and writing speed of one chat by prompt length, before and after the release of 2026-12-27](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-change-light.svg)
+![Reading and writing speed of one chat by prompt length, before and after the release of 2026-12-28](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-change-light.svg)
 
-![What one to four chats write together at 128K tokens each, before and after the release of 2026-12-27](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-chats-light.svg)
+![What one to four chats write together at 128K tokens each, before and after the release of 2026-12-28](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-chats-light.svg)
 
 | What | Figures |
 |---|---|
 | **Hardware** | 12x V100-SXM2-32GB on three NVLink boards; three pipeline stages of four tensor-parallel cards (layers 0-13, 14-27, 28-39) |
-| **Speed, one request** | Code / prose after 1K, 312.0 / 169.2 tok/s. After 32K, 325.9 / 164.1. After 128K, 329.8 / 181.9. After 256K, 292.6 / 174.2. Code reads at 10,652 tok/s at 128K (12.3 s) and 10,300 at 256K (25.5 s). |
-| **A follow-up in a long chat** | On chats starting at 131,072 tokens, median first token after 0.45 s for 1,024 new tokens and 0.84 s for 4,096. |
-| **Several requests together** | At 32K per request, two, three and four chats wrote 587, 743 and 604 tok/s for code and 306, 387 and 258 for prose. Eight at 1K wrote 447 for code and 246 for prose. |
-| **A long read beside chats that write** | At 128,000 tokens the read took 14.20–14.37 s with one writer, 16.68–16.82 s with two and 20.78–21.00 s with three. The worst pause was 149 ms with slicing and 923 ms without. |
-| **Context and KV cache** | 524,288 tokens per request, eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,593 of the 31,998 MiB we allow it, at 75 C at most. |
+| **Speed, one request** | Code / prose after 1K, 326.1 / 178.3 tok/s. After 32K, 341.2 / 173.4. After 128K, 340.2 / 191.4. After 256K, 305.6 / 183.3. Code reads at 14,577 tok/s at 128K (9.0 s) and 14,483 at 256K (18.1 s). |
+| **A follow-up in a long chat** | On chats starting at 131,072 tokens, median first token after 0.40 s for 1,024 new tokens and 0.76 s for 4,096. |
+| **Several requests together** | At 32K per request, two, three and four chats wrote 618, 770 and 618 tok/s for code and 324, 404 and 266 for prose. Eight at 1K wrote 457 for code and 251 for prose. |
+| **A long read beside chats that write** | At 128,000 tokens the read took 13.46–13.57 s with one writer, 15.87–15.99 s with two and 19.82–20.07 s with three. The worst pause was 152 ms with slicing; without it, measured on December 27, 923 ms. |
+| **Context and KV cache** | 524,288 tokens per request, eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,651 of the 31,998 MiB we allow it. |
 | **Accuracy** | It repeats its own seven long reference answers token for token. No benchmark set for answer quality has been run on 1214: **quality not established** |
 | **Can you start it?** | Yes, since 2026-12-25: the repository holds the whole engine, every kernel's source, the converters and the scripts, and `scripts/install.sh` does the rest ([RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/RUNNING.md)) |
 

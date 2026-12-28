@@ -72,6 +72,7 @@ our work.
 | **Elliot Arledge** (`Infatoshi`) | [KernelBench](https://github.com/Infatoshi/kernelbench.com): the benchmark in which AI models write whole-step GPU kernels, with every run's audit published. Its `mega`, `hard`, `cuda` and `mini` folders are MIT | the test list and the "one kernel for a whole step" section of [the kernel guide](method/kernel-building.md#one-kernel-for-a-whole-step-what-kernelbench-adds). Ideas and figures, cited; no code copied |
 | **OpenMMLab** | TurboMind's sm_70 GEMM code, carried by 1Cat-vLLM | the operand decoders our prefill expert kernel keeps |
 | **NVIDIA** | The Volta, Ampere, Hopper and Blackwell tuning guides; compute-sanitizer | the kernel rules |
+| **NVIDIA** | [CUTLASS](https://github.com/NVIDIA/cutlass) v4.4.2 (BSD-3-Clause) | four of its multiply programs, used as they are, read prompts in DeepSeek Honeypot V-12 |
 
 ## What PLI Labs sent upstream
 

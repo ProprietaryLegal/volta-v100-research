@@ -50,6 +50,7 @@ the other.
 | Probabilistic sharded drafts for thinking mode | Volta sPLIt | +0.05 to +0.15 accepted drafts, +0.5 to +1.55 ms per round: -3.1 to +0.6 % tok/s | same |
 | Draft temperature 1.2 or 0.85 | Volta sPLIt | -2.9 % tok/s, or about 0 | same |
 | 3 or 4 drafts per round | Volta sPLIt | refused at boot: the drafter checkpoint's block size is 5 | same |
+| A coarse output head ranks the drafter's words, the exact one scores only the leaders (`GUESS6`) | DeepSeek Honeypot V-12 (1214) | 1.7 % more rounds; writing got slower | [kernel guide](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/LLM-README.md#v41draft5) |
 
 ## 4. The kernel was not limited by what the idea fixed
 
