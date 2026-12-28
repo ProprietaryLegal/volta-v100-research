@@ -1,4 +1,4 @@
-# DeepSeek Honeypot V-12: every optimization
+# DeepSeek Megaspeed Honeypot V-12: every optimization
 
 Build: twelve V100-SXM2-32GB in three NVLink boards, three pipeline stages of four tensor-parallel cards (layers 0 to
 13, 14 to 27, 28 to 39). All 15,360 routed experts are in card memory at NVFP4 precision: none is compressed further and

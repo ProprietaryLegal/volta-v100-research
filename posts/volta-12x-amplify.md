@@ -1,4 +1,4 @@
-# DeepSeek Honeypot V-12 and the pause in the middle of an answer
+# DeepSeek Megaspeed Honeypot V-12 and the pause in the middle of an answer
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 
@@ -6,7 +6,7 @@ Updated December 28, 2026
 
 An answer is coming across your screen. Somebody else hands the server a long file. How long do you have to sit there before the next word appears?
 
-We put that question to DeepSeek Honeypot V-12, our build of DeepSeek V4.1 Flash 1214 on twelve Tesla V100 cards. With one chat writing prose, cutting the read into smaller pieces reduced the longest pause from 900 milliseconds to 149.
+We put that question to DeepSeek Megaspeed Honeypot V-12, our build of DeepSeek V4.1 Flash 1214 on twelve Tesla V100 cards. With one chat writing prose, cutting the read into smaller pieces reduced the longest pause from 900 milliseconds to 149.
 
 ## Who gets the next turn?
 

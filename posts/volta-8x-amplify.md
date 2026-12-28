@@ -1,4 +1,4 @@
-# DeepSeek Honeypot V-8 and the cost of making an expert smaller
+# DeepSeek Megaspeed Honeypot V-8 and the cost of making an expert smaller
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 

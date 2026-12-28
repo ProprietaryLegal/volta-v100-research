@@ -4,7 +4,7 @@ Every build of PLI Labs on Tesla V100 (Volta, sm_70) cards: its link, what it ru
 start it from the public files. The [front page](index.md#what-works-today) has the same builds in one table. Each is
 described on its own; what was tried and what lost is on its page under [optimizations/](optimizations/README.md).
 
-The number in V-4, V-8 and V-12 is the number of cards. The DeepSeek Honeypots V-12, V-8 and V-4 serve **DeepSeek-V4.1-Flash-1214** (December 2026; called Volta 12X, 8X and 4X AmPLIfy until December 28). Three earlier DeepSeek builds serve the version before it,
+The number in V-4, V-8 and V-12 is the number of cards. The DeepSeek Megaspeed Honeypots V-12, V-8 and V-4 serve **DeepSeek-V4.1-Flash-1214** (December 2026; called Volta 12X, 8X and 4X AmPLIfy until December 28). Three earlier DeepSeek builds serve the version before it,
 **1017**. Both have 40 layers, 384 routed experts per layer, the DSpark drafter (a small model that proposes five tokens
 ahead) and the Engram memory (large lookup tables kept in host memory).
 
@@ -13,22 +13,22 @@ Every number is **MEASURED** on our hardware with its date, power limit and cloc
 has run on that configuration. tok/s is tokens per second; "prefill" is prompt reading; a *slot* keeps one
 conversation's memory (its KV cache) on the cards, so that the next turn reads only what is new.
 
-## Muse Glimmer 1.5 30B V100 Mega Speed Honeypot
+## V100 Megaspeed Honeypot V-1 to V-8: Muse Glimmer 1.5 30B on one to eight cards
 
-[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/ROADMAP.md)
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/ROADMAP.md)
 
 Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights with Meta's drafter, for one, two, four or eight V100 cards of 32 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. Up to four cards of a board work on every layer. Eight are two boards that read one long prompt together, or two servers beside each other.
 
-**MEASURED on December 28, 2026.** Power limit 200 W a card (185 W on the second board), memory clock 1,053 MHz, no other program on the cards, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards at the same power limit. Writing is one chat of about 1,000 tokens at temperature 1, the model's own setting, and low reasoning effort. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB#measurements).
+**MEASURED on December 28, 2026.** Power limit 200 W a card (185 W on the second board), memory clock 1,053 MHz, no other program on the cards, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards at the same power limit. Writing is one chat of about 1,000 tokens at temperature 1, the model's own setting, and low reasoning effort. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB#measurements).
 
 - **Writing.** One card 106 tok/s, two 196, four 329, the mean of four kinds of text; on four cards 246 for prose and 325 for code. 1CatRT v2.1.0 gives 233 on four.
 - **Several chats.** Four cards write 16 chats together at 1,270 tok/s, two servers of four 16 at 1,990.
 - **Reading.** A cold prompt of 119,846 tokens on four cards: 3,950 tok/s, first token after 30.3 s; on eight 7,200 tok/s and 16.6 s. 1CatRT v2.1.0 reads it at 3,600 on four.
 - **Limits.** One machine, one day. We did not test the model's answers for quality.
 
-## V100 Mega Speed Honeypot V-4: Qwen4-35B-A3B on four 16 GB cards
+## V100 Megaspeed Honeypot V-4: Qwen4-35B-A3B on four 16 GB cards
 
-Short: Qwen4 Honeypot V-4. Until December 28, 2026: V100-4x16GB-Qwen4-35B-A3B-NVFP4.
+Short: Qwen4 Megaspeed Honeypot V-4. Until December 28, 2026: V100-4x16GB-Qwen4-35B-A3B-NVFP4.
 
 [Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/ROADMAP.md)
 
@@ -42,9 +42,9 @@ Qwen4-35B-A3B (a mixture of experts) in RadixArk's NVFP4 weights with Inco AI's 
 - **With NVLink.** A cold prompt of 115,395 tokens: 16,660 tok/s, first token after 6.9 s. Writing 428 to 541 tok/s. On ordinary text that is as fast as 1CatRT v2.1.0, not faster. A passage from 80,000 to 225,000 tokens back is repeated 2.1 times as fast (the farthest in one run).
 - **Limits.** Not run on real 16 GB cards, and not on cards without NVLink. One machine, one night. We did not test the model's answers for quality.
 
-## V100 Mega Speed Honeypot V-4: NemoChonk-Nano 95B on four cards
+## V100 Megaspeed Honeypot V-4: NemoChonk-Nano 95B on four cards
 
-Short: NemoChonk Honeypot V-4.
+Short: NemoChonk Megaspeed Honeypot V-4.
 
 [Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/ROADMAP.md)
 
@@ -56,9 +56,9 @@ NemoChonk-Nano 95B (Mistral 5 Nano, a mixture of experts) on the four 32 GB V100
 - **Writing.** 270 to 380 tok/s in one chat, by the kind of text and the temperature; 24 chats together 1,550.
 - **Limits.** One machine, one night. The model is a preview, and we did not test its answers for quality.
 
-## V100 Mega Speed Honeypot V-12: Inkling 2 Small on twelve cards
+## V100 Megaspeed Honeypot V-12: Inkling 2 Small on twelve cards
 
-Short: Inkling Honeypot V-12. Until December 28, 2026: Volta 12X AmPLIfy.
+Short: Inkling Megaspeed Honeypot V-12. Until December 28, 2026: Volta 12X AmPLIfy.
 
 [Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) · [Model files and download status](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/RUNNING.md) · [The second question](posts/inkling-2-small.md)
 
@@ -72,9 +72,9 @@ We built a text server for twelve 32 GB V100-SXM2 cards. Each group of four shar
 
 <a id="volta-12x-amplify"></a>
 
-## V100 Mega Speed Honeypot V-12: DeepSeek V4.1 Flash on twelve cards
+## V100 Megaspeed Honeypot V-12: DeepSeek V4.1 Flash on twelve cards
 
-Short: DeepSeek Honeypot V-12. Until December 28, 2026: Volta 12X AmPLIfy.
+Short: DeepSeek Megaspeed Honeypot V-12. Until December 28, 2026: Volta 12X AmPLIfy.
 
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4> ·
 [its optimizations](optimizations/volta-12x-amplify.md)
@@ -82,7 +82,7 @@ Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-De
 DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-28: 185 W on eight cards and 200 W on four, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
 greedy, thinking off, prompts read cold, 1,024 tokens out, **medians: one to four chats up to 128K ran three times, the other cases twice**.
 
-![Writing and reading speed of one request by prompt length, code and prose, on DeepSeek Honeypot V-12](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-light.svg)
+![Writing and reading speed of one request by prompt length, code and prose, on DeepSeek Megaspeed Honeypot V-12](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-light.svg)
 
 ![Reading and writing speed of one chat by prompt length, before and after the release of 2026-12-28](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-change-light.svg)
 
@@ -105,9 +105,9 @@ HumanEval+, 97.0 on MATH-500, 86.4 on MMLU-Pro) and release history are in its
 
 <a id="volta-8x-amplify"></a>
 
-## V100 Mega Speed Honeypot V-8: DeepSeek V4.1 Flash on eight cards
+## V100 Megaspeed Honeypot V-8: DeepSeek V4.1 Flash on eight cards
 
-Short: DeepSeek Honeypot V-8. Until December 28, 2026: Volta 8X AmPLIfy.
+Short: DeepSeek Megaspeed Honeypot V-8. Until December 28, 2026: Volta 8X AmPLIfy.
 
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4> ·
 [what worked, and what did not](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md)
@@ -134,9 +134,9 @@ Its [figures](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-De
 
 <a id="volta-4x-amplify"></a>
 
-## V100 Mega Speed Honeypot V-4: DeepSeek V4.1 Flash on four cards
+## V100 Megaspeed Honeypot V-4: DeepSeek V4.1 Flash on four cards
 
-Short: DeepSeek Honeypot V-4. Until December 28, 2026: Volta 4X AmPLIfy.
+Short: DeepSeek Megaspeed Honeypot V-4. Until December 28, 2026: Volta 4X AmPLIfy.
 
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4> ·
 [how it works](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/design.md) ·
@@ -197,7 +197,7 @@ build, one request at a time, thinking off, greedy, 150 W per card, clock ceilin
 | **Speed** | At 128K of context: decode 182.8 tok/s on code, 196.5 on JSON, 110.9 on legal text, 91.1 on prose. At 1K: 215.0 on code, 117.6 on legal text. Prefill 2,198 to 2,220 tok/s at 128K; first token after 59.2 s at 128K, 17.2 s at 32K |
 | **Context and KV cache** | 524,288 tokens per request; KV pool 2,076,870 tokens. Needles found at about 450K and 498K tokens: 6 of 6 in 4 of 4 runs |
 | **Concurrency** | One request at a time. Three chat slots (since 2026-11-11) keep three chats' caches: a return to a chat reaches its first token in 0.57 to 0.88 s where a re-read took 20.6 to 49.2 s |
-| **Can you start it?** | No. Superseded in December 2026 by DeepSeek Honeypot V-8 and kept as a record on the [branch volta-split-1017](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017) of that repository |
+| **Can you start it?** | No. Superseded in December 2026 by DeepSeek Megaspeed Honeypot V-8 and kept as a record on the [branch volta-split-1017](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017) of that repository |
 | **Accuracy** | LegalBench 0.716 balanced accuracy (22 tasks); MMLU-Pro 79.9 % (700 items); HumanEval+ 89.6 %. The same next token as the original model 89.0 % of the time on a general panel, 92.5 % on a legal panel |
 
 ## Volta Full NVFP4

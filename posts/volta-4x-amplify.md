@@ -1,4 +1,4 @@
-# DeepSeek Honeypot V-4 and the work we left to the processor
+# DeepSeek Megaspeed Honeypot V-4 and the work we left to the processor
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 

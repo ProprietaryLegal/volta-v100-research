@@ -1,4 +1,4 @@
-# DeepSeek Honeypot V-8: every optimization of the first release
+# DeepSeek Megaspeed Honeypot V-8: every optimization of the first release
 
 **This page is the release of 2026-12-21.** The release of 2026-12-26 has other experts, new kernels and other figures; its own list is [docs/what-worked.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md).
 
