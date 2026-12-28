@@ -41,4 +41,4 @@ Any design that leaves weights a decode round needs on the far side of PCIe pays
 layer, and a round touches several experts in each of 40 layers. The measured answer was to stop trying to make the
 miss path fast and to make the miss not happen: first by choosing which experts get native precision
 ([Volta Max uPLIft](volta-max-uplift.md)), then by adding a third board
-([DeepSeek Honeypot 12X](volta-12x-amplify.md)).
+([DeepSeek Honeypot V-12](volta-12x-amplify.md)).

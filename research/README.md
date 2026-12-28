@@ -36,7 +36,7 @@ links to the originals.
 | [LANE-RESEARCH.md in Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/main/docs/research/LANE-RESEARCH.md) | Where the time of a decode round goes on the eight-card NVFP4 build. Published in that build's repository; not copied here | 2026-11-09 |
 | [eight-card/topk-full-20261110.md](eight-card/topk-full-20261110.md) | The full cost of the index top-k kernels per decode round, measured on one card of a four-card test machine | 2026-11-10 |
 
-The twelve-card time budget is [in that build's repository](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/research/TWELVE-CARD-TIME-BUDGET.md) and
+The twelve-card time budget is [in that build's repository](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/research/TWELVE-CARD-TIME-BUDGET.md) and
 summarised in [../optimizations/volta-12x-amplify.md](../optimizations/volta-12x-amplify.md#where-the-time-goes).
 
 ## Upstream sweeps
@@ -53,7 +53,7 @@ summarised in [../optimizations/volta-12x-amplify.md](../optimizations/volta-12x
 
 The record of the first twelve-card port: three stages of four cards, the official checkpoint, no CUDA graphs. It
 ended at about 3 tok/s and an overall FAIL of its exactness gates, and it is direct prior art for
-[DeepSeek Honeypot 12X](../optimizations/volta-12x-amplify.md).
+[DeepSeek Honeypot V-12](../optimizations/volta-12x-amplify.md).
 
 | File | What it holds |
 |---|---|
@@ -80,10 +80,10 @@ ended at about 3 tok/s and an overall FAIL of its exactness gates, and it is dir
 |---|---|---|
 | The v100-skinny kernels, benchmarks and results | Dennis Vertzyas' work | <https://github.com/dnv2003/v100-skinny> |
 | The 1Cat-vLLM SM70 kernels and pull-request texts | their authors' work | <https://github.com/1CatAI/1Cat-vLLM>; every pull request we used is linked in [../CREDITS.md](../CREDITS.md) |
-| Our production kernels (`v41k`, the index scorers, the prefill expert GEMM) | already public as patches | [Volta sPLIt, engine/production](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017/engine/production) |
+| Our production kernels (`v41k`, the index scorers, the prefill expert GEMM) | already public as patches | [Volta sPLIt, engine/production](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017/engine/production) |
 | The RB 4 prompt-reading kernel | already public as source | [Volta Max uPLIft, engine/kernels/prefill-rb4](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/engine/kernels/prefill-rb4) |
 | The plans of the eight-card NVFP4 build | already public | [Volta Max uPLIft, docs/plans](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/docs/plans) |
-| The lever log of the eight-card build | already public | [Volta sPLIt, docs/levers.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/docs/levers.md) |
+| The lever log of the eight-card build | already public | [Volta sPLIt, docs/levers.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/docs/levers.md) |
 | The June 2026 notes on the serving stack and on serving larger models | they describe one machine's inventory in detail; their conclusions were published at the time | [pli-labs, research/v100](https://github.com/ProprietaryLegal/pli-labs/tree/main/research/v100) |
 | The long working logs of individual kernel experiments, the kernel campaign on the test machine, the hardware inventory | working logs tied to one machine. Their results are in the build pages | [../optimizations/](../optimizations/README.md) |
-| The twelve-card build's measurements, history, kernel plan and time budget | published in the build's own repository | [DeepSeek Honeypot 12X](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4); summarised in [../optimizations/volta-12x-amplify.md](../optimizations/volta-12x-amplify.md) |
+| The twelve-card build's measurements, history, kernel plan and time budget | published in the build's own repository | [DeepSeek Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4); summarised in [../optimizations/volta-12x-amplify.md](../optimizations/volta-12x-amplify.md) |

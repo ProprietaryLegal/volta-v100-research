@@ -1,4 +1,4 @@
-# DeepSeek Honeypot 4X and the work we left to the processor
+# DeepSeek Honeypot V-4 and the work we left to the processor
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 
@@ -12,7 +12,7 @@ An expert is a small network the model consults as it reads or writes. One takes
 
 When the model writes, a missing expert usually has only a row or two to work on. We let the processor do it and send the result back. When the model reads a long prompt, hundreds of rows can use the same expert. Then it pays to move it to the cards.
 
-About two fifths of the experts fit on the cards alongside everything else. Which ones? We [played out both choices](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/design.md) over 518,284 rows of public text. With room for 40 percent and six rows to a round, a fixed selection missed 274 experts a round. A selection that followed the conversation missed 88. We use the latter. You can see the cost when the subject changes. The next few rounds slow down while the cards catch up.
+About two fifths of the experts fit on the cards alongside everything else. Which ones? We [played out both choices](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4/blob/main/docs/design.md) over 518,284 rows of public text. With room for 40 percent and six rows to a round, a fixed selection missed 274 experts a round. A selection that followed the conversation missed 88. We use the latter. You can see the cost when the subject changes. The next few rounds slow down while the cards catch up.
 
 ## A long file and a short question
 
@@ -24,6 +24,6 @@ Three chats can stay open. They take turns. When we sent three 32K prompts toget
 
 ## Running it
 
-The [build and measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) include the Ubuntu 24.04 commands. Clone the repository, install the packages it lists and run `scripts/install.sh`. You need one NVLink board of four 32 GB V100 SXM2 cards, at least eight processor cores with AVX2, 308 GiB of fast memory and about 890 GB of drive space during conversion. The speed of that memory matters every time the processor has to read an expert.
+The [build and measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) include the Ubuntu 24.04 commands. Clone the repository, install the packages it lists and run `scripts/install.sh`. You need one NVLink board of four 32 GB V100 SXM2 cards, at least eight processor cores with AVX2, 308 GiB of fast memory and about 890 GB of drive space during conversion. The speed of that memory matters every time the processor has to read an expert.
 
 [All build notes](index.md)

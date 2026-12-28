@@ -1,13 +1,13 @@
-# DeepSeek Honeypot 8X: every optimization of the first release
+# DeepSeek Honeypot V-8: every optimization of the first release
 
-**This page is the release of 2026-12-21.** The release of 2026-12-26 has other experts, new kernels and other figures; its own list is [docs/what-worked.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md).
+**This page is the release of 2026-12-21.** The release of 2026-12-26 has other experts, new kernels and other figures; its own list is [docs/what-worked.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md).
 
 Build: DeepSeek-V4.1-Flash-1214 on eight V100-SXM2-32GB, two pipeline stages of four tensor-parallel cards (layers 0 to
 19, 20 to 39). All 15,360 routed experts are in card memory at 2.8 bits a weight.
-Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4>.
+Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4>.
 
-Sources: its [docs/what-worked.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md)
-and [docs/measurements-2026-12-21.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/measurements-2026-12-21.md).
+Sources: its [docs/what-worked.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md)
+and [docs/measurements-2026-12-21.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/measurements-2026-12-21.md).
 Nothing here was measured for this page. Figures of the present release: [../builds.md](../builds.md#volta-8x-amplify).
 
 **What EXL3 asks of a V100.** EXL3 stores weights as paths through a trellis: a kernel must decode bits before it can
