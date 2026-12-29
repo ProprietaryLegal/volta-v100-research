@@ -174,7 +174,8 @@ sudo nvidia-smi -lgc 0,1522     # graphics clock cap in MHz
 These are the eight-card builds' values. See [Power to plan for](#power-to-plan-for) for what each cap changes.
 Uncapped clocks caused host resets under load ([what goes wrong](#what-goes-wrong)).
 
-**9. Install the serving engine and a build.** The builds run on [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a
+**9. Install the serving engine and a build.** DeepSeek on twelve cards runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it), which one script
+builds and starts. Our other DeepSeek builds and Swift 1.5 run on [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a
 fork of vLLM with kernels for these cards. These repositories give the patches,
 weights, configuration and start command in their "Running it" section:
 

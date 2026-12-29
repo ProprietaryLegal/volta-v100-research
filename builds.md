@@ -77,16 +77,36 @@ We built a text server for twelve 32 GB V100-SXM2 cards. Each group of four shar
 Short: DeepSeek Megaspeed Honeypot V-12. Until December 28, 2026: Volta 12X AmPLIfy.
 
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4> ·
-[its optimizations](optimizations/volta-12x-amplify.md)
+[the engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) ·
+[every figure](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md)
+
+Since December 29, 2026 this build runs on our own [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine), in Rust and CUDA. DeepSeek-V4.1-Flash-1214 with all 15,360 routed experts in card memory as DeepSeek published them. MEASURED 2026-12-29 over HTTP: 185 W on eight cards and 200 W on four, memory clock 1,053 MHz on eight cards and stock 877.5 MHz on four, greedy, thinking off, prompts the server has never seen, 1,024 tokens out, medians.
+
+| What | Figures |
+|---|---|
+| **Hardware** | 12x V100-SXM2-32GB on three NVLink boards; three pipeline stages of four tensor-parallel cards (layers 0-13, 14-27, 28-39) |
+| **Speed, one request** | Code / prose after 1K, 428 / 198 tok/s. After 32K, 405 / 217. After 128K, 360 / 213. After 256K, 387 / 208. It reads at 15,239 tok/s at 128K (first token after 8.6 s) and 15,227 at 256K (17.2 s) |
+| **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 0.35 s for 1,024 new tokens and 0.72 s for 4,096 |
+| **Several requests together** | At 128K per request, two, three and four chats write 692, 916 and 914 tok/s for code and 429, 561 and 561 for prose. Eight at 1K write 953 for code and 496 for prose |
+| **A long read beside chats that write** | 128,000 tokens take 11.4 s with one writer, 13.7 s with two and 16.7 s with three. The longest pause was 61 ms |
+| **Context and KV cache** | As its script starts it, eight chats of up to 270,336 tokens; measured up to 256K. It keeps chats on the cards only, with no store in memory or on disk |
+| **Accuracy** | On one short prompt we checked all forty layers against DeepSeek's own code. No benchmark set for answer quality has been run: **quality not established** |
+| **Can you start it?** | Yes: `git clone` of the engine and one script bring the engine, 510 GB of DeepSeek's own weights, the packing and the start. It needs a driver from 570 to 580, CUDA 12.8, g++ 13, Rust, 256 GB of memory and 1.1 TB of disk ([how](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it)) |
+
+### The package on 1Cat-vLLM
+
+This is the build as released on December 28, 2026, on 1CatAI's engine. It stays, complete, in [the same repository](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4#the-package-on-1cat-vllm). What was changed in it and what each change gave: [its optimizations](optimizations/volta-12x-amplify.md).
 
 DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-28: 185 W on eight cards and 200 W on four, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
 greedy, thinking off, prompts read cold, 1,024 tokens out, **medians: one to four chats up to 128K ran three times, the other cases twice**.
 
-![Writing and reading speed of one request by prompt length, code and prose, on DeepSeek Megaspeed Honeypot V-12](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-light.svg)
+![Writing and reading speed of one request by prompt length, code and prose, on the package on 1Cat-vLLM](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-light.svg)
 
 ![Reading and writing speed of one chat by prompt length, before and after the release of 2026-12-28](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-change-light.svg)
 
 ![What one to four chats write together at 128K tokens each, before and after the release of 2026-12-28](https://raw.githubusercontent.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/main/docs/img/speed-1214-chats-light.svg)
+
+*All three charts show the package on 1Cat-vLLM.*
 
 | What | Figures |
 |---|---|
@@ -238,7 +258,7 @@ What each of these found: [optimizations/earlier-builds.md](optimizations/earlie
 
 | Mirror | Original | Licence |
 |---|---|---|
-| [ProprietaryLegal/1Cat-vLLM](https://github.com/ProprietaryLegal/1Cat-vLLM) | [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the Volta and Turing vLLM fork our DeepSeek builds use | Apache-2.0 |
+| [ProprietaryLegal/1Cat-vLLM](https://github.com/ProprietaryLegal/1Cat-vLLM) | [1CatAI/1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the Volta and Turing vLLM fork that our DeepSeek builds on eight and four cards and the twelve-card package use | Apache-2.0 |
 | [ProprietaryLegal/v100-skinny](https://github.com/ProprietaryLegal/v100-skinny) | [dnv2003/v100-skinny](https://github.com/dnv2003/v100-skinny), Dennis Vertzyas' hand-written NVFP4 and FP8 kernels for Volta | MIT (kernels, docs), Apache-2.0 (fork patches) |
 
 ## Sister work (not Volta)

@@ -1,12 +1,14 @@
 # DeepSeek Megaspeed Honeypot V-12: every optimization
 
+**These are the optimizations of the package on 1Cat-vLLM.** Since December 29, 2026 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine).
+
 Build: twelve V100-SXM2-32GB in three NVLink boards, three pipeline stages of four tensor-parallel cards (layers 0 to
 13, 14 to 27, 28 to 39). All 15,360 routed experts are in card memory at NVFP4 precision: none is compressed further and
 none is read from host memory.
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4>.
 
 **It has served two versions of the model.** Since 2026-12-17 it serves DeepSeek-V4.1-Flash-1214; the next section says
-what that took, and [builds.md](../builds.md#volta-12x-amplify) has its speeds. Everything after that section is the
+what that took, and [builds.md](../builds.md#the-package-on-1cat-vllm) has its speeds. Everything after that section is the
 November record on DeepSeek-V4.1-Flash-1017, kept because each row was tested alone, which the December changes were not.
 
 ## December 2026: what changed for 1214
@@ -40,7 +42,7 @@ can become one, and what does a copy between cards take from the work beside it.
 
 **What it gave**, in the whole server with the same cards, power and clocks (23 and 24 December, one start of each kit): a follow-up on a
 chat of 131,072 tokens starts after 0.52 s and not 0.76 (1,024 new tokens) and after 1.00 s and not
-1.41 (4,096). Energy for the same requests: -23.7 %. By context and by number of chats: [builds.md](../builds.md#volta-12x-amplify).
+1.41 (4,096). Energy for the same requests: -23.7 %. By context and by number of chats: [builds.md](../builds.md#the-package-on-1cat-vllm).
 
 The parts, each MEASURED alone on the cards (185 W; a part's time is not the server's gain):
 

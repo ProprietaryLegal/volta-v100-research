@@ -12,7 +12,7 @@ Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal
 
 ## What works today
 
-As of 2026-12-28. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
+As of 2026-12-29. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
 build's own page.
 
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
@@ -23,7 +23,7 @@ build's own page.
 | **4** (one board) | [NemoChonk Megaspeed Honeypot V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) (2026-12-27) | NemoChonk-Nano 95B, text and pictures, in Mistral's own MXFP4 weights | after 1K: 324 tok/s code, 295 prose; after about 120K: 319 code, 294 prose | 116K: 14,478 tok/s, first token after 8.0 s | **Yes, it installs itself.** `git clone` and one script: kernels, engine, 63 GB of weights, start. It needs CUDA 12.8 and Rust |
 | **4** (one board) | [DeepSeek Megaspeed Honeypot V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form: all of them in host memory (260 GiB), two fifths on the cards as well | short prompts: 133 tok/s code, 114 prose; after 128K: 108 code, 107 prose | 128K: 6,804 tok/s, first token after 19.3 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start. It needs 308 GiB of memory |
 | **8** (two boards) | [DeepSeek Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4). |
-| **12** (three boards) | [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) (2026-12-28) | 1214, experts in MXFP4 with the NVFP4 pack’s exact values | after 128K: 340.2 tok/s code, 191.4 prose | 128K: 14,577 tok/s, first token after 9.0 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 415 GB of converted weights, start |
+| **12** (three boards) | [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) (2026-12-29), on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form on the cards | after 128K: 360 tok/s code, 213 prose | 128K: 15,239 tok/s, first token after 8.6 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: engine, 510 GB of DeepSeek's own weights, packing, start. It needs CUDA 12.8, g++ 13, Rust, 256 GB of memory and 1.1 TB of disk |
 | **12** (three boards) | [Inkling Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) (2026-12-26) | Inkling 2 Small, text only, NVFP4 experts and 8- and 9-bit dense matrices | 277 tok/s legal text and 383 code, two questions each at temperature zero in chats starting at 127,642 tokens | 128,000 tokens cold in 11.56 s, then a follow-up of 877 new tokens in 0.279 s, three trials each | See the [model files and download status](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) and [installation guide](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/RUNNING.md). |
 
 Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
@@ -44,14 +44,14 @@ most of its memory. In the DeepSeek builds, a small helper model guesses the nex
 - **One board, a big model and much memory:** [DeepSeek Megaspeed Honeypot V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4): 308 GiB of memory, and how fast it is decides the speed.
 - **Two boards:** [DeepSeek Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4).
 - **Three boards for Inkling 2 Small** — [Inkling Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4).
-- **Three boards for DeepSeek** — [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4).
+- **Three boards for DeepSeek** — [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4). It runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine): clone that one.
 - **A kernel of your own:** read the `kernels/` folders of the DeepSeek builds, with [the kernel guide](method/kernel-building.md).
 - **No cards yet:** [the hardware list](hardware.md).
 
 **Four things to know first**
 
 1. Volta needs CUDA 12 and driver branch 580. CUDA 13 removed it.
-2. Our DeepSeek builds use [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a fork of vLLM. Upstream vLLM no longer supports these cards. Inkling has its own text engine. NemoChonk, Qwen4 and Muse Glimmer run on [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's engine in Rust.
+2. DeepSeek on twelve cards runs on our own [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine), in Rust and CUDA. It is one engine for all our models: today it also runs Muse Glimmer 1.5 on one, two or four cards, and the others follow. Our other DeepSeek builds use [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a fork of vLLM. Upstream vLLM no longer supports these cards. Inkling has its own text engine. NemoChonk, Qwen4 and the Muse Glimmer build above run on [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's engine in Rust.
 3. Keep tensor parallelism inside a board of four and put one pipeline stage on each board. Only the four cards of a
    board share fast links.
 4. Test card-to-card copies on your own host before you trust an answer. On ours, direct copies between cards behind
@@ -59,7 +59,7 @@ most of its memory. In the DeepSeek builds, a small helper model guesses the nex
 
 ## The map
 
-The code of each build is in that build's own repository; this one holds the documents. For the whole story in one
+The code of each build is in that build's own repository, our engine in [its own](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine); this one holds the documents. For the whole story in one
 page, read [index.md](index.md), also the front page of the [website](https://proprietarylegal.github.io/volta-v100-research/).
 
 | Path | What it is |

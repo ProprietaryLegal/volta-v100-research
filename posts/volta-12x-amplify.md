@@ -2,7 +2,9 @@
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 
-Updated December 28, 2026
+Updated December 29, 2026
+
+This post is about our package on 1Cat-vLLM. Since December 29, 2026 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine). There a new prompt of 131,072 tokens gets its answer started after 8.6 seconds, and we saw 360 tokens a second on code and 213 on prose ([every figure](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md)).
 
 An answer is coming across your screen. Somebody else hands the server a long file. How long do you have to sit there before the next word appears?
 
@@ -28,6 +30,6 @@ Even a greeting can go wrong. Without a system prompt, 17 of 36 short greetings 
 
 ## Running it
 
-Start with [the repository and installation steps](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4#run-it). On Ubuntu 24.04, clone the repository, install the listed packages and run `scripts/install.sh`. You need three NVLink boards of four 32 GB V100 SXM2 cards, twelve processor cores, 152 GiB of memory and about 450 GB of disk plus room for saved chats. The installer builds the engine, fetches the converted model, checks the files and tests the server.
+Start with [the repository and its three commands](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4#run-it). They clone our own engine and run one script. You need three NVLink boards of four 32 GB V100 SXM2 cards, an NVIDIA driver from 570 to 580, CUDA 12.8, g++ 13, Rust, 256 GB of memory and 1.1 TB of disk. The script builds the engine, fetches 510 GB of DeepSeek's own weights, checks every file, packs them for the cards and starts the server. The package on 1Cat-vLLM has [steps of its own](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4#run-the-package).
 
 [All build notes](index.md)

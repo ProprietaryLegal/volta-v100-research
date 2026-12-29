@@ -2,7 +2,7 @@
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
-*Published 2026-11-18, brought up to date 2026-12-26. Every number is labelled MEASURED (on our hardware, with its
+*Published 2026-11-18, brought up to date 2026-12-29. Every number is labelled MEASURED (on our hardware, with its
 conditions), UPSTREAM (someone else's, linked) or ESTIMATE (arithmetic), and links to its source. The failures are told
 as plainly as the wins.*
 
@@ -18,7 +18,7 @@ as plainly as the wins.*
 | **4** (one board) | [NemoChonk Megaspeed Honeypot V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) (2026-12-27) | NemoChonk-Nano 95B, text and pictures, in Mistral's own MXFP4 weights | after 1K: 324 tok/s code, 295 prose; after about 120K: 319 code, 294 prose | 116K: 14,478 tok/s, first token after 8.0 s | **Yes, it installs itself.** `git clone` and one script: kernels, engine, 63 GB of weights, start. It needs CUDA 12.8 and Rust |
 | **4** (one board) | [DeepSeek Megaspeed Honeypot V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form: all of them in host memory (260 GiB), two fifths on the cards as well | short prompts: 133 tok/s code, 114 prose; after 128K: 108 code, 107 prose | 128K: 6,804 tok/s, first token after 19.3 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start. It needs 308 GiB of memory |
 | **8** (two boards) | [DeepSeek Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4). |
-| **12** (three boards) | [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) (2026-12-28) | 1214, experts in MXFP4 with the NVFP4 pack’s exact values | after 128K: 340.2 tok/s code, 191.4 prose | 128K: 14,577 tok/s, first token after 9.0 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 415 GB of converted weights, start |
+| **12** (three boards) | [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) (2026-12-29), on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form on the cards | after 128K: 360 tok/s code, 213 prose | 128K: 15,239 tok/s, first token after 8.6 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: engine, 510 GB of DeepSeek's own weights, packing, start. It needs CUDA 12.8, g++ 13, Rust, 256 GB of memory and 1.1 TB of disk |
 | **12** (three boards) | [Inkling Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) (2026-12-26) | Inkling 2 Small, text only, NVFP4 experts and 8- and 9-bit dense matrices | 277 tok/s legal text and 383 code, two questions each at temperature zero in chats starting at 127,642 tokens | 128,000 tokens cold in 11.56 s, then a follow-up of 877 new tokens in 0.279 s, three trials each | See the [model files and download status](https://huggingface.co/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4) and [installation guide](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/RUNNING.md). |
 
 Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
@@ -57,16 +57,17 @@ about $2,400 used when we bought ours ([part 8](#part-8-the-hardware-what-it-cos
 is what we learned from running DeepSeek-V4.1-Flash, a 40-layer mixture-of-experts model, on four, eight and twelve of
 them since October 2026, after months of serving smaller models on the same hardware:
 
-- **It works, and it is fast enough to use.** On twelve cards, MEASURED 2026-12-28 (median of three runs): after a 128K-token
-  prompt, 340.2 tok/s writing code and 191.4 writing prose, the prompt read in 9.0 seconds
+- **It works, and it is fast enough to use.** On twelve cards, MEASURED 2026-12-29 (medians): after a 128K-token
+  prompt, 360 tok/s writing code and 213 writing prose, the prompt read in 8.6 seconds
   ([DeepSeek Megaspeed Honeypot V-12](builds.md#volta-12x-amplify)). On eight cards, MEASURED 2026-12-26: after a prompt of 128,000
   tokens, 319 tok/s writing code and 212 writing law, the prompt read in 11.2 seconds
   ([DeepSeek Megaspeed Honeypot V-8](builds.md#volta-8x-amplify)). On four cards with every expert in host memory, MEASURED 2026-12-26:
   short prompts, 133 tok/s writing code and 114 writing prose; a prompt of 128K tokens read in 19.3 seconds
   ([DeepSeek Megaspeed Honeypot V-4](builds.md#volta-4x-amplify)).
-- **Most of that speed is other people's work**, chiefly the [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) fork
+- **Much of that speed is other people's work**, chiefly the [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) fork
   and the [v100-skinny](https://github.com/dnv2003/v100-skinny) kernels. [Part 3](#part-3-how-it-was-made-to-work-under-1cat-vllm)
-  says who did what.
+  says who did what. The twelve-card build now runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine); [its credits](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/CREDITS.md)
+  name what it took from others.
 - **The card is never short of arithmetic when it writes. It is short of memory bandwidth and it loses time
   between kernels.** Every optimization that won follows from that ([part 1](#part-1-voltas-architecture)).
 - **The largest gains were not kernels.** A cache that survives a changed reply (0.69 s in place of 31 s), one
@@ -82,7 +83,7 @@ an idea applies to your machine, go to the [decision table](method/decision-tabl
 
 ![The build family tree: other people's work, PLI Labs' earlier builds, and the four Volta builds of November 2026](assets/family-tree.svg)
 
-*The family tree as of November 2026. DeepSeek Megaspeed Honeypot V-8 and V-4 (December) are not drawn: they run on the twelve-card build's engine.*
+*The family tree as of November 2026. DeepSeek Megaspeed Honeypot V-8 and V-4 (December) are not drawn: they run on the engine of the twelve-card package on 1Cat-vLLM. Our own engine, on which the twelve-card build runs since December 29, is not drawn either.*
 
 ## Part 1: Volta's architecture
 
@@ -162,7 +163,8 @@ task limited by bytes per second, eight-year-old HBM2 is not obsolete.
 
 Upstream vLLM dropped Volta. [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), by 1CatAI, is the fork that kept
 it: Volta kernels for quantized layers, a Volta attention backend, CUDA graphs on `sm_70`, speculative decoding,
-pipeline parallelism. Everything on this page runs on it. The pieces, and whose they are:
+pipeline parallelism. The optimizations on this page were made on it; since December 29, 2026 the twelve-card build itself runs on
+[our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine). The pieces, and whose they are:
 
 | Piece | What it does | Whose |
 |---|---|---|
@@ -205,6 +207,8 @@ tokens were almost tied; gated), *rounding* (a different but equally valid round
 *changes* (it does, and the row says what was done about it).
 
 ### DeepSeek Megaspeed Honeypot V-12 (twelve cards, every expert native, all on the cards) · [full table](optimizations/volta-12x-amplify.md)
+
+These are the optimizations of the package on 1Cat-vLLM. Since 2026-12-29 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine); its figures are in [builds.md](builds.md#volta-12x-amplify).
 
 Serves DeepSeek-V4.1-Flash-1214 since 2026-12-17. The December work was kernels for the exact shape of a writing step (six
 rows: one token and five drafts), and row work in prompt reading split across the four cards of a board instead of being
@@ -480,9 +484,9 @@ expert at the precision of NVIDIA's NVFP4 pack. The data stays in the room.
 | **Heat** | The same kilowatt leaves as heat: "they draw power. And throw off a lot of heat so they need their own room" ([comment](https://www.reddit.com/r/LocalAIServers/comments/1xouorj/8x_v100sxm232gb_in_late_2026_doing_real_work/19s7ixfgfphya/)) |
 | **Cooling and noise** | The modules have no fans. "V100s work, but are less practical in that they require active cooling and a good bit more power" ([comment](https://www.reddit.com/r/LocalLLM/comments/1xoujte/crazy_ai_lawyer_deepseekv41flash_on_eight_2018/19s76vjl79ajo/)). A blower or a server chassis does it; neither is quiet, and we have no noise measurement to give you ([cooling options](hardware.md#cooling-options)) |
 | **Age and the used market** | 2018 cards, bought used, at prices that more than doubled in 2026. "One GPU board's power connection had a burn mark. That board came out of the box. Check your connectors, people." Two host resets under load before the clocks were capped; a later run of faults that was probably one bad power supply ([what goes wrong](hardware.md#what-goes-wrong)) |
-| **No FP8 or FP4 tensor cores** | Every low-bit format is unpacked in software ([part 2](#part-2-how-it-compares-with-newer-chips)). Prompt reading suffers most: 14,577 on twelve cards, after two months of kernels. On a 27B model, v100-skinny measured prompt reading about four times slower on four V100s than on one RTX 5090, at equal decode speed (UPSTREAM) |
+| **No FP8 or FP4 tensor cores** | Every low-bit format is unpacked in software ([part 2](#part-2-how-it-compares-with-newer-chips)). Prompt reading suffers most: 15,239 tok/s on twelve cards, after two months of kernels. On a 27B model, v100-skinny measured prompt reading about four times slower on four V100s than on one RTX 5090, at equal decode speed (UPSTREAM) |
 | **PCIe and NVLink topology** | NVLink only inside a board of four. "v100s are stuck at pcie3. 4 card board max out at x8" ([comment](https://www.reddit.com/r/homelab/comments/1xoumr9/lawyers_v100_homelab_update_two_4card_sxm2_nvlink/19s73lsd7uchs/)). Everything larger is pipeline stages over PCIe, and the layout rules of [part 3](#part-3-how-it-was-made-to-work-under-1cat-vllm) are not optional |
-| **Host memory matters too** | "One memory channel threw four uncorrected ECC errors, three of them while loading the model". The cure was a lower memory speed. The model's lookup tables alone want 110 GB of RAM, resident |
+| **Host memory matters too** | "One memory channel threw four uncorrected ECC errors, three of them while loading the model". The cure was a lower memory speed. The model's lookup tables alone want 110 GB of RAM, resident; our own engine keeps them as DeepSeek published them, 203 GB |
 | **Driver and CUDA support are ending** | "NVIDIA R580, the last driver branch that still supports Volta. These cards are on borrowed time software-wise and I've made peace with that." CUDA 13.0 removed Volta from its compiler; PyTorch keeps it only in CUDA 12.6 builds ([announcement](https://dev-discuss.pytorch.org/t/dropping-volta-support-from-cuda-12-8-binaries-for-release-2-11/3290)); upstream vLLM dropped it. You will pin versions and live on a fork |
 | **Your time** | The cards and boards date from February 2026. Months of serving smaller models on them came first; then seven weeks of work with coding agents (2026-10-30 to 12-21) took DeepSeek-V4.1 from "it runs" to the December numbers. The builder skill below exists to shorten that |
 
@@ -519,9 +523,11 @@ models. It includes the eight-card example above and a smaller one you can run o
 
 ## Part 10: Every final build and every source
 
+**The engine:** [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine), our own, in Rust and CUDA, one for all our models. Today it runs DeepSeek V4.1 Flash on twelve cards and Muse Glimmer 1.5 on one, two or four; the others follow.
+
 **The builds** ([numbers](builds.md)):
 
-- [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4): twelve cards, 1214, every routed expert at NVFP4 precision on the cards.
+- [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4): twelve cards, 1214, every routed expert in the model's own 4-bit form on the cards. It runs on our own engine; the package on 1Cat-vLLM is in the same repository.
 - [DeepSeek Megaspeed Honeypot V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4): eight cards, 1214, all routed experts on the cards: nearly half in the model's own 4-bit form, the others in EXL3 at 2.4 bits on average.
 - [DeepSeek Megaspeed Honeypot V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4): four cards, 1214, every routed expert in the model's own 4-bit form in host memory, two fifths of them on the cards as well.
 - [Muse Glimmer Megaspeed Honeypot V-1 to V-8](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB): one, two, four or eight cards, Muse Glimmer 1.5 30B in Meta's own 4-bit weights.
