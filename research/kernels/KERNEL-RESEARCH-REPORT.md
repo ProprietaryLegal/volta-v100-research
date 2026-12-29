@@ -621,7 +621,7 @@ These tie the research to our own measurements. Baseline (OUR-MEASURED [L1][L2])
 - R44 ✓ Triton `testing.py` (`do_bench`, `do_bench_cudagraph`). https://github.com/triton-lang/triton/blob/main/python/triton/testing.py
 - R45 ✓ Spector et al. *ThunderKittens.* https://arxiv.org/abs/2410.20399
 - R46 ✓ Wang et al. *TileLang.* https://arxiv.org/abs/2504.17577
-- R47 ✓ CUDA Tile / cuTile: insideHPC, Dec 2025 https://insidehpc.com/2025/12/nvidia-introduces-cuda-13-1-with-cuda-tile/ ; PyPI https://pypi.org/project/cuda-tile/
+- R47 ✓ CUDA Tile / cuTile: insideHPC, Dec 2025 https://web.archive.org/web/20260123173812/https://insidehpc.com/2025/12/nvidia-introduces-cuda-13-1-with-cuda-tile/ ; PyPI https://pypi.org/project/cuda-tile/
 - R48 ✓ Modular. *Mojo GPU programming manual.* https://docs.modular.com/mojo/manual/gpu/fundamentals
 - R49 ○ Chen et al. *TVM.* https://arxiv.org/abs/1802.04799 ; Zheng et al. *Ansor.* https://arxiv.org/abs/2006.06762
 - R50 ○ Ansel et al. *PyTorch 2* (ASPLOS 2024). https://doi.org/10.1145/3620665.3640366
