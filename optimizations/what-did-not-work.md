@@ -103,7 +103,7 @@ the other.
 | The first three-stage boot | DeepSeek Megaspeed Honeypot V-12 | 15 of 15 answers wrong: the scheduler did not space decode steps by the pipeline depth | [README](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/legacy-1017.md#what-did-not-work-or-is-not-yet-good); [the build's page](volta-12x-amplify.md#what-had-to-be-built) |
 | Two engine changes that had passed CPU tests | DeepSeek Megaspeed Honeypot V-12 | one died on a table sized for four slots, one refused to boot in the model loader. Their CPU tests had not gone through the server's real entry point | [README](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/legacy-1017.md#what-did-not-work-or-is-not-yet-good) |
 | The first fast-reading variant | Volta Max uPLIft | stopped the host or a card on one long chat, three times of three, until the host's power delivery was changed | [README](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#what-did-not-work-or-is-not-yet-good) |
-| A quantized key cache with llama.cpp | DeepSeek-V4-Flash | healthy status, confident nonsense, no error | [README](https://github.com/ProprietaryLegal/deepseek-v4-flash-v100#the-bug-you-need-to-know-about--updated-it-affects-every-backend-not-just-volta) |
+| A quantized key cache with llama.cpp | DeepSeek-V4-Flash | healthy status, confident nonsense, no error | [README](https://github.com/ProprietaryLegal/deepseek-v4-flash-v100#the-july-bug-affected-both-cpu-and-cuda) |
 
 ## What the losses have in common
 
