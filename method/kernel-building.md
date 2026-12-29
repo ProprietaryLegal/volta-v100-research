@@ -320,4 +320,4 @@ code is copied.
   and the prompt-reading kernel source of
   [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/engine/kernels/prefill-rb4).
 - The kernels these builds stand on: [v100-skinny](https://github.com/dnv2003/v100-skinny) and the SM70 kernels of
-  [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM).
+  [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6).

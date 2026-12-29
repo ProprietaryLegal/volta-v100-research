@@ -24,6 +24,6 @@ Three chats can stay open. They take turns. When we sent three 32K prompts toget
 
 ## Running it
 
-The [build and measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) include the Ubuntu 24.04 commands. Clone the repository, install the packages it lists and run `scripts/install.sh`. You need one NVLink board of four 32 GB V100 SXM2 cards, at least eight processor cores with AVX2, 308 GiB of fast memory and about 890 GB of drive space during conversion. The speed of that memory matters every time the processor has to read an expert.
+The [build and measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4) include the Ubuntu 24.04 commands. Clone the repository, install the packages it lists and run `scripts/install.sh`. You need one NVLink board of four 32 GB V100 SXM2 cards, at least eight processor cores with AVX2, 308 GiB of fast memory and about 455 GB on an SSD; to convert the original checkpoint yourself takes 429 GB more. The speed of that memory matters every time the processor has to read an expert.
 
 [All build notes](index.md)

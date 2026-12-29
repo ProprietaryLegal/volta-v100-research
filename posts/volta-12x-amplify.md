@@ -26,7 +26,7 @@ In the [December 28 speed tests](https://github.com/ProprietaryLegal/V100-MegaSp
 
 We limited eight cards to 185 watts and four to 200 watts. Memory ran at 1,053 MHz on eight cards and 877.5 MHz on four. We report medians of two or three cold runs with thinking off and 1,024 output tokens, taking the most likely token each time.
 
-Even a greeting can go wrong. Without a system prompt, 17 of 36 short greetings produced stray tags or line breaks. We have no benchmark score for the quality of this model’s answers.
+Even a greeting can go wrong. Without a system prompt, 17 of 36 short greetings produced stray tags or line breaks. We have no benchmark score for the answers of this package. On our own engine the same model scored HumanEval 98.2 %, HumanEval+ 93.3 %, MBPP 97.6 %, MBPP+ 83.3 %, GSM8K 96.2 % and MATH-500 97.0 % on December 29, 2026 ([how](../builds.md#volta-12x-amplify)).
 
 ## Running it
 

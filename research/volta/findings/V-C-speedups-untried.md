@@ -82,7 +82,7 @@ machinery is present and arch-agnostic on the proposer side — the question is 
 - Canonical gain up to **~2.8× at QPS=1 on summarization** (Llama-3-70B/4×H100) — long-document
   drafting is similarly repetitive (boilerplate, repeated names, quoted source text), so a
   **1.5–2.5×** band is plausible; the *acceptance* transfers, the absolute tok/s does not.
-  **Confidence: med.** [vLLM spec-decode blog](https://blog.vllm.ai/2024/10/17/spec-decode.html).
+  **Confidence: med.** [vLLM spec-decode blog](https://vllm.ai/blog/2024-10-17-spec-decode).
 - **⚠️ Unsafe on Qwen3.5/3.6 (GDN) per #39273 — use ONLY on the 122B full-attention target.**
   **Confidence: high.**
 
@@ -93,7 +93,7 @@ machinery is present and arch-agnostic on the proposer side — the question is 
 - Reported **2.3×–6.3× decode-time reduction** (1.4×–3.9× faster than vLLM ngram) on
   high-repetition workloads; document drafting likely lands at the lower end. **Confidence: med**
   (vendor numbers, mixed HW).
-  [Snowflake/Arctic](https://www.snowflake.com/en/engineering-blog/suffixdecoding-arctic-inference-vllm/).
+  [Snowflake/Arctic](https://www.snowflake.com/en/blog/engineering/suffixdecoding-arctic-inference-vllm/).
 - **⚠️ Same GDN "propose-N / partial-accept" pattern as ngram → almost certainly hits the #39273
   rollback bug on 3.5/3.6** (no explicit safe-on-GDN confirmation found). Treat as **122B-only
   until verified.** Also requires the Arctic Inference package — verify it builds against the
@@ -106,7 +106,7 @@ machinery is present and arch-agnostic on the proposer side — the question is 
   **must force the V100 backend, not FlashInfer.** **Confidence: med.**
 - Weakest modern option (extra KV + compute, lower acceptance than feature heads); a *dense* small
   draft mispredicts MoE routing-driven tokens, depressing acceptance. **Not recommended over MTP.**
-  **Confidence: low-med.** [BentoML](https://www.bentoml.com/blog/3x-faster-llm-inference-with-speculative-decoding).
+  **Confidence: low-med.** [BentoML](https://web.archive.org/web/20260605230610/https://bentoml.com/blog/3x-faster-llm-inference-with-speculative-decoding).
 
 ### EAGLE / EAGLE-3 / EAGLE-3.1
 - **Public heads exist for Qwen3 but NOT Qwen3.5/3.6 (the GDN generation).** Closest matches:
@@ -442,11 +442,11 @@ first so the multipliers are measured against the correct v100server-TP4 baselin
 ---
 
 ### Sources (primary)
-- 1Cat-vLLM fork: https://github.com/1CatAI/1Cat-vLLM • ch2lab/vllm-v100: https://github.com/ch2lab/vllm-v100
+- 1Cat-vLLM fork: https://github.com/1CatAI/1Cat-vLLM • ch2lab/vllm-v100 (page gone)
 - GDN spec-decode rollback bug: https://github.com/vllm-project/vllm/issues/39273
 - vLLM Qwen3.5 recipe (MTP): https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html
 - MTP-as-draft analysis: https://zolotukhin.ai/blog/2026-05-08-why-mtp-heads-are-the-speculative-decode-draft-qwen3-a3b-deserves/
-- vLLM spec-decode blog: https://blog.vllm.ai/2024/10/17/spec-decode.html • Suffix/Arctic: https://www.snowflake.com/en/engineering-blog/suffixdecoding-arctic-inference-vllm/
+- vLLM spec-decode blog: https://vllm.ai/blog/2024-10-17-spec-decode • Suffix/Arctic: https://www.snowflake.com/en/blog/engineering/suffixdecoding-arctic-inference-vllm/
 - EAGLE3 heads: https://huggingface.co/AngelSlim/Qwen3-a3B_eagle3 • https://huggingface.co/lmsys/Qwen3-235B-A22B-EAGLE3 • Red Hat EAGLE3: https://developers.redhat.com/articles/2025/07/01/fly-eagle3-fly-faster-inference-vllm-speculative-decoding
 - Marlin sm_80 gate: https://github.com/mit-han-lab/llm-awq/issues/204 • https://arxiv.org/pdf/2408.11743
 - vLLM INT8 hardware: https://docs.vllm.ai/en/stable/features/quantization/int8/

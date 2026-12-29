@@ -605,7 +605,7 @@ These tie the research to our own measurements. Baseline (OUR-MEASURED [L1][L2])
 
 **Hardware, CUDA and tools**
 - R1 ○ Williams, Waterman, Patterson. *Roofline: An Insightful Visual Performance Model for Multicore Architectures.* CACM 2009. https://doi.org/10.1145/1498765.1498785
-- R2 ○ NVIDIA. *CUDA C++ Programming Guide.* https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html
+- R2 ○ NVIDIA. *CUDA C++ Programming Guide.* https://docs.nvidia.com/cuda/cuda-programming-guide/index.html
 - R3 ✓ NVIDIA Developer Blog. *Getting Started with CUDA Graphs* (V100 measurements). https://developer.nvidia.com/blog/cuda-graphs/
 - R4 ✓ NVIDIA. *Volta Tuning Guide.* https://docs.nvidia.com/cuda/volta-tuning-guide/index.html
 - R5 ○ NVIDIA. *Tesla V100 GPU Architecture* whitepaper. https://images.nvidia.com/content/volta-architecture/pdf/volta-architecture-whitepaper.pdf
@@ -616,13 +616,13 @@ These tie the research to our own measurements. Baseline (OUR-MEASURED [L1][L2])
 - R10 ○ NVIDIA. *CUDA C++ Best Practices Guide.* https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html
 - R11 ✓ Jia, Maggioni, Staiger, Scarpazza. *Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking.* 2018. https://arxiv.org/abs/1804.06826
 - R12 ○ Volkov. *Better Performance at Lower Occupancy.* GTC 2010. https://www.nvidia.com/content/gtc-2010/pdfs/2238_gtc2010.pdf
-- R42 ✓ NVIDIA CUTLASS. https://github.com/NVIDIA/cutlass ; CuTe DSL overview: https://docs.nvidia.com/cutlass/media/docs/pythonDSL/overview.html ; PyPI: https://pypi.org/project/nvidia-cutlass-dsl/
+- R42 ✓ NVIDIA CUTLASS. https://github.com/NVIDIA/cutlass ; CuTe DSL overview: https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/overview.html ; PyPI: https://pypi.org/project/nvidia-cutlass-dsl/
 - R43 ✓ Triton repo (Compatibility: "NVIDIA GPUs (Compute Capability 8.0+)"). https://github.com/triton-lang/triton ; Tillet, Kung, Cox, MAPL 2019 ○: https://www.eecs.harvard.edu/~htk/publication/2019-mapl-tillet-kung-cox.pdf
 - R44 ✓ Triton `testing.py` (`do_bench`, `do_bench_cudagraph`). https://github.com/triton-lang/triton/blob/main/python/triton/testing.py
 - R45 ✓ Spector et al. *ThunderKittens.* https://arxiv.org/abs/2410.20399
 - R46 ✓ Wang et al. *TileLang.* https://arxiv.org/abs/2504.17577
 - R47 ✓ CUDA Tile / cuTile: insideHPC, Dec 2025 https://insidehpc.com/2025/12/nvidia-introduces-cuda-13-1-with-cuda-tile/ ; PyPI https://pypi.org/project/cuda-tile/
-- R48 ✓ Modular. *Mojo GPU programming manual.* https://docs.modular.com/mojo/manual/gpu/basics
+- R48 ✓ Modular. *Mojo GPU programming manual.* https://docs.modular.com/mojo/manual/gpu/fundamentals
 - R49 ○ Chen et al. *TVM.* https://arxiv.org/abs/1802.04799 ; Zheng et al. *Ansor.* https://arxiv.org/abs/2006.06762
 - R50 ○ Ansel et al. *PyTorch 2* (ASPLOS 2024). https://doi.org/10.1145/3620665.3640366
 - R51 ○ JAX Pallas docs. https://docs.jax.dev/en/latest/pallas/index.html
@@ -691,7 +691,7 @@ These tie the research to our own measurements. Baseline (OUR-MEASURED [L1][L2])
 - R57 ✓ Lange et al. *Towards Robust Agentic CUDA Kernel Benchmarking, Verification, and Optimization* (robust-kbench). https://arxiv.org/abs/2509.14279
 - R58 ✓(secondary) Ouyang, Liang, Mirhoseini. *Surprisingly Fast AI-Generated Kernels We Didn't Mean to Publish (Yet).* 2025. https://scalingintelligence.stanford.edu/blogs/fastkernels/
 - R59 ✓ Baronio et al. *Kevin: Multi-Turn RL for Generating CUDA Kernels.* https://arxiv.org/abs/2507.11948
-- R60 ✓(secondary) Google DeepMind. *AlphaEvolve* (May 2025). https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/ ; coverage: https://the-decoder.com/alphaevolve-is-google-deepminds-new-ai-system-that-autonomously-creates-better-algorithms/
+- R60 ✓(secondary) Google DeepMind. *AlphaEvolve* (May 2025). https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/ ; coverage: https://the-decoder.com/alphaevolve-is-google-deepminds-new-ai-system-that-autonomously-creates-better-algorithms/
 - R61 ✓ Zhang et al. *KernelBench-Verified: Do LLM-Generated Kernels Actually Beat PyTorch?* 2026. https://arxiv.org/abs/2607.16241
 - R62 ✓(secondary) *Kernel Contracts: A Specification Language for ML Kernel Correctness Across Heterogeneous Silicon.* 2026. https://arxiv.org/abs/2604.22032
 

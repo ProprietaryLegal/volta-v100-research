@@ -8,7 +8,7 @@ Read this first:
 
 - **Prices are rough used-market figures from 2026, and they move.** Used V100 cards more than doubled during the
   year ([below](#what-it-costs)).
-- **Every part has a link.** Where a listing of the exact part was still up on November 18, 2026, it is linked,
+- **Every part has a link.** Where a listing of the exact part was still up on December 29, 2026, it is linked,
   with a search for the same words beside it. Listings end, so the other parts have the search alone. None is an
   endorsement, and none is an affiliate link.
 - **This is used datacenter hardware with no warranty.** The last section is the list of what went wrong.
@@ -46,17 +46,17 @@ card behind them is an RTX 3090, not part of the V100 boards.)*
 | Qty | Part | What it is for | Roughly | Links |
 |---|---|---|---|---|
 | 4 | **Tesla V100 SXM2 32GB** module. The same module is sold under several part numbers: 699-2G503-0203-220, 699-2G503-0280-200, 699-2G503-0204-200, 900-2G503-0010-000 | The GPU: 32 GB each, 128 GB a board | $450 to $700 each during 2026; about $900 by November | [search](https://www.ebay.com/sch/i.html?_nkw=NVIDIA+Tesla+V100+SXM2+32GB) |
-| 4 | SXM2 heatsink, aluminium or copper, 6 to 11 cm high | One per module. Many cards are sold with one fitted; then you need none. A lower heatsink needs more air | $40 to $100 each | [aluminium, 11 cm](https://www.ebay.com/itm/406626697395) · [copper pipes, 9 cm](https://www.ebay.com/itm/358376572892) · [search](https://www.ebay.com/sch/i.html?_nkw=NVIDIA+Tesla+Heatsink+V100+SXM2) |
+| 4 | SXM2 heatsink, aluminium or copper, 6 to 11 cm high | One per module. Many cards are sold with one fitted; then you need none. A lower heatsink needs more air | $40 to $100 each | [aluminium, 11 cm](https://www.ebay.com/itm/406626697395) · [copper pipes, search](https://www.ebay.com/sch/i.html?_nkw=SXM2+V100+heatsink+copper) · [search](https://www.ebay.com/sch/i.html?_nkw=NVIDIA+Tesla+Heatsink+V100+SXM2) |
 | 1 | Thermal paste, rated for bare dies | Between each module and its heatsink, for a card sold without a heatsink or one you re-seat | - | [search](https://www.ebay.com/sch/i.html?_nkw=thermal+paste+GPU+bare+die) |
 | 1 | **Four-card SXM2 NVLink baseboard**, sold as "V100 4-card Quad-GPU SXM2 300G NVLINK 300GB/s Interconnection Baseboard Solution" (silkscreen `YMZX-4GPU-Q1` on ours) | Four SXM2 sockets with NVLink between all four cards; one SlimSAS port per card to the host; PCIe 8-pin power connectors along the edge | $800 to $900 | [listing](https://www.ebay.com/itm/298083941971) · [search](https://www.ebay.com/sch/i.html?_nkw=V100+4-card+Quad-GPU+SXM2+NVLINK+Baseboard) |
 | 1 or 2 | **PCIe switch card**, x16 to four SlimSAS (SFF-8654 8i) ports: PLX8749 / PEX8749, PCIe 3.0 | Brings the cards' PCIe links into one x16 slot of the host. One switch card can carry a whole board. The eight-card builds use two per board, with two GPUs on each | $125 to $220 each; the higher price is a kit with four cables | [search](https://www.ebay.com/sch/i.html?_nkw=PLX8749+PCI+Express+x16+to+4x+SFF-8654+8I+Adapter) |
 | 4 | SlimSAS cable, SFF-8654 8i to SFF-8654 8i, 74-pin | One per card, from the switch card to the baseboard | about $45; a switch-card kit includes four | [search](https://www.ebay.com/sch/i.html?_nkw=Slimline+SAS+4.0+SFF-8654+8i+74pin+cable) |
 | 1 | Power supply with enough PCIe 8-pin leads for the board. The builds use 2,000 W units sold for mining rigs | Feeds the board's 8-pin connectors | about $75 | [search](https://www.ebay.com/sch/i.html?_nkw=2000W+PSU+Mining+Power+Supply+PCI-E+cables) |
-| as needed | 8-pin to 6+2-pin PCIe power cables | Extra runs to the board | about $65 for two | [listing](https://www.ebay.com/itm/285446612373) · [search](https://www.ebay.com/sch/i.html?_nkw=8-Pin+to+6%2B2pin+PCI-E+Power+Cable) |
-| 1 | Moving air: an inline duct fan or a large blower above the board, or a 4U server chassis with front fans | SXM2 modules have no fans ([cooling options](#cooling-options)) | about $310 for a 4U chassis with fans | [duct fan search](https://www.ebay.com/sch/i.html?_nkw=inline+duct+fan+6+inch) · [chassis listing](https://www.ebay.com/itm/146386072740) · [chassis search](https://www.ebay.com/sch/i.html?_nkw=4U+Rackmount+Server+Chassis+RSV-R4000U) |
+| as needed | 8-pin to 6+2-pin PCIe power cables | Extra runs to the board | about $25 to $65 for two | [listing](https://www.ebay.com/itm/285446612373) · [search](https://www.ebay.com/sch/i.html?_nkw=8-Pin+to+6%2B2pin+PCI-E+Power+Cable) |
+| 1 | Moving air: an inline duct fan or a large blower above the board, or a 4U server chassis with front fans | SXM2 modules have no fans ([cooling options](#cooling-options)) | about $310 for a 4U chassis with fans | [duct fan search](https://www.ebay.com/sch/i.html?_nkw=inline+duct+fan+6+inch) · [chassis search](https://www.ebay.com/sch/i.html?_nkw=4U+Rackmount+Server+Chassis+RSV-R4000U) |
 | 1 | A mount: an open-air mining frame for 6 to 8 GPUs, or the 4U chassis | Holds the board and lets air reach the heatsinks | $35 to $75 for a frame | [search](https://www.ebay.com/sch/i.html?_nkw=Open+Air+Mining+Rig+Frame+8+GPU) |
 
-Buy the **32 GB** card. A 16 GB SXM2 card looks the same and costs less; every build here needs 32 GB per card. Buy
+Buy the **32 GB** card. A 16 GB SXM2 card looks the same and costs less, but of the builds here only Qwen4 fits it. Buy
 the SXM2 module, not the PCIe version of the V100: the PCIe card does not fit these boards.
 
 <p><img src="assets/photos/four-card-board-duct-fan.jpg" alt="A four-card board with its power cables, under an inline duct fan" width="520"></p>
@@ -118,7 +118,7 @@ The HBM2 memory can be raised from its stock 877.5 MHz to 1,053 MHz with
 read its memory 19.7 % faster. It is not free: of three boards here one failed at once (a double-bit error, a retired page
 and a reboot), and one was stopped at 80 C after 231 seconds. That second board passed 600 seconds with its hottest card at
 56 C once every fan in the case blew the same way.
-Today two boards run at 1,053 MHz. One card of the third did not hold a raised clock, so that board runs at stock.
+Two boards run at 1,053 MHz. One card of the third did not hold a raised clock, so that board runs at stock.
 Check answers and error counts, not only temperature, and expect to lose a card's page.
 
 ## How to build it
@@ -175,12 +175,15 @@ These are the eight-card builds' values. See [Power to plan for](#power-to-plan-
 Uncapped clocks caused host resets under load ([what goes wrong](#what-goes-wrong)).
 
 **9. Install the serving engine and a build.** DeepSeek on twelve cards runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it), which one script
-builds and starts. Our other DeepSeek builds and Swift 1.5 run on [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a
-fork of vLLM with kernels for these cards. These repositories give the patches,
-weights, configuration and start command in their "Running it" section:
+builds and starts. It also runs Muse Glimmer on one, two or four. Our other DeepSeek builds and Swift 1.5 run on [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6), a
+fork of vLLM with kernels for these cards; NemoChonk and Qwen4 run on its successor [1CatRT](https://github.com/1CatAI/1CatRT), and Inkling on an engine of its own. Each repository says what it needs
+and how to start it:
 
-- [Volta sPLIt, eight cards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017#running-it)
-- [Volta Max uPLIft, eight cards](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#running-it)
+- [Our own engine: DeepSeek on twelve cards, Muse Glimmer on one, two or four](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it)
+- [DeepSeek Megaspeed Honeypot V-8, two boards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4)
+- [Inkling Megaspeed Honeypot V-12, three boards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4)
+- [NemoChonk Megaspeed Honeypot V-4, one board](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4)
+- [Qwen4 Megaspeed Honeypot V-4, four cards of 16 GB](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB)
 - [DeepSeek Megaspeed Honeypot V-4, one board and much host memory](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4#run-it)
 - [Swift 1.5, one board](https://github.com/ProprietaryLegal/swift-1.5-v100#install): an unmodified 1Cat-vLLM release, the
   quickest proof that the hardware works

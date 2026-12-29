@@ -370,7 +370,7 @@ Practically: SGLang is viable on V100 only via its Triton backend; expect it to 
 behind a purpose-built V100 vLLM/LMDeploy fork. Confidence: Med (inferred from the matrix; no
 V100-specific SGLang success report found).
 - URLs: https://github.com/sgl-project/sglang/issues/5064 ,
-  https://docs.sglang.io/advanced_features/attention_backend.html
+  https://docs.sglang.io/docs/advanced_features/attention_backend
 
 ---
 
@@ -411,7 +411,7 @@ and it **publishes throughput numbers + specific bug fixes** 1Cat's README omits
   Caveat: "FP8 yields +11–16% decode throughput at ctx ≤ 2K; overhead beyond 8K." Tiny model,
   so absolute numbers aren't transferable, but the **FP8-KV decode win on V100 is real and
   free VRAM** — directly relevant to packing bigger models / longer context. Confidence: High.
-- URL: https://github.com/ch2lab/vllm-v100
+- URL: `github.com/ch2lab/vllm-v100` (page gone)
 
 > **MISSING FROM OUR STACK? (flag)** FP8 KV cache (`fp8_e5m2`) on V100 gives +11–16% decode
 > AND halves KV memory — lets us push context or batch on the same cards. 1Cat exposes it as
@@ -443,7 +443,7 @@ Educational/reference; less integrated. Confidence: Low (not fetched in depth).
 
 **FearL0rd/ComfyUI-Flash-Attention_v100** — FA**1** for V100/T4 as a ComfyUI node (image-gen
 context, not LLM serving). Noted for completeness. URL:
-https://github.com/FearL0rd/ComfyUI-ComfyUI-Flash-Attention_v100
+https://github.com/FearL0rd/ComfyUI-Flash-Attention_v100
 
 **Dao-AILab/flash-attention#1760** — the canonical "can I use FA on V100?" thread; official
 answer: **no** (sm_70 not supported upstream; raises `FlashAttention2 is not supported on this
@@ -519,7 +519,7 @@ Confidence: Med (vendor claim, but multiply-sourced + a matching real measuremen
   URL: https://oobabooga.github.io/blog/posts/gptq-awq-exl2-llamacpp/
 - **FlashRT** ("CUDA-first inference runtime"): a $200 V100 reportedly beats an RTX 3060, but
   the article gives **no V100/sm70 support confirmation and no numbers** — unverified, watch-list.
-  URL: https://dev.to/soytuber/deepseek-v4-flash-benchmarks-flashrt-cuda-runtime-v100-llm-performance-58i2
+  URL: https://web.archive.org/web/20260613033310/https://dev.to/soytuber/deepseek-v4-flash-benchmarks-flashrt-cuda-runtime-v100-llm-performance-58i2
 - **SGLang:** no sm70 in its backend matrix (sm75 floor) → Triton-only on V100, no FlashInfer.
 - **KTransformers GPU experts:** Marlin-gated (sm75+) → CPU expert fallback only on V100.
 
@@ -593,7 +593,7 @@ EP"** — TP comm overhead overwhelms compute below ~600 GB/s.
 ### 3.6 Misc CN deployment-guide confirmations
 - **[CN] nvidia.csdn "【V100显卡】用vllm本地部署 QWEN3"** — confirms the universal V100 vLLM rule:
   must pass `--dtype float16` (or `half`); vLLM defaults to bf16 which sm70 can't do.
-  URL: https://nvidia.csdn.net/68e9d3734b11580edfa2c99c.html
+  URL: `nvidia.csdn.net/68e9d3734b11580edfa2c99c.html` (page gone)
 - **[CN] 8-card-V100 OOM playbook (search consensus):** for big models on 8×V100, combine
   `--tensor-parallel-size` (within board) + `--pipeline-parallel-size` (across), lower
   `--gpu-memory-utilization`, reduce `--max-model-len`, raise `--swap-space`, and use
@@ -725,7 +725,7 @@ by the TP/PP bandwidth math.
 - https://github.com/QwenLM/Qwen3/issues/1023 — 4×V100 LMDeploy Qwen2.5-32B GPTQ-Int4 80 t/s vs vLLM 52 (FETCHED) [High]
 - https://huggingface.co/Qwen/Qwen3.5-35B-A3B-GPTQ-Int4/discussions/5 — 4×V100 vLLM + PR#36026 config (FETCHED) [High]
 - https://www.cnblogs.com/ljbguanli/p/19966993 — TP/PP/EP parallel-strategy decision rules (FETCHED) [High]
-- https://nvidia.csdn.net/68e9d3734b11580edfa2c99c.html — V100 vLLM QWEN3 must use --dtype float16 [Med]
+- `nvidia.csdn.net/68e9d3734b11580edfa2c99c.html` (page gone) — V100 vLLM QWEN3 must use --dtype float16 [Med]
 - https://www.jermey.cn/2026/05/02/vllm-deploy-qwen3-guide.html — Qwen3.6-27B vLLM (A100 FP8, NOT V100) (FETCHED) [Med]
 - https://developer.aliyun.com/article/1652385 — KTransformers 671B on 24G overview [Med]
 - https://madsys.cs.tsinghua.edu.cn/publication/.../SOSP25-chen.pdf — KTransformers SOSP'25 paper [Med]
@@ -733,14 +733,14 @@ by the TP/PP bandwidth math.
 - https://blog.csdn.net/gitblog_00698/article/details/151703190 — LMDeploy 1.8× vLLM throughput claim [Med]
 - https://www.cnblogs.com/SVicen/p/19281160 — 大模型推理加速全景技术指南 [Med]
 - https://zhuanlan.zhihu.com/p/1956047359613044602 — Tesla V100 + vLLM 0.10.2 pitfall log (BLOCKED 403, snippet) [Med]
-- https://ascendai.csdn.net/6986a94454b52172bc5a64cf.html — 8-card V100 vLLM Qwen (BLOCKED 404, snippet) [Med]
+- `ascendai.csdn.net/6986a94454b52172bc5a64cf.html` (page gone) — 8-card V100 vLLM Qwen (BLOCKED 404, snippet) [Med]
 - https://blog.csdn.net/ai_hpc_trivia/article/details/155302212 — vLLM multi-card perf test (BLOCKED 521, snippet) [Low]
 - https://github.com/AllentDan/lmdeploy/blob/main/docs/zh_cn/quantization/w4a16.md — LMDeploy W4A16 CN docs [Med]
 - https://github.com/InternLM/lmdeploy/blob/main/README_zh-CN.md — LMDeploy CN readme [Med]
 
 ### English sources [EN]
 - https://github.com/1CatAI/1Cat-vLLM — V100 vLLM fork (TurboMind-SM70 AWQ, FLASH_ATTN_V100, MTP) (FETCHED) [High]
-- https://github.com/ch2lab/vllm-v100 — 2nd V100 vLLM fork, FP8-KV + tok/s + bugfixes (FETCHED) [High]
+- `github.com/ch2lab/vllm-v100` (page gone) — 2nd V100 vLLM fork, FP8-KV + tok/s + bugfixes (FETCHED) [High]
 - https://github.com/vllm-project/vllm/issues/34694 — FP4 Marlin garble in bf16 on V100/4090; FP16 unaffected [High]
 - https://github.com/vllm-project/vllm/issues/21266 — GPTQ w4a16 slower than FP16 (kernel-miss) [Med-Hi]
 - https://github.com/vllm-project/vllm/pull/36026 — SM70 MoE bugfix referenced by HF#5 [Med]
@@ -754,7 +754,7 @@ by the TP/PP bandwidth math.
 - https://github.com/ai-bond/flash-attention-v100 — FA2 for sm70 w/ KV-cache path (FETCHED) [Med-Hi]
 - https://github.com/sirCamp/flash-attention-legacy — FA2 Pascal/Volta, HF-integrated, prefill-only (FETCHED) [High]
 - https://github.com/ZRayZzz/flash-attention-v100 — FA2 V100 reference impl [Low]
-- https://github.com/FearL0rd/ComfyUI-ComfyUI-Flash-Attention_v100 — FA1 V100/T4 ComfyUI node [Low]
+- https://github.com/FearL0rd/ComfyUI-Flash-Attention_v100 — FA1 V100/T4 ComfyUI node [Low]
 - https://github.com/Dao-AILab/flash-attention/issues/1760 — official "no V100 FA" thread [High]
 - https://www.hardware-corner.net/guides/tesla-v100-32gb-for-llm/ — single-V100-32G llama.cpp tok/s (FETCHED) [High]
 - https://www.databasemart.com/blog/vllm-gpu-benchmark-v100-3 — 3×V100 vLLM benchmark tables (FETCHED) [High]
@@ -762,6 +762,6 @@ by the TP/PP bandwidth math.
 - https://medium.com/@jagusztinl/llama-cpp-performance-breakthrough-for-multi-gpu-setups-04c83a66feb2 — `-sm graph`+NCCL (FETCHED) [Med]
 - https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md — llama.cpp multi-GPU docs [Med]
 - https://oobabooga.github.io/blog/posts/gptq-awq-exl2-llamacpp/ — quant format comparison (EXL2 = Ampere+) [Med]
-- https://dev.to/soytuber/deepseek-v4-flash-benchmarks-flashrt-cuda-runtime-v100-llm-performance-58i2 — FlashRT (unverified on V100) [Low]
+- https://web.archive.org/web/20260613033310/https://dev.to/soytuber/deepseek-v4-flash-benchmarks-flashrt-cuda-runtime-v100-llm-performance-58i2 — FlashRT (unverified on V100) [Low]
 - https://knightli.com/en/2026/05/09/llama-cpp-multi-gpu-offload-performance/ — 2×V100-16G vs 1×32G methodology (FETCHED) [Med]
 
