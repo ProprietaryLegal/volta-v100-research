@@ -141,7 +141,7 @@ the headline number that justifies the entire V100-fork ecosystem —
   (TurboMind-SM70) instead of the unavailable INT8-tensor-core Marlin kernel.
 - (Numbers are illustrative of the kernel gap on a small model, not our exact models.)
   Confidence: Med-High (number appears in multiple CN sources; exact model/ctx unspecified).
-- URL: https://devpress.csdn.net/v1/article/detail/161462608
+- URL: https://devpress.csdn.net/amd/6a16f94410ee7a33f275ae6c.html
 
 ### 1.2 LMDeploy / TurboMind on V100 (CN GitHub issue + CN docs)
 
@@ -232,7 +232,7 @@ python -m vllm.entrypoints.openai.api_server \
 - `VLLM_FLASH_V100_ENABLE_PAGED_PREFILL=1` forces a paged-prefill variant.
 - Experimental FP8 KV: `--kv-cache-dtype fp8_e5m2` (not a stable default).
 - Confidence: **High** (read in full).
-- URL: https://github.com/1CatAI/1Cat-vLLM
+- URL: https://github.com/1CatAI/1CatRT/tree/release/v1.6
 
 > **MAJOR FLAG vs our stack:** Our notes describes the V100 vLLM lane via
 > "FLASH_ATTN_V100 96KB prefill crash → use TRITON_ATTN" and "AWQ-Marlin." But THIS fork's
@@ -303,7 +303,7 @@ GPU and routing sparse experts to CPU/DRAM):
 - URLs: https://github.com/kvcache-ai/ktransformers/issues/434 ,
   https://github.com/kvcache-ai/ktransformers/issues/1471 ,
   https://developer.aliyun.com/article/1652385 (CN overview),
-  https://madsys.cs.tsinghua.edu.cn/.../SOSP25-chen.pdf (SOSP'25 paper)
+  https://madsys.cs.tsinghua.edu.cn/publication/ktransformers-unleashing-the-full-potential-of-cpu/gpu-hybrid-inference-for-moe-models/SOSP25-chen.pdf (SOSP'25 paper)
 
 > **OPPORTUNITY (flag):** KTransformers is the most promising "serve a model BIGGER than the server's card memory"
 > route (671B MoE via CPU expert offload), but needs a V100 (WMMA) expert kernel to be fast.
@@ -721,16 +721,16 @@ by the TP/PP bandwidth math.
 
 ### Chinese-language sources [CN]
 - ⭐ https://www.liaoweiming.org/blog/vllm-sm-architecture-adaptation — vLLM SM-arch dispatch deep-dive (FETCHED FULL) [High]
-- https://devpress.csdn.net/v1/article/detail/161462608 — why V100 doesn't support AWQ by default; 67-vs-741 Marlin gap [Med-Hi]
+- https://devpress.csdn.net/amd/6a16f94410ee7a33f275ae6c.html — why V100 doesn't support AWQ by default; 67-vs-741 Marlin gap [Med-Hi]
 - https://github.com/QwenLM/Qwen3/issues/1023 — 4×V100 LMDeploy Qwen2.5-32B GPTQ-Int4 80 t/s vs vLLM 52 (FETCHED) [High]
 - https://huggingface.co/Qwen/Qwen3.5-35B-A3B-GPTQ-Int4/discussions/5 — 4×V100 vLLM + PR#36026 config (FETCHED) [High]
 - https://www.cnblogs.com/ljbguanli/p/19966993 — TP/PP/EP parallel-strategy decision rules (FETCHED) [High]
 - `nvidia.csdn.net/68e9d3734b11580edfa2c99c.html` (page gone) — V100 vLLM QWEN3 must use --dtype float16 [Med]
 - https://www.jermey.cn/2026/05/02/vllm-deploy-qwen3-guide.html — Qwen3.6-27B vLLM (A100 FP8, NOT V100) (FETCHED) [Med]
 - https://developer.aliyun.com/article/1652385 — KTransformers 671B on 24G overview [Med]
-- https://madsys.cs.tsinghua.edu.cn/publication/.../SOSP25-chen.pdf — KTransformers SOSP'25 paper [Med]
+- https://madsys.cs.tsinghua.edu.cn/publication/ktransformers-unleashing-the-full-potential-of-cpu/gpu-hybrid-inference-for-moe-models/SOSP25-chen.pdf — KTransformers SOSP'25 paper [Med]
 - https://developer.volcengine.com/articles/7540544902736642091 — Ollama vs vLLM vs LMDeploy compare [Med]
-- https://blog.csdn.net/gitblog_00698/article/details/151703190 — LMDeploy 1.8× vLLM throughput claim [Med]
+- https://blog.csdn.net/gitblog_00698/article/details/151703190 — LMDeploy 1.8× vLLM throughput claim [Med]. CSDN required verification on 2026-12-30. See the other sources in §3.3.
 - https://www.cnblogs.com/SVicen/p/19281160 — 大模型推理加速全景技术指南 [Med]
 - https://zhuanlan.zhihu.com/p/1956047359613044602 — Tesla V100 + vLLM 0.10.2 pitfall log (BLOCKED 403, snippet) [Med]
 - `ascendai.csdn.net/6986a94454b52172bc5a64cf.html` (page gone) — 8-card V100 vLLM Qwen (BLOCKED 404, snippet) [Med]
@@ -739,7 +739,7 @@ by the TP/PP bandwidth math.
 - https://github.com/InternLM/lmdeploy/blob/main/README_zh-CN.md — LMDeploy CN readme [Med]
 
 ### English sources [EN]
-- https://github.com/1CatAI/1Cat-vLLM — V100 vLLM fork (TurboMind-SM70 AWQ, FLASH_ATTN_V100, MTP) (FETCHED) [High]
+- https://github.com/1CatAI/1CatRT/tree/release/v1.6 — V100 vLLM fork (TurboMind-SM70 AWQ, FLASH_ATTN_V100, MTP) (FETCHED) [High]
 - `github.com/ch2lab/vllm-v100` (page gone) — 2nd V100 vLLM fork, FP8-KV + tok/s + bugfixes (FETCHED) [High]
 - https://github.com/vllm-project/vllm/issues/34694 — FP4 Marlin garble in bf16 on V100/4090; FP16 unaffected [High]
 - https://github.com/vllm-project/vllm/issues/21266 — GPTQ w4a16 slower than FP16 (kernel-miss) [Med-Hi]

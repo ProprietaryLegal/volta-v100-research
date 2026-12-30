@@ -312,12 +312,12 @@ code is copied.
 ## Where to read more
 
 - The measured time budget of a decode round on eight cards:
-  [Volta Max uPLIft, docs/research/LANE-RESEARCH.md](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/main/docs/research/LANE-RESEARCH.md)
+  [Volta Max uPLIft, docs/research/LANE-RESEARCH.md](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/7ccbffd782da9239582e56ce165b01593d6fe71e/docs/research/LANE-RESEARCH.md)
   (see also [research/](../research/README.md)).
 - The same on twelve cards: [optimizations/volta-12x-amplify.md](../optimizations/volta-12x-amplify.md#where-the-time-goes).
 - The published kernels: the production patches of
   [Volta sPLIt](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/tree/volta-split-1017/engine/production)
   and the prompt-reading kernel source of
-  [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/main/engine/kernels/prefill-rb4).
+  [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/tree/7ccbffd782da9239582e56ce165b01593d6fe71e/engine/kernels/prefill-rb4).
 - The kernels these builds stand on: [v100-skinny](https://github.com/dnv2003/v100-skinny) and the SM70 kernels of
   [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6).

@@ -45,7 +45,7 @@ Local external checkouts (kept outside the research repo):
   [`dnv2003/v100-skinny`](https://github.com/dnv2003/v100-skinny), exact tag
   `v1.1.0`.
 - `[...]/1cat-vllm-1.2.2`, shallow checkout of the exact
-  [`1Cat-vLLM` `v1.2.2` tag](https://github.com/1CatAI/1Cat-vLLM/tree/v1.2.2),
+  [`1Cat-vLLM` `v1.2.2` tag](https://github.com/1CatAI/1CatRT/tree/v1.2.2),
   including its source and environment declarations.
 
 Upstream v100-skinny source reviewed:
@@ -106,7 +106,7 @@ Current primary model metadata was read without downloading weights:
 - Immutable revision:
   `554ebba9b5f1b79dc11246341960360e6ef05ef4`.
 - Engine wheel URL:
-  `https://github.com/1CatAI/1Cat-vLLM/releases/download/v1.2.2/1cat_vllm-1.2.2-cp312-cp312-linux_x86_64.whl`.
+  `https://github.com/1CatAI/1CatRT/releases/download/v1.2.2/1cat_vllm-1.2.2-cp312-cp312-linux_x86_64.whl`.
 - Wheel SHA256:
   `8a628983ad9d675559910372643220c418b307ddc7fd52ac65a7f5fbcb104bc6`.
 - Required bootstrap override: `tilelang==0.1.10` and

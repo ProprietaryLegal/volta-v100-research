@@ -64,8 +64,8 @@ test INCONCLUSIVE. The file has a time stamp earlier than the first measurement,
 - If one replication will be allowed, the rule says so in advance. In one published case a kernel showed -4.12 ms
   per round against a noise floor of 3.43 and was "no measurable change" by its rule; the single replication,
   declared beforehand, showed -4.94 ms against a floor of 1.14 and was accepted. Both windows are published
-  ([the rule](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/main/docs/acceptance/WINDOW11-accept-rule.md),
-  [the replication](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/main/docs/acceptance/WINDOW11-replication.md)).
+  ([the rule](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/7ccbffd782da9239582e56ce165b01593d6fe71e/docs/acceptance/WINDOW11-accept-rule.md),
+  [the replication](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/7ccbffd782da9239582e56ce165b01593d6fe71e/docs/acceptance/WINDOW11-replication.md)).
 - When a rule turns out to ask the wrong question, it stays FAILED as written and a new rule is written for the
   next test. In one case a rule asked that a restored chat answer token for token like a cold read of the same
   text. The engine does not give that (see section 8). The line stayed failed; the finding was recorded.
@@ -75,7 +75,7 @@ test INCONCLUSIVE. The file has a time stamp earlier than the first measurement,
 
 For a quality comparison the same idea is a **preregistration**: the items, the scoring code and the verdict rules
 are fixed and hashed before any output is captured
-([example](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/main/quality/closeness-test/PREREGISTRATION.txt)).
+([example](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/7ccbffd782da9239582e56ce165b01593d6fe71e/quality/closeness-test/PREREGISTRATION.txt)).
 Anything counted after scoring is labelled as outside the preregistered rules.
 
 ## 4. Mirrored arms, a measured noise floor
@@ -168,7 +168,7 @@ cut): there is no identity to check, so the build is compared with a reference b
   sample size" does not mean equal.
 
 Published example with its limits stated:
-[Volta Max uPLIft, "Gates"](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4#gates).
+[Volta Max uPLIft, "Gates"](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4/blob/7ccbffd782da9239582e56ce165b01593d6fe71e/README.md#gates).
 
 ## 8. What "identical" cannot mean on this engine
 

@@ -134,7 +134,7 @@ memory; twelve cards hold them all (ARITHMETIC).
 Twenty layers of experts are 34.86 GiB per card, more than one card, so two stages do not fit. A stage must start
 at a layer where the sparse attention index has a source, and the last stage also carries the drafter and the
 output head. That leaves one cut that is legal and fits: layers 0 to 13, 14 to 27, 28 to 39 (ARITHMETIC). It is the
-layout of [1Cat-vLLM #1031](https://github.com/1CatAI/1Cat-vLLM/pull/1031) (PLI Labs, October 2026), which ran at
+layout of [1Cat-vLLM #1031](https://github.com/1CatAI/1CatRT/pull/1031) (PLI Labs, October 2026), which ran at
 about 3 tok/s on an engine without CUDA graphs (UPSTREAM, the pull request's figure).
 
 ### What had to be built
@@ -149,7 +149,7 @@ folder; the design is its
 | A third pipeline stage | The engine accepted two stages cut at layer 20 and nothing else. The kit teaches it three stages, a copy of one attention source on the last stage, and the Engram hand-over | with a quantized expert mix, the three-stage engine reads clean against a two-stage reference boot of the same experts (0 of 12 early divergences) | no, once the next row is in | adopted |
 | **Scheduler spacing** | Under synchronous scheduling nothing spaced a request's decode steps by the pipeline depth. At two stages the call order happens to match. At three, the first decode step after every prompt ran one call before its data arrived, and the first stage embedded another request's tokens | without it: 15 of 15 answers wrong | **without it the build is wrong** | adopted. Found by running the real engine loop on a CPU |
 | Stall guard for three stages | The slot scheduler counted two empty held steps as a stall, which three stages produce in normal work | found by a test before any server boot | - | adopted |
-| No embedding on the middle stage; one Engram layer applied a stage earlier | The middle stage does not need the embedding table. The same idea as [1Cat-vLLM #1362](https://github.com/1CatAI/1Cat-vLLM/pull/1362) (Peuqui); the change is our own code | the fullest card's highest sample fell from 31,808 to 31,336 MiB at two slots | no | adopted |
+| No embedding on the middle stage; one Engram layer applied a stage earlier | The middle stage does not need the embedding table. The same idea as [1Cat-vLLM #1362](https://github.com/1CatAI/1CatRT/pull/1362) (Peuqui); the change is our own code | the fullest card's highest sample fell from 31,808 to 31,336 MiB at two slots | no | adopted |
 | A card memory limit | A fuse on every worker at a line below the card's capacity | on 12 of 12 workers; no token and no memory mark changed | no | adopted |
 
 ### Adopted: configuration (the build's own settings against each other)
@@ -213,7 +213,7 @@ later that day by the owner's decision, not by a new test.
 | Await each hand-off between stages instead of overlapping it | 31,664 MiB against 31,628 for the plain arm | No memory gain |
 | Three slots at the large prompt chunk | 31,628 MiB, 370 MiB under the limit, against 30,052 at the small chunk | Not chosen |
 | One tensor-parallel group of eight cards with no pipeline (the same eight cards as two stages of four, one test window) | one request -3 %, three at once -41 %, long prompt reads -26 % | One stage has one decode step in flight, so requests take turns; every layer's exchange between the two boards crosses PCIe. It also cannot hold every expert at NVFP4 |
-| Upstream's prompt pipeline across stages ([1Cat-vLLM #1482](https://github.com/1CatAI/1Cat-vLLM/pull/1482)) | nothing to port | This engine already keeps one prompt chunk per stage in flight |
+| Upstream's prompt pipeline across stages ([1Cat-vLLM #1482](https://github.com/1CatAI/1CatRT/pull/1482)) | nothing to port | This engine already keeps one prompt chunk per stage in flight |
 | Six and eight slots | no verdict | The six-slot arm died on a table sized for four slots; fixed, then not re-run by choice |
 
 ### Where the time goes

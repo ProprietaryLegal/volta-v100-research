@@ -4,9 +4,11 @@ The newest builds keep their notes in their own repositories. Each page covers t
 
 | Page | Build | Cards |
 |---|---|---|
+| [Engine design](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/DESIGN.md) and [measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#how-fast) | V100 Megaspeed Honeypot engine, version 3. DeepSeek V-12 and Muse Glimmer V-1 to V-4 | 12 for DeepSeek, 1, 2 or 4 for Muse |
+| [What worked](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md) | DeepSeek Megaspeed Honeypot V-8 with 7,449 experts at the original precision and the rest in EXL3 | 8 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/docs/kernels.md) | Muse Glimmer Megaspeed Honeypot V-1 to V-4, on 1CatRT | 1, 2 and 4 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) | Qwen4 Megaspeed Honeypot V-4: Qwen4-35B-A3B on four 16 GB cards, on 1CatRT | 4 |
-| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) | NemoChonk Megaspeed Honeypot V-4: NemoChonk-Nano 95B on four cards, on 1CatRT | 4 |
+| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) | Mistral 5 Nano Megaspeed Honeypot V-4: NemoChonk-Nano 95B on four cards, on 1CatRT | 4 |
 | [What worked and what lost time](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/what-worked.md) | Inkling Megaspeed Honeypot V-12: Inkling 2 Small on twelve cards | 12 |
 | [volta-12x-amplify.md](volta-12x-amplify.md) | DeepSeek Megaspeed Honeypot V-12, the package on 1Cat-vLLM: every expert at NVFP4 precision on the cards. Since 2026-12-29 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) | 12 |
 | [volta-8x-amplify.md](volta-8x-amplify.md) | DeepSeek Megaspeed Honeypot V-8, first release (2026-12-21): every expert at 2.8 bits (EXL3), all on the cards | 8 |

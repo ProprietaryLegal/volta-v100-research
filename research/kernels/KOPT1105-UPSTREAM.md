@@ -63,7 +63,7 @@ Its dispatch at `:4421–4453` contrasts ordinary tiling with a stream-K grid se
 
 ## 1Cat overlap check
 
-Queried primary GitHub PR API for [1021](https://github.com/1CatAI/1Cat-vLLM/pull/1021), [1030](https://github.com/1CatAI/1Cat-vLLM/pull/1030), [1031](https://github.com/1CatAI/1Cat-vLLM/pull/1031), [1243](https://github.com/1CatAI/1Cat-vLLM/pull/1243), [1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277), [344](https://github.com/1CatAI/1Cat-vLLM/pull/344). The first four are open at inspection; #1277 and #344 are closed. #1021 is FP8-resident block-FP8 dense, #1030 geometry/generalized skinny split-K, #1031 DS-V4.1 PP deployments, #1243 EXL3/graph/DSpark, #1277 merged DS-V4.1 package. #344's actual title is “Gate PP2 TP4 fast paths on quality”; older memory's shorthand is not its title. No independent IQ2_XXS prefill speed claim is inferred from these PR titles.
+Queried primary GitHub PR API for [1021](https://github.com/1CatAI/1CatRT/pull/1021), [1030](https://github.com/1CatAI/1CatRT/pull/1030), [1031](https://github.com/1CatAI/1CatRT/pull/1031), [1243](https://github.com/1CatAI/1CatRT/pull/1243), [1277](https://github.com/1CatAI/1CatRT/pull/1277), [344](https://github.com/1CatAI/1CatRT/pull/344). The first four are open at inspection; #1277 and #344 are closed. #1021 is FP8-resident block-FP8 dense, #1030 geometry/generalized skinny split-K, #1031 DS-V4.1 PP deployments, #1243 EXL3/graph/DSpark, #1277 merged DS-V4.1 package. #344's actual title is “Gate PP2 TP4 fast paths on quality”; older memory's shorthand is not its title. No independent IQ2_XXS prefill speed claim is inferred from these PR titles.
 
 ## Priority implications
 

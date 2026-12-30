@@ -27,7 +27,7 @@ recipe: 1Cat-vLLM's own GLM route, by its authors. MEASURED 2026-09-17 to 09-23 
 
 | Finding | Number | Note |
 |---|---|---|
-| A runtime written from scratch against the upstream recipe | 1.13 tok/s from our own native runtime; about 49 tok/s from the upstream 1Cat-vLLM route on the same eight cards, with no speculative drafter | **Launch the proven upstream recipe first.** Days had gone into testing the hand-built path. UPSTREAM reference for the same model: 53.0 tok/s ([1Cat-vLLM #402](https://github.com/1CatAI/1Cat-vLLM/pull/402)) |
+| A runtime written from scratch against the upstream recipe | 1.13 tok/s from our own native runtime; about 49 tok/s from the upstream 1Cat-vLLM route on the same eight cards, with no speculative drafter | **Launch the proven upstream recipe first.** Days had gone into testing the hand-built path. UPSTREAM reference for the same model: 53.0 tok/s ([1Cat-vLLM #402](https://github.com/1CatAI/1CatRT/pull/402)) |
 | With the DFlash2 speculative drafter, seven drafts per round, two stages of four cards | 78.8 to 113.8 tok/s on short prompts; 75.0 tok/s after a 147K-token prompt, 67.9 after 186K; prefill 300 to 434 tok/s | context 204,800 tokens, about 197K usable; needles 5 of 5 at 147K |
 | The same model as one tensor-parallel group of eight, no pipeline | 60.5 to 141.2 tok/s across five workloads: 20 to 28 % more decode and about four times the prefill of two stages of four | For this model the single group won, because a pipeline with one request leaves a stage idle half the time. For DeepSeek-V4.1 the same layout lost ([measured later](volta-12x-amplify.md#rejected)). **A layout result belongs to a model**; measure it again |
 | A card fault | an NVLink error (Xid 74) took two cards out of service on 2026-09-22 | the build moved to the remaining boards |
@@ -44,20 +44,20 @@ cards. In the founder's words at the time
 
 ## DeepSeek-V4.1-Flash, the first twelve-card port (October 2026)
 
-Pull request: [1Cat-vLLM #1031](https://github.com/1CatAI/1Cat-vLLM/pull/1031) · record:
+Pull request: [1Cat-vLLM #1031](https://github.com/1CatAI/1CatRT/pull/1031) · record:
 <https://huggingface.co/ProprietaryLegal/deepseek-v4.1-flash-sm70>
 
 | Finding | Number | Source |
 |---|---|---|
-| The official checkpoint (FP8 dense layers, MXFP4 experts, Engram) runs on twelve V100s in three stages of four, or on eight with 120 experts per layer in pinned host RAM | UPSTREAM (the pull request): 2.8 to 3.9 tok/s. No CUDA graphs: limited by the CPU and by kernel launches | [#1031](https://github.com/1CatAI/1Cat-vLLM/pull/1031) |
-| Only some stage cuts are legal: layer 20 for two stages; layers 14 and 28 for three | - | [#1031](https://github.com/1CatAI/1Cat-vLLM/pull/1031) |
-| Block-FP8 dense weights can stay FP8 on Volta | UPSTREAM: dense bytes 63.5 to 33.7 MiB per layer set; 115.2 to 74.2 microseconds at one row (-36 %); a loss above 16 rows (+13 % at 32, +23 % at 64) | [#1021](https://github.com/1CatAI/1Cat-vLLM/pull/1021), merged 2026-11-16 |
-| The MXFP4 expert kernel generalised to this model's geometry (384 experts, 6 active; split sizes 4, 6, 9, 12, 18) | - | [#1030](https://github.com/1CatAI/1Cat-vLLM/pull/1030), open |
+| The official checkpoint (FP8 dense layers, MXFP4 experts, Engram) runs on twelve V100s in three stages of four, or on eight with 120 experts per layer in pinned host RAM | UPSTREAM (the pull request): 2.8 to 3.9 tok/s. No CUDA graphs: limited by the CPU and by kernel launches | [#1031](https://github.com/1CatAI/1CatRT/pull/1031) |
+| Only some stage cuts are legal: layer 20 for two stages; layers 14 and 28 for three | - | [#1031](https://github.com/1CatAI/1CatRT/pull/1031) |
+| Block-FP8 dense weights can stay FP8 on Volta | UPSTREAM: dense bytes 63.5 to 33.7 MiB per layer set; 115.2 to 74.2 microseconds at one row (-36 %); a loss above 16 rows (+13 % at 32, +23 % at 64) | [#1021](https://github.com/1CatAI/1CatRT/pull/1021), merged 2026-11-16 |
+| The MXFP4 expert kernel generalised to this model's geometry (384 experts, 6 active; split sizes 4, 6, 9, 12, 18) | - | [#1030](https://github.com/1CatAI/1CatRT/pull/1030), open |
 
 What it taught: the layout was right and the engine was not yet fast, because it had no CUDA graphs. Other
 people's engine work on the same fork supplied what was missing: CUDA graphs and the speculative drafter for this
-model ([#1243](https://github.com/1CatAI/1Cat-vLLM/pull/1243), rivetphilbot) and the complete four-card package
-with packed key-value storage ([#1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277), yangzhuxinyzx).
+model ([#1243](https://github.com/1CatAI/1CatRT/pull/1243), rivetphilbot) and the complete four-card package
+with packed key-value storage ([#1277](https://github.com/1CatAI/1CatRT/pull/1277), yangzhuxinyzx).
 
 ## DeepSeek-V4.1-Flash on the EXL3 engine (2026-11-01)
 
@@ -78,7 +78,7 @@ moved with the test text; the round did not.
 ## The 1Cat package on one four-card board (2026-11-02)
 
 Record: [Volta sPLIt, docs/four-card.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/volta-split-1017/docs/four-card.md).
-The package is [1Cat-vLLM #1277](https://github.com/1CatAI/1Cat-vLLM/pull/1277) by yangzhuxinyzx.
+The package is [1Cat-vLLM #1277](https://github.com/1CatAI/1CatRT/pull/1277) by yangzhuxinyzx.
 
 | Finding | Number (MEASURED on one board, #1277 with no changes) | Source |
 |---|---|---|

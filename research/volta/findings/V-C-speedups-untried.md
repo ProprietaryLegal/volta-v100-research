@@ -74,7 +74,7 @@ machinery is present and arch-agnostic on the proposer side — the question is 
   transfers** → expect a real **~1.7–2.2× decode multiplier at batch=1.** **Confidence: med-high.**
   Sources: [vLLM Qwen3.5 recipe](https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html),
   [zolotukhin.ai MTP](https://zolotukhin.ai/blog/2026-05-08-why-mtp-heads-are-the-speculative-decode-draft-qwen3-a3b-deserves/),
-  [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM).
+  [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6).
 
 ### n-gram / prompt-lookup (`method: ngram`)
 - Draft-model-free; the proposer is table-lookup against the prompt/history, **no quant/attention
@@ -170,7 +170,7 @@ naming/repack artifact; the kernel executing on Volta is the TurboMind sm_70 pat
   the SIMT path**, not tensor cores. vLLM lists W8A8 as Hopper/Ada-official with Turing/Ampere getting
   only W8A16-via-Marlin → **no sm_70 W8A8 path**, and W8A8's whole point (INT8 tensor-core throughput)
   doesn't exist on Volta. **Confidence: high** (no INT8 TC on sm_70) / **med-high** (therefore not
-  faster than AWQ-4bit). [vLLM INT8 docs](https://docs.vllm.ai/en/stable/features/quantization/int8/).
+  faster than AWQ-4bit). [vLLM INT8 docs](https://docs.vllm.ai/en/stable/features/quantization/llm_compressor/int8_w8a8/).
 
 ### FP8 — fit/KV only, not a faster decode-compute path
 - No native sm_70 FP8. On Volta FP8 is an **fp8_e5m2 KV-cache** trick (saves KV memory → longer
@@ -442,14 +442,14 @@ first so the multipliers are measured against the correct v100server-TP4 baselin
 ---
 
 ### Sources (primary)
-- 1Cat-vLLM fork: https://github.com/1CatAI/1Cat-vLLM • ch2lab/vllm-v100 (page gone)
+- 1Cat-vLLM fork: https://github.com/1CatAI/1CatRT/tree/release/v1.6 • ch2lab/vllm-v100 (page gone)
 - GDN spec-decode rollback bug: https://github.com/vllm-project/vllm/issues/39273
 - vLLM Qwen3.5 recipe (MTP): https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html
 - MTP-as-draft analysis: https://zolotukhin.ai/blog/2026-05-08-why-mtp-heads-are-the-speculative-decode-draft-qwen3-a3b-deserves/
 - vLLM spec-decode blog: https://vllm.ai/blog/2024-10-17-spec-decode • Suffix/Arctic: https://www.snowflake.com/en/blog/engineering/suffixdecoding-arctic-inference-vllm/
 - EAGLE3 heads: https://huggingface.co/AngelSlim/Qwen3-a3B_eagle3 • https://huggingface.co/lmsys/Qwen3-235B-A22B-EAGLE3 • Red Hat EAGLE3: https://developers.redhat.com/articles/2025/07/01/fly-eagle3-fly-faster-inference-vllm-speculative-decoding
 - Marlin sm_80 gate: https://github.com/mit-han-lab/llm-awq/issues/204 • https://arxiv.org/pdf/2408.11743
-- vLLM INT8 hardware: https://docs.vllm.ai/en/stable/features/quantization/int8/
+- vLLM INT8 hardware: https://docs.vllm.ai/en/stable/features/quantization/llm_compressor/int8_w8a8/
 - llama.cpp Volta FA: https://github.com/ggml-org/llama.cpp/pull/17505 • https://github.com/ggml-org/llama.cpp/pull/16843 • KV-quant: https://github.com/ggml-org/llama.cpp/issues/10378
 - vLLM TRITON_ATTN hang: https://github.com/vllm-project/vllm/issues/36357 • 96KB head_dim: https://github.com/vllm-project/vllm/issues/38918 • float16 chunked-prefill MMA: https://github.com/vllm-project/vllm/issues/11352
 - fused_moe V100 config: https://github.com/vllm-project/vllm/issues/17619 • https://github.com/MissionSquad/vllm-moe-configs
