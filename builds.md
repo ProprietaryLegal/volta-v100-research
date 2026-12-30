@@ -157,7 +157,7 @@ MEASURED 2026-12-30 over HTTP: 185 W a card, memory clock 1,053 MHz on four card
 
 | What | Figures |
 |---|---|
-| **Hardware** | 8x V100-SXM2-32GB on two NVLink boards; two pipeline stages of four tensor-parallel cards (layers 0-19, 20-39). 498 GB of memory, or 301 GB with the n-gram tables read from an NVMe |
+| **Hardware** | 8x V100-SXM2-32GB on two NVLink boards; two pipeline stages of four tensor-parallel cards (layers 0-19, 20-39). 498 GB of memory. With the n-gram tables read from an NVMe (`ENGRAM=drive`) 301 GB are enough, but that is still experimental: on twelve cards the server read a 1K prompt at 153 tok/s that way and stopped at a prompt of 6,695 tokens (2026-12-30) |
 | **Speed, one request** | Code / prose after 1K, 214 / 127 tok/s. After 8K, 212 / 146. After 32K, 199 / 140. After 128K, 185 / 135. After 256K, 182 / 140. It reads at 6,622 tok/s at 32K (first token after 4.95 s), 7,464 at 128K (17.6 s) and 7,250 at 256K (36.2 s) |
 | **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 1.02 s for 1,024 new tokens and 1.52 s for 4,096 |
 | **Several requests together** | At 32K per request, two chats write 342 tok/s for code and 241 for prose, three write 292 for prose |
