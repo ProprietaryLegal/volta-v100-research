@@ -152,12 +152,12 @@ Short: DeepSeek Megaspeed Honeypot V-8 FP. FP: every routed expert in full, at D
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4> ·
 [the engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine)
 
-DeepSeek-V4.1-Flash-1214 on two boards and our own engine, version 4.1. Host memory holds all 15,360 routed experts; the cards keep the 11,185 that are asked for most, and the processor computes some of the others itself.
+DeepSeek-V4.1-Flash-1214 on two boards and our own engine, version 4.1.1. Host memory holds all 15,360 routed experts; the cards keep the 11,185 that are asked for most, and the processor computes some of the others itself.
 MEASURED 2026-12-30 over HTTP: 185 W a card, memory clock 1,053 MHz on four cards and stock 877 MHz on four, PCIe 3.0 x8 a card, the n-gram tables in memory, temperature 0, thinking off, prompts the server has never seen, 1,024 tokens out, medians of two laps.
 
 | What | Figures |
 |---|---|
-| **Hardware** | 8x V100-SXM2-32GB on two NVLink boards; two pipeline stages of four tensor-parallel cards (layers 0-19, 20-39). 498 GB of memory. With the n-gram tables read from an NVMe (`ENGRAM=drive`) 301 GB are enough, but that is still experimental: on twelve cards the server read a 1K prompt at 153 tok/s that way and stopped at a prompt of 6,695 tokens (2026-12-30) |
+| **Hardware** | 8x V100-SXM2-32GB on two NVLink boards; two pipeline stages of four tensor-parallel cards (layers 0-19, 20-39). 498 GB of memory. With the n-gram tables read from an NVMe (`ENGRAM=drive`) 301 GB are enough. The answers stay the same and come more slowly: from one drive it read a 128K prompt at 1,214 tok/s (2026-12-30) |
 | **Speed, one request** | Code / prose after 1K, 214 / 127 tok/s. After 8K, 212 / 146. After 32K, 199 / 140. After 128K, 185 / 135. After 256K, 182 / 140. It reads at 6,622 tok/s at 32K (first token after 4.95 s), 7,464 at 128K (17.6 s) and 7,250 at 256K (36.2 s) |
 | **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 1.02 s for 1,024 new tokens and 1.52 s for 4,096 |
 | **Several requests together** | At 32K per request, two chats write 342 tok/s for code and 241 for prose, three write 292 for prose |
