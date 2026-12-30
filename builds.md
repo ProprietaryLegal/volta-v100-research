@@ -54,7 +54,7 @@ Qwen4-35B-A3B (a mixture of experts) in RadixArk's NVFP4 weights with Inco AI's 
 - **Without NVLink, `LAYOUT=tensor`.** The same prompt at 2,341 tok/s, writing 218 to 266. It takes pictures, and it repeats a passage from 55,000 tokens back at 618 tok/s, where v2.1.0 and the split give 222.
 - **Two pairs of cards, NVLink inside each pair, `LAYOUT=tensor`, directly over PCIe.** A cold prompt of 29,366 tokens: 6,332 tok/s, writing 304 to 363. These were other cards, with mixed power limits and memory clocks ([conditions](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#directly-over-pcie)).
 - **With NVLink.** A cold prompt of 115,395 tokens: 16,660 tok/s, first token after 6.9 s. Writing 428 to 541 tok/s. On ordinary text that is as fast as 1CatRT v2.1.0, not faster. A passage from 80,000 to 225,000 tokens back is repeated 2.1 times as fast (the farthest in one run).
-- **Limits.** Not run on real 16 GB cards, and not on cards without NVLink. One machine, one night. We did not test the model's answers for quality.
+- **Limits.** Our figures are of one machine with 32 GB cards, one night. A user has [run it on four real 16 GB cards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#on-real-16-gb-cards) with NVLink. Not run on cards without NVLink. We did not test the model's answers for quality.
 
 ## V100 Megaspeed Honeypot V-4: NemoChonk-Nano 95B on four cards
 
