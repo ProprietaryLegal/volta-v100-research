@@ -27,17 +27,17 @@ Muse Glimmer 1.5 30B, a dense model, in Meta's own NVFP4 weights with Meta's dra
 - **Can you start it?** Yes: `git clone` and `scripts/muse.sh` with the numbers of the cards. It needs 32 GB cards, a driver from 570 to 580, CUDA 12.8, g++ 13, Rust, 24 GB of free memory and 45 GB of disk.
 - **Limits.** One machine. We did not test the model's answers for quality.
 
-## V100 Megaspeed Honeypot V-1 to V-8: Muse Glimmer 1.5 30B on one to eight cards
+## V100 Megaspeed Honeypot V-1 to V-4: Muse Glimmer 1.5 30B on one, two or four cards
 
-[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/ROADMAP.md)
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/ROADMAP.md)
 
-Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights with Meta's drafter, for one, two, four or eight V100 cards of 32 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. Up to four cards of a board work on every layer. Eight are two boards that read one long prompt together, or two servers beside each other.
+Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights with Meta's drafter, for one, two or four V100 cards of 32 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. All cards work on every layer.
 
-**MEASURED on December 28, 2026.** Power limit 200 W a card (185 W on the second board), memory clock 1,053 MHz, no other program on the cards, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards at the same power limit. Writing is one chat of about 1,000 tokens at temperature 1, the model's own setting, and low reasoning effort. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB#measurements).
+**MEASURED on December 28, 2026.** Power limit 200 W a card, memory clock 1,053 MHz, no other program on the cards, every figure the mean of two runs. 1CatRT v2.1.0 answered the same questions on the same cards at the same power limit. Writing is one chat of about 1,000 tokens at temperature 1, the model's own setting, and low reasoning effort. [All measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB#measurements).
 
 - **Writing.** One card 106 tok/s, two 196, four 329, the mean of four kinds of text; on four cards 246 for prose and 325 for code. 1CatRT v2.1.0 gives 233 on four.
-- **Several chats.** Four cards write 16 chats together at 1,270 tok/s, two servers of four 16 at 1,990.
-- **Reading.** A cold prompt of 119,846 tokens on four cards: 3,950 tok/s, first token after 30.3 s; on eight 7,200 tok/s and 16.6 s. 1CatRT v2.1.0 reads it at 3,600 on four.
+- **Several chats.** Four cards write 16 chats together at 1,270 tok/s.
+- **Reading.** A cold prompt of 119,846 tokens on four cards: 3,950 tok/s, first token after 30.3 s. 1CatRT v2.1.0 reads it at 3,600 on four.
 - **Limits.** One machine, one day. We did not test the model's answers for quality.
 
 ## V100 Megaspeed Honeypot V-4: Qwen4-35B-A3B on four 16 GB cards

@@ -4,7 +4,7 @@ The newest builds keep their notes in their own repositories. Each page covers t
 
 | Page | Build | Cards |
 |---|---|---|
-| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-8-Muse-Glimmer-1.5-30B-NVFP4-1-to-8x32GB/blob/main/docs/kernels.md) | Muse Glimmer Megaspeed Honeypot V-1 to V-8, on 1CatRT | 1, 2, 4 and 8 |
+| [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/docs/kernels.md) | Muse Glimmer Megaspeed Honeypot V-1 to V-4, on 1CatRT | 1, 2 and 4 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) | Qwen4 Megaspeed Honeypot V-4: Qwen4-35B-A3B on four 16 GB cards, on 1CatRT | 4 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4/blob/main/docs/kernels.md) | NemoChonk Megaspeed Honeypot V-4: NemoChonk-Nano 95B on four cards, on 1CatRT | 4 |
 | [What worked and what lost time](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4/blob/main/docs/what-worked.md) | Inkling Megaspeed Honeypot V-12: Inkling 2 Small on twelve cards | 12 |
