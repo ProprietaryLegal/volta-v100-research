@@ -1,6 +1,6 @@
 # DeepSeek Megaspeed Honeypot V-12: every optimization
 
-**These are the optimizations of the package on 1Cat-vLLM.** Since December 29, 2026 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine).
+**These are the optimizations of the package on 1Cat-vLLM.** Since December 29, 2026 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine). [Version 4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/commit/9cdbe89b6404a3c82061090f5bd7124bf577c502) accepts text only for DeepSeek. The [twelve-card measurements](../builds.md#volta-12x-amplify) are from December 29.
 
 Build: twelve V100-SXM2-32GB in three NVLink boards, three pipeline stages of four tensor-parallel cards (layers 0 to
 13, 14 to 27, 28 to 39). All 15,360 routed experts are in card memory at NVFP4 precision: none is compressed further and

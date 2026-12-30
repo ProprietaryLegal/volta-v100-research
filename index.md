@@ -10,9 +10,11 @@ as plainly as the wins.*
 
 ## What works today
 
+**Version 4, December 30, 2026.** DeepSeek accepts text only. We tested it on four, eight and twelve cards. We are still working on the four- and eight-card versions that keep the routed experts in host memory. The DeepSeek V-12 and Muse measurements on our engine are from December 29.
+
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
-| **12** (three boards) | [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) (2026-12-29), on [our own engine, version 3](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form on the cards | after 128K: 360 tok/s code, 213 prose | 128K: 15,239 tok/s, first token after 8.6 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: engine, 510 GB of DeepSeek's own weights, packing, start. It needs CUDA 12.8, g++ 13, Rust, Python 3.9 or later, 256 GB of memory and 1.1 TB of disk |
+| **12** (three boards) | [DeepSeek Megaspeed Honeypot V-12](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4) (measured 2026-12-29), on [our own engine, version 4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form on the cards | after 128K: 360 tok/s code, 213 prose | 128K: 15,239 tok/s, first token after 8.6 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: engine, 510 GB of DeepSeek's own weights, packing, start. Check the [twelve-card requirements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it) before downloading the weights |
 | **1, 2 or 4** | [Muse Glimmer Megaspeed Honeypot V-1 to V-4 on our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#how-fast) (2026-12-29) | Muse Glimmer 1.5 30B, text and pictures, in Meta's own NVFP4 weights with Meta's drafter | after 1K, temperature 0: one card 115 tok/s code and 84 prose, two 250 and 164, four 403 and 281 | 30K: one card 1,196 tok/s, two 2,339, four 4,600 | **Yes, it installs itself.** `git clone` and one script: engine, 19 GB of weights, start. Add `PICTURES=1` for pictures. It needs CUDA 12.8, g++ 13, Rust, 24 GB of free memory and 45 GB of disk |
 | **1, 2 or 4** | [Muse Glimmer Megaspeed Honeypot V-1 to V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB) on 1CatRT (2026-12-28) | Muse Glimmer 1.5 30B, text and pictures, in Meta's own NVFP4 weights | after 1K, temperature 1, the mean of prose, law, code and reasoning: one card 106 tok/s, two 196, four 329 | 30K: one card 1,292 tok/s, two 2,480, four 4,602 | **Yes, it installs itself.** `git clone` and one script: engine, 19 GB of weights, start. It needs CUDA 12.8, Rust and 24 GB of memory |
 | **4**, 16 GB each, with or without NVLink (measured on 32 GB cards held to 16 GB; a user has run it on four real 16 GB cards) | [Qwen4 Megaspeed Honeypot V-4](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB) (2026-12-27) | Qwen4-35B-A3B in NVFP4: with NVLink text and pictures; without it text only, or pictures too at a slower reading speed | after 1K: with NVLink 541 tok/s code, 428 prose; without it 251 code, 186 prose | with NVLink 115K: 16,660 tok/s, first token after 6.9 s; without it 149K: 9,746 tok/s, 15.3 s | **Yes, it installs itself.** `git clone` and one script: engine, 47 GB of weights, start. It needs CUDA 12.8, Rust and 44 GB of memory, 31 without NVLink |
@@ -209,7 +211,7 @@ tokens were almost tied; gated), *rounding* (a different but equally valid round
 
 ### DeepSeek Megaspeed Honeypot V-12 (twelve cards, every expert native, all on the cards) · [full table](optimizations/volta-12x-amplify.md)
 
-These are the optimizations of the package on 1Cat-vLLM. Since 2026-12-29 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine); its figures are in [builds.md](builds.md#volta-12x-amplify).
+These are the optimizations of the package on 1Cat-vLLM. Since 2026-12-29 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine). The [version 4 launcher](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/scripts/deepseek.sh) makes a twelve-card text pack. The December 29 figures are in [builds.md](builds.md#volta-12x-amplify).
 
 Serves DeepSeek-V4.1-Flash-1214 since 2026-12-17. The December work was kernels for the exact shape of a writing step (six
 rows: one token and five drafts), and row work in prompt reading split across the four cards of a board instead of being
@@ -524,7 +526,7 @@ models. It includes the eight-card example above and a smaller one you can run o
 
 ## Part 10: Every final build and every source
 
-**The engine:** [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it), version 3, in Rust and CUDA, one for all our models. It runs DeepSeek V4.1 Flash on twelve cards and Muse Glimmer 1.5 on one, two or four. Qwen4 and Mistral 5 Nano answer on it while work on their speed continues.
+**The engine:** [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it), version 4, in Rust and CUDA, one for all our models. It runs DeepSeek V4.1 Flash on four, eight and twelve cards with text only. Muse Glimmer 1.5 runs on one, two or four. To read pictures with Muse, set `PICTURES=1`. Qwen4 and Mistral 5 Nano answer on it while work on their speed continues.
 
 **The builds** ([numbers](builds.md)):
 

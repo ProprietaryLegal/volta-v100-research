@@ -15,7 +15,7 @@ conversation's memory (its KV cache) on the cards, so that the next turn reads o
 
 ## Muse Glimmer 1.5 30B on our own engine, on one, two or four cards
 
-**V100 Megaspeed Honeypot V-1 to V-4** runs on version 3 of the engine.
+**V100 Megaspeed Honeypot V-1 to V-4** runs on version 4 of the engine.
 
 [The engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) · [how to run it](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it) · [its measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#how-fast)
 
@@ -97,6 +97,8 @@ Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-De
 [the engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) ·
 [every figure](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md)
 
+Version 4 accepts text only for DeepSeek. We tested it on four, eight and twelve cards. `scripts/deepseek.sh` makes the twelve-card text pack from DeepSeek’s own checkpoint. The [four- and eight-card packs](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/crates/deepseek/README.md) keep the routed experts in host memory. Both are still in development. The measurements below are for twelve cards before version 4.
+
 Since December 29, 2026 this build runs on our own [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine), in Rust and CUDA. DeepSeek-V4.1-Flash-1214 with all 15,360 routed experts in card memory as DeepSeek published them. MEASURED 2026-12-29 over HTTP: 185 W on eight cards and 200 W on four, memory clock 1,053 MHz on eight cards and stock 877.5 MHz on four, greedy, thinking off, prompts the server has never seen, 1,024 tokens out, medians.
 
 | What | Figures |
@@ -106,9 +108,9 @@ Since December 29, 2026 this build runs on our own [V100 Megaspeed Honeypot engi
 | **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 0.35 s for 1,024 new tokens and 0.72 s for 4,096 |
 | **Several requests together** | At 128K per request, two, three and four chats write 692, 916 and 914 tok/s for code and 429, 561 and 561 for prose. Eight at 1K write 953 for code and 496 for prose |
 | **A long read beside chats that write** | 128,000 tokens take 11.4 s with one writer, 13.7 s with two and 16.7 s with three. The longest pause was 61 ms |
-| **Context and KV cache** | The [version 3 script](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/scripts/deepseek.sh) starts with eight chats of up to 524,288 tokens each. In [one run](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md#one-very-long-chat) it read 478,156 tokens in 33.3 s and found all five hidden lines. The next turn of 85 tokens began after 0.13 s. It keeps chats on the cards only, with no store in memory or on disk |
+| **Context and KV cache** | The [version 4 script](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/scripts/deepseek.sh) starts with eight chats of up to 524,288 tokens each. In [one run](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md#one-very-long-chat) it read 478,156 tokens in 33.3 s and found all five hidden lines. The next turn of 85 tokens began after 0.13 s. It keeps chats on the cards only, with no store in memory or on disk |
 | **Accuracy** | HumanEval 98.2 %, HumanEval+ 93.3 %, MBPP 97.6 %, MBPP+ 83.3 %, GSM8K 96.2 % and MATH-500 97.0 % (485 of 500). MEASURED 2026-12-29 on the engine at commit [`ae1e1894`](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/commit/ae1e1894e4ffc50b2c3c9dfc3618b1f54b01f740): thinking on, temperature 0, eight at a time; GSM8K is all 1,319 questions, 8-shot, strict match. On one short prompt we also checked all forty layers against DeepSeek's own code |
-| **Can you start it?** | Yes: `git clone` of the engine and one script bring the engine, 510 GB of DeepSeek's own weights, the packing and the start. It needs a driver from 570 to 580, CUDA 12.8, g++ 13, Rust, Python 3.9 or later, 256 GB of memory and 1.1 TB of disk ([how](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it)) |
+| **Can you start it?** | Yes: `git clone` of the engine and one script bring the engine, 510 GB of DeepSeek's own weights, the packing and the start. Check the [driver, toolkit, memory and disk requirements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it) before starting |
 
 ### The package on 1Cat-vLLM
 
