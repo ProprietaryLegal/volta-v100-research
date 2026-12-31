@@ -46,7 +46,18 @@ Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights wi
 
 Short: Qwen4 Megaspeed Honeypot V-4. Until December 28, 2026: V100-4x16GB-Qwen4-35B-A3B-NVFP4.
 
-[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/ROADMAP.md)
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#run-it) · [What we changed in the package](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/ROADMAP.md)
+
+With NVLink it runs on our own [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) since December 31, 2026, in RadixArk's NVFP4 weights or [ours](https://huggingface.co/ProprietaryLegal/Qwen4-35B-A3B-Megaspeed-Honeypot-NVFP4), with Inco AI's DFlash 2 drafter.
+
+**MEASURED on December 31, 2026** on four V100-SXM2-32GB cards, each held to 16,144 MiB, 185 W a card, memory clock 1,053 MHz, over HTTP, every figure the mean of two runs, code in one chat of four, RadixArk's weights. [More measurements, and the same with our weights](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#speed).
+
+- **Reading.** A cold prompt of 120,000 tokens: 19,389 tok/s, first token after 6.2 s.
+- **Writing.** One chat of about 1,000 tokens at temperature 0: code 663 tok/s, legal text 589, prose 539. Four chats of 8,000 tokens that all write code: 1,227 together.
+- **Next turn.** About 900 new tokens after 61,000: first token after 0.09 s.
+- **Limits.** Room for 300,464 tokens of chats on 16 GB cards. It needs an NVLink between each pair of the four cards. We have not run it on 16 GB cards themselves.
+
+### The package on 1CatRT, December 27, 2026
 
 Qwen4-35B-A3B (a mixture of experts) in RadixArk's NVFP4 weights with Inco AI's DFlash 2 drafter, for four V100 cards of 16 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. The scripts look at the links between the cards. With NVLink every card works on every layer. Without it each card holds a run of the layers, or `LAYOUT=tensor` puts all cards on every layer there too.
 

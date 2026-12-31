@@ -175,8 +175,8 @@ These are the eight-card builds' values. See [Power to plan for](#power-to-plan-
 Uncapped clocks caused host resets under load ([what goes wrong](#what-goes-wrong)).
 
 **9. Install the serving engine and a build.** DeepSeek on twelve cards, and on eight with much host memory, runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it), which one script
-builds and starts. For Muse Glimmer on one, two or four cards, use `scripts/muse.sh`. Our other DeepSeek builds and Swift 1.5 run on [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6), a
-fork of vLLM with kernels for these cards; NemoChonk and Qwen4 run on its successor [1CatRT](https://github.com/1CatAI/1CatRT), and Inkling on an engine of its own. Each repository says what it needs
+builds and starts. For Muse Glimmer on one, two or four cards, use `scripts/muse.sh`, for Qwen4 on four with NVLink `scripts/qwen4.sh`. Our other DeepSeek builds and Swift 1.5 run on [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6), a
+fork of vLLM with kernels for these cards; NemoChonk and Qwen4's package for cards without NVLink run on its successor [1CatRT](https://github.com/1CatAI/1CatRT), and Inkling on an engine of its own. Each repository says what it needs
 and how to start it:
 
 - [Our own engine: DeepSeek on twelve cards, Muse Glimmer on one, two or four](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it)
