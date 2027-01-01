@@ -2,9 +2,9 @@
 
 Nick Mermiges, Esq., PLI Labs · December 26, 2026
 
-Updated December 29, 2026
+Updated January 1, 2027
 
-This post is about our package on 1Cat-vLLM. Since December 29, 2026 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine). There a new prompt of 131,072 tokens gets its answer started after 8.6 seconds, and we saw 360 tokens a second on code and 213 on prose ([every figure](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md)).
+This post is about our package on 1Cat-vLLM. Since December 29, 2026 the build runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine). There a new prompt of 131,072 tokens gets its answer started after 8.0 seconds, and we saw 373 tokens a second on code and 222 on prose ([every figure](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md)).
 
 An answer is coming across your screen. Somebody else hands the server a long file. How long do you have to sit there before the next word appears?
 

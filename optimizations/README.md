@@ -4,7 +4,7 @@ The newest builds keep their notes in their own repositories. Each page covers t
 
 | Page | Build | Cards |
 |---|---|---|
-| [Engine design](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/DESIGN.md) and [measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#how-fast) | V100 Megaspeed Honeypot engine, version 4. DeepSeek V-12 takes text only. Muse Glimmer V-1 to V-4 takes text and pictures. Measurements from December 29 | 12 for DeepSeek, 1, 2 or 4 for Muse |
+| [Engine design](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/DESIGN.md) and [measurements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#how-fast) | V100 Megaspeed Honeypot engine, version 5.1. DeepSeek V-12 takes text, and pictures with `PICTURES=1`. Muse Glimmer V-1 to V-4 takes text and pictures. DeepSeek measured January 1, 2027 | 12 for DeepSeek, 1, 2 or 4 for Muse |
 | [What worked](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4/blob/main/docs/what-worked.md) | DeepSeek Megaspeed Honeypot V-8 with 7,449 experts at the original precision and the rest in EXL3 | 8 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/docs/kernels.md) | Muse Glimmer Megaspeed Honeypot V-1 to V-4, on 1CatRT | 1, 2 and 4 |
 | [What we changed in the engine, and what it gained](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) | Qwen4 Megaspeed Honeypot V-4, the package on 1CatRT: Qwen4-35B-A3B on four 16 GB cards | 4 |

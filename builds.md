@@ -108,17 +108,17 @@ Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-De
 [the engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) ·
 [every figure](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md)
 
-`scripts/deepseek.sh` makes the twelve-card pack from DeepSeek’s own checkpoint; with `PICTURES=1` before it the server reads pictures too. The [four- and eight-card packs](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/crates/deepseek/README.md) keep the routed experts in host memory: [V-8 FP](#v-8-fp) below; the one for four cards is still being made faster. The measurements below were taken before version 4.
+`scripts/deepseek.sh` makes the twelve-card pack from DeepSeek’s own checkpoint; with `PICTURES=1` before it the server reads pictures too. The [four- and eight-card packs](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/crates/deepseek/README.md) keep the routed experts in host memory: [V-8 FP](#v-8-fp) below; the one for four cards is still being made faster. The measurements below were taken with version 5.1.
 
-Since December 29, 2026 this build runs on our own [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine), in Rust and CUDA. DeepSeek-V4.1-Flash-1214 with all 15,360 routed experts in card memory as DeepSeek published them. MEASURED 2026-12-29 over HTTP: 185 W on eight cards and 200 W on four, memory clock 1,053 MHz on eight cards and stock 877.5 MHz on four, greedy, thinking off, prompts the server has never seen, 1,024 tokens out, medians.
+Since December 29, 2026 this build runs on our own [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine), in Rust and CUDA. DeepSeek-V4.1-Flash-1214 with all 15,360 routed experts in card memory as DeepSeek published them. MEASURED 2027-01-01 over HTTP: 185 W on eight cards and 200 W on four, memory clock 1,053 MHz on eight cards and stock 877.5 MHz on four, greedy, thinking off, prompts the server has never seen, 1,024 tokens out, medians.
 
 | What | Figures |
 |---|---|
-| **Hardware** | 12x V100-SXM2-32GB on three NVLink boards; three pipeline stages of four tensor-parallel cards (layers 0-13, 14-27, 28-39) |
-| **Speed, one request** | Code / prose after 1K, 428 / 198 tok/s. After 8K, 446 / 216. After 32K, 405 / 217. After 128K, 360 / 213. After 256K, 387 / 208. It reads at 15,239 tok/s at 128K (first token after 8.6 s) and 15,227 at 256K (17.2 s) |
-| **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 0.35 s for 1,024 new tokens and 0.72 s for 4,096 |
-| **Several requests together** | At 128K per request, two, three and four chats write 692, 916 and 914 tok/s for code and 429, 561 and 561 for prose. Eight at 1K write 953 for code and 496 for prose |
-| **A long read beside chats that write** | 128,000 tokens take 11.4 s with one writer, 13.7 s with two and 16.7 s with three. The longest pause was 61 ms |
+| **Hardware** | 12x V100-SXM2-32GB on three NVLink boards; three pipeline stages of four tensor-parallel cards (layers 0-13, 14-28, 29-39) |
+| **Speed, one request** | Code / prose after 1K, 445 / 208 tok/s. After 8K, 467 / 226. After 32K, 421 / 227. After 128K, 373 / 222. After 256K, 399 / 215. It reads at 16,474 tok/s at 128K (first token after 8.0 s) and 16,336 at 256K (16.0 s) |
+| **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 0.33 s for 1,024 new tokens and 0.70 s for 4,096 |
+| **Several requests together** | At 128K per request, two, three and four chats write 719, 967 and 967 tok/s for code and 448, 608 and 609 for prose. Eight at 1K write 1,234 for code and 900 for prose |
+| **A long read beside chats that write** | 128,000 tokens take 10.0 s with one writer, 11.9 s with two and 13.0 s with three. The longest pause was 56 ms |
 | **Context and KV cache** | The [script](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/scripts/deepseek.sh) starts with eight chats of up to 524,288 tokens each. In [one run](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/deepseek-bench.md#one-very-long-chat) it read 478,156 tokens in 33.3 s and found all five hidden lines. The next turn of 85 tokens began after 0.13 s. It keeps chats on the cards only, with no store in memory or on disk |
 | **Accuracy** | HumanEval 98.2 %, HumanEval+ 93.3 %, MBPP 97.6 %, MBPP+ 83.3 %, GSM8K 96.2 % and MATH-500 97.0 % (485 of 500). MEASURED 2026-12-29 on the engine at commit [`ae1e1894`](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/commit/ae1e1894e4ffc50b2c3c9dfc3618b1f54b01f740): thinking on, temperature 0, eight at a time; GSM8K is all 1,319 questions, 8-shot, strict match. On one short prompt we also checked all forty layers against DeepSeek's own code |
 | **Can you start it?** | Yes: `git clone` of the engine and one script bring the engine, 510 GB of DeepSeek's own weights, the packing and the start. Check the [driver, toolkit, memory and disk requirements](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it) before starting |
@@ -163,17 +163,17 @@ Short: DeepSeek Megaspeed Honeypot V-8 FP. FP: every routed expert in full, at D
 Repository: <https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4> ·
 [the engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine)
 
-DeepSeek-V4.1-Flash-1214 on two boards and our own engine, version 4.1.1. Host memory holds all 15,360 routed experts; the cards keep the 11,185 that are asked for most, and the processor computes some of the others itself.
-MEASURED 2026-12-30 over HTTP: 185 W a card, memory clock 1,053 MHz on four cards and stock 877 MHz on four, PCIe 3.0 x8 a card, the n-gram tables in memory, temperature 0, thinking off, prompts the server has never seen, 1,024 tokens out, medians of two laps.
+DeepSeek-V4.1-Flash-1214 on two boards and our own engine, version 5.1. Host memory holds all 15,360 routed experts; the cards keep the 12,512 that are asked for most, and the processor computes some of the others itself.
+MEASURED 2027-01-01 over HTTP: 185 W a card, memory clock 1,053 MHz on four cards and stock 877 MHz on four, PCIe 3.0 x8 a card, the n-gram tables in memory, temperature 0, thinking off, prompts the server has never seen, 1,024 tokens out, medians of two laps.
 
 | What | Figures |
 |---|---|
-| **Hardware** | 8x V100-SXM2-32GB on two NVLink boards; two pipeline stages of four tensor-parallel cards (layers 0-19, 20-39). 498 GB of memory. With the n-gram tables read from an NVMe (`ENGRAM=drive`) 301 GB are enough. The answers stay the same and come more slowly: from one drive it read a 128K prompt at 1,214 tok/s (2026-12-30) |
-| **Speed, one request** | Code / prose after 1K, 214 / 127 tok/s. After 8K, 212 / 146. After 32K, 199 / 140. After 128K, 185 / 135. After 256K, 182 / 140. It reads at 6,622 tok/s at 32K (first token after 4.95 s), 7,464 at 128K (17.6 s) and 7,250 at 256K (36.2 s) |
-| **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 1.02 s for 1,024 new tokens and 1.52 s for 4,096 |
-| **Several requests together** | At 32K per request, two chats write 342 tok/s for code and 241 for prose, three write 292 for prose |
+| **Hardware** | 8x V100-SXM2-32GB on two NVLink boards; two pipeline stages of four tensor-parallel cards (layers 0-19, 20-39). 501 GB of memory. With the n-gram tables read from an NVMe (`ENGRAM=drive`) 305 GB are enough. The answers stay the same and come more slowly: from one drive it read a 128K prompt at 1,214 tok/s (2026-12-30) |
+| **Speed, one request** | Code / prose after 1K, 360 / 201 tok/s. After 8K, 360 / 213. After 32K, 350 / 207. After 128K, 327 / 202. After 256K, 338 / 196. It reads at 8,734 tok/s at 32K (first token after 3.75 s), 8,854 at 128K (14.8 s) and 8,565 at 256K (30.6 s) |
+| **A follow-up in a long chat** | On a chat of 131,072 tokens the first token comes after 0.41 s for 1,024 new tokens and 0.84 s for 4,096 |
+| **Several requests together** | At 8K per request, two chats write 600 tok/s for code and 325 for prose, three 717 and 362. At 32K, two write 318 for prose and three 349 |
 | **Context and KV cache** | Three chats of up to 524,288 tokens each by default |
-| **Accuracy** | HumanEval 98.2 % and HumanEval+ 93.3 %, thinking on, temperature 0. How else its answers were checked stands on its [front page](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4#quality) |
+| **Accuracy** | HumanEval 98.8 % and HumanEval+ 93.3 %, thinking on, temperature 0, version 5.1, 2027-01-01 (version 4.1: 98.2 % and 93.3 %). How else its answers were checked stands on its [front page](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4#quality) |
 | **Can you start it?** | Yes: `git clone` and `./run.sh` with the numbers of the eight cards bring the engine, 510 GB of DeepSeek's own weights, the packing and the start. What was tried of it and what was not stands on its [front page](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4#run-it) |
 
 ## V100 Megaspeed Honeypot V-8: DeepSeek V4.1 Flash on eight cards

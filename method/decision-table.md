@@ -7,7 +7,7 @@ proposes five tokens, and the 1Cat-vLLM engine. On other hardware or another mod
 attached, and measure.
 
 This is the long form of [part 6 of the front page](../index.md#part-6-when-an-optimization-is-likely-to-apply).
-Build names link to their optimization pages, which link every figure to its source. The twelve-card rows below cover the 1Cat-vLLM package. See [the engine design](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/DESIGN.md) for version 4 and [the V-12 measurements](../builds.md#volta-12x-amplify) from December 29, before version 4.
+Build names link to their optimization pages, which link every figure to its source. The twelve-card rows below cover the 1Cat-vLLM package. See [the engine design](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine/blob/main/docs/DESIGN.md) for our own engine and [the V-12 measurements](../builds.md#volta-12x-amplify) from January 1, 2027, with version 5.1.
 
 ## 1. How many cards and boards do you have?
 
