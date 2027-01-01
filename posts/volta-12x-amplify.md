@@ -22,7 +22,7 @@ With one writer, the read took 20.11 to 20.14 seconds without slicing and 14.20 
 
 ## What one person sees
 
-In the [December 28 speed tests](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/speed-1214.md), a single new prompt of 131,072 tokens took 9.0 seconds to get an answer started. Once it started, we saw 340.2 tokens a second on code and 191.4 on prose.
+In the [December 28 speed tests](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/docs/speed-1214.md), a single new prompt of 131,072 tokens took 9.0 seconds to get an answer started. Once it started, we saw 340.2 tokens a second on code and 191.4 on prose.
 
 We limited eight cards to 185 watts and four to 200 watts. Memory ran at 1,053 MHz on eight cards and 877.5 MHz on four. We report medians of two or three cold runs with thinking off and 1,024 output tokens, taking the most likely token each time.
 

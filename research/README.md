@@ -36,7 +36,7 @@ links to the originals.
 | [LANE-RESEARCH.md in Volta Max uPLIft](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4/blob/7ccbffd782da9239582e56ce165b01593d6fe71e/docs/research/LANE-RESEARCH.md) | Where the time of a decode round goes on the eight-card NVFP4 build. Published in that build's repository; not copied here | 2026-11-09 |
 | [eight-card/topk-full-20261110.md](eight-card/topk-full-20261110.md) | The full cost of the index top-k kernels per decode round, measured on one card of a four-card test machine | 2026-11-10 |
 
-The twelve-card time budget is [in that build's repository](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/research/TWELVE-CARD-TIME-BUDGET.md) and
+The twelve-card time budget is [in that build's repository](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/research/TWELVE-CARD-TIME-BUDGET.md) and
 summarised in [../optimizations/volta-12x-amplify.md](../optimizations/volta-12x-amplify.md#where-the-time-goes).
 
 ## Upstream sweeps

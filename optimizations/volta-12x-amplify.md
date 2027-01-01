@@ -13,7 +13,7 @@ November record on DeepSeek-V4.1-Flash-1017, kept because each row was tested al
 
 ## December 2026: what changed for 1214
 
-Source: the [README of kit 23](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/kit/PP3KIT23-over-cut/README.md),
+Source: the [README of kit 23](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/kit/PP3KIT23-over-cut/README.md),
 the engine files that serve. Every switch defaults off and keeps the order of additions of the path it replaces; with
 all of them on, 1214 repeats its seven reference answers token for token.
 
@@ -36,7 +36,7 @@ and stays off.
 
 ## 23 December 2026: every kernel and every hand-off again
 
-Source: the [README of the kit](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/kit/PP3KIT23-over-cut/README.md#the-third-re-cut),
+Source: the [README of the kit](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/kit/PP3KIT23-over-cut/README.md#the-third-re-cut),
 "The third re-cut". Three questions were asked of the whole engine: which rows are computed that nobody reads, which launches
 can become one, and what does a copy between cards take from the work beside it.
 
@@ -79,12 +79,12 @@ process on a card without NVIDIA's MPS service.
 
 ## 28 December 2026: two boards read a long prompt
 
-Source: the [README](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/README.md#before-and-after-this-release) and the [kernel guide](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/LLM-README.md). In a long read the first board set the pace, and the
+Source: the [README](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/README.md#before-and-after-this-release) and the [kernel guide](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/LLM-README.md). In a long read the first board set the pace, and the
 other two waited for it. So the last board now does the attention of the first board's layers (`READ_HALF`), when one chat reads alone.
 
 **What it gave**, all fifteen changes together, against the bench of the day before at the same power and clocks: one chat reads 128K tokens at 14,577 tok/s and
 not 10,652 (+36.8 %), and 256K at 14,483 and not 10,300 (+40.6 %). When several chats read at once the gain is about 5 %. One chat writes 3 to 6 % faster. A follow-up on a chat of
-131,072 tokens starts after 0.40 s and not 0.45 (1,024 new tokens), and after 0.76 s and not 0.84 (4,096). [Every case](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/speed-1214.md).
+131,072 tokens starts after 0.40 s and not 0.45 (1,024 new tokens), and after 0.76 s and not 0.84 (4,096). [Every case](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/docs/speed-1214.md).
 
 The kernels, each MEASURED alone on the cards (a part's time is not the server's gain):
 
@@ -106,10 +106,10 @@ starts before the last one has ended (`COPY_AHEAD`).
 ## The November record (1017)
 
 This part is the long form of [part 4 of the front page](../index.md#part-4-every-optimization-build-by-build).
-Its sources are the build's [legacy page](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/legacy-1017.md),
-[docs/measurements.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/measurements.md),
-[docs/history.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/history.md)
-and [its time budget](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/research/TWELVE-CARD-TIME-BUDGET.md).
+Its sources are the build's [legacy page](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/docs/legacy-1017.md),
+[docs/measurements.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/docs/measurements.md),
+[docs/history.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/docs/history.md)
+and [its time budget](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/research/TWELVE-CARD-TIME-BUDGET.md).
 Nothing here was measured for this page. The tables are the record as of 2026-11-19. That evening the owner had everything
 built switched on, among it three items the tables below list as rejected under their own rules: the conversation store,
 the leaner hand-off and the padding-free expert records.
@@ -140,9 +140,9 @@ about 3 tok/s on an engine without CUDA graphs (UPSTREAM, the pull request's fig
 ### What had to be built
 
 The engine change is published as install kits in the repository's
-[kit/](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/tree/main/kit)
+[kit/](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/tree/17f5e027f460a7cef1cd5724d9f847789846ed95/kit)
 folder; the design is its
-[docs/ARCHITECTURE.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/ARCHITECTURE.md).
+[docs/ARCHITECTURE.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/docs/ARCHITECTURE.md).
 
 | Change | What it is | Result | Changes answers? | Status |
 |---|---|---|---|---|
@@ -219,7 +219,7 @@ later that day by the owner's decision, not by a new test.
 ### Where the time goes
 
 MEASURED once, at 200 W, with the engine's own timers and a profiler that cost 5.67 % of a round
-([the time budget](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/research/TWELVE-CARD-TIME-BUDGET.md)).
+([the time budget](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/research/TWELVE-CARD-TIME-BUDGET.md)).
 
 **A decode round for one request, short chat: 26.25 ms with the profiler, 25.1 ms without.** The three stages work
 one after another.

@@ -31,7 +31,7 @@ Muse Glimmer 1.5 30B, a dense model, in Meta's own NVFP4 weights with Meta's dra
 
 ## V100 Megaspeed Honeypot V-1 to V-4: Muse Glimmer 1.5 30B on one, two or four cards
 
-[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/main/ROADMAP.md)
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/f1bd3c2de1f441d409a14abe4afb03ed0eef8d84/RUNNING.md) · [What we changed](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/f1bd3c2de1f441d409a14abe4afb03ed0eef8d84/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-1-to-V-4-Muse-Glimmer-1.5-30B-NVFP4-1-to-4x32GB/blob/f1bd3c2de1f441d409a14abe4afb03ed0eef8d84/ROADMAP.md)
 
 Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights with Meta's drafter, for one, two or four V100 cards of 32 GB. The engine is [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's server in Rust, with changes of ours. All cards work on every layer.
 
@@ -46,7 +46,7 @@ Muse Glimmer 1.5 30B, a dense model of 52 layers, in Meta's own NVFP4 weights wi
 
 Short: Qwen4 Megaspeed Honeypot V-4. Until December 28, 2026: V100-4x16GB-Qwen4-35B-A3B-NVFP4.
 
-[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#run-it) · [What we changed in the package](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/main/ROADMAP.md)
+[Serving build](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB) · [Installation](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB#run-it) · [What we changed in the package](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/e1aad468457c874093b96be59999d79ac790dcc8/docs/kernels.md) · [What is left to do](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB/blob/e1aad468457c874093b96be59999d79ac790dcc8/ROADMAP.md)
 
 With NVLink it runs on our own [V100 Megaspeed Honeypot engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine) since December 31, 2026, in RadixArk's NVFP4 weights or [ours](https://huggingface.co/ProprietaryLegal/Qwen4-35B-A3B-Megaspeed-Honeypot-NVFP4), with Inco AI's DFlash 2 drafter.
 
@@ -125,7 +125,7 @@ Since December 29, 2026 this build runs on our own [V100 Megaspeed Honeypot engi
 
 ### The package on 1Cat-vLLM
 
-This is the build as released on December 28, 2026, on 1CatAI's engine. It stays, complete, in [the same repository](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4#the-package-on-1cat-vllm). What was changed in it and what each change gave: [its optimizations](optimizations/volta-12x-amplify.md).
+This is the build as released on December 28, 2026, on 1CatAI's engine. It stays, complete, in [the same repository](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/tree/17f5e027f460a7cef1cd5724d9f847789846ed95#the-package-on-1cat-vllm). What was changed in it and what each change gave: [its optimizations](optimizations/volta-12x-amplify.md).
 
 DeepSeek-V4.1-Flash-1214 with every routed expert in NVFP4, all 15,360 in card memory. MEASURED 2026-12-28: 185 W on eight cards and 200 W on four, no clock ceiling, memory clock 1,053 MHz on the second and third stage's eight cards and stock 877.5 MHz on the first stage's four,
 greedy, thinking off, prompts read cold, 1,024 tokens out, **medians: one to four chats up to 128K ran three times, the other cases twice**.
@@ -147,11 +147,11 @@ greedy, thinking off, prompts read cold, 1,024 tokens out, **medians: one to fou
 | **A long read beside chats that write** | At 128,000 tokens the read took 13.46–13.57 s with one writer, 15.87–15.99 s with two and 19.82–20.07 s with three. The worst pause was 152 ms with slicing; without it, measured on December 27, 923 ms. |
 | **Context and KV cache** | 524,288 tokens per request, eight slots. Eight chats of 524,272 tokens each fit at once: the fullest card used 30,651 of the 31,998 MiB we allow it. |
 | **Accuracy** | It repeats its own seven long reference answers token for token. No benchmark set for answer quality has been run on this package with 1214 (the scores above are the engine's): **quality not established** |
-| **Can you start it?** | Yes, since 2026-12-25: the repository holds the whole engine, every kernel's source, the converters and the scripts, and `scripts/install.sh` does the rest ([RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/RUNNING.md)) |
+| **Can you start it?** | Yes, since 2026-12-25: the repository holds the whole engine, every kernel's source, the converters and the scripts, and `scripts/install.sh` does the rest ([RUNNING.md](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/RUNNING.md)) |
 
 **Before December** this build served 1017 (first release 2026-11-18). Its November figures, benchmark scores (92.7 on
 HumanEval+, 97.0 on MATH-500, 86.4 on MMLU-Pro) and release history are in its
-[legacy page](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/main/docs/legacy-1017.md).
+[legacy page](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-DeepSeek-V4.1-Flash-1214-NVFP4-12x32GB-PP3xTP4/blob/17f5e027f460a7cef1cd5724d9f847789846ed95/docs/legacy-1017.md).
 
 <a id="volta-8x-amplify"></a>
 
