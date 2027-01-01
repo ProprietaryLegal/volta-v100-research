@@ -54,8 +54,9 @@ With NVLink it runs on our own [V100 Megaspeed Honeypot engine](https://github.c
 
 - **Reading.** A cold prompt of 120,000 tokens: 19,389 tok/s, first token after 6.2 s.
 - **Writing.** One chat of about 1,000 tokens at temperature 0: code 663 tok/s, legal text 589, prose 539. Four chats of 8,000 tokens that all write code: 1,227 together.
-- **Next turn.** About 900 new tokens after 61,000: first token after 0.09 s.
-- **Limits.** Room for 300,464 tokens of chats on 16 GB cards. It needs an NVLink between each pair of the four cards. We have not run it on 16 GB cards themselves.
+- **Next turn.** About 1,000 new tokens after 61,000: first token after 0.09 s.
+- **On one card with 32 GB,** MEASURED on January 1, 2027, with version 5.2 of the engine, 200 W, memory clock 1,053 MHz, every figure the mean of two runs: a cold prompt of 120,000 tokens 6,536 tok/s, code 288 tok/s, legal text 246, prose 230, four chats of 8,000 tokens together 579, next turn after 0.19 s. Room for 268,640 tokens of chats. No pictures.
+- **Limits.** Room for 296,816 tokens of chats on four 16 GB cards. It needs an NVLink between each pair of the four cards. We have not run it on 16 GB cards themselves.
 
 ### The package on 1CatRT, December 27, 2026
 

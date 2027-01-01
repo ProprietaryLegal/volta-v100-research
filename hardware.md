@@ -56,7 +56,7 @@ card behind them is an RTX 3090, not part of the V100 boards.)*
 | 1 | Moving air: an inline duct fan or a large blower above the board, or a 4U server chassis with front fans | SXM2 modules have no fans ([cooling options](#cooling-options)) | about $310 for a 4U chassis with fans | [duct fan search](https://www.ebay.com/sch/i.html?_nkw=inline+duct+fan+6+inch) · [chassis search](https://www.ebay.com/sch/i.html?_nkw=4U+Rackmount+Server+Chassis+RSV-R4000U) |
 | 1 | A mount: an open-air mining frame for 6 to 8 GPUs, or the 4U chassis | Holds the board and lets air reach the heatsinks | $35 to $75 for a frame | [search](https://www.ebay.com/sch/i.html?_nkw=Open+Air+Mining+Rig+Frame+8+GPU) |
 
-Buy the **32 GB** card. A 16 GB SXM2 card looks the same and costs less, but of the builds here only Qwen4 fits it. Buy
+Buy the **32 GB** card. A 16 GB SXM2 card looks the same and costs less, but of the builds here only Qwen4 on four cards fits it. Buy
 the SXM2 module, not the PCIe version of the V100: the PCIe card does not fit these boards.
 
 <p><img src="assets/photos/four-card-board-duct-fan.jpg" alt="A four-card board with its power cables, under an inline duct fan" width="520"></p>
@@ -175,16 +175,16 @@ These are the eight-card builds' values. See [Power to plan for](#power-to-plan-
 Uncapped clocks caused host resets under load ([what goes wrong](#what-goes-wrong)).
 
 **9. Install the serving engine and a build.** DeepSeek on twelve cards, and on eight with much host memory, runs on [our own engine](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it), which one script
-builds and starts. For Muse Glimmer on one, two or four cards, use `scripts/muse.sh`, for Qwen4 on four with NVLink `scripts/qwen4.sh`. Our other DeepSeek builds and Swift 1.5 run on [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6), a
+builds and starts. For Muse Glimmer on one, two or four cards, use `scripts/muse.sh`, for Qwen4 on one, or on four with NVLink, `scripts/qwen4.sh`. Our other DeepSeek builds and Swift 1.5 run on [1Cat-vLLM](https://github.com/1CatAI/1CatRT/tree/release/v1.6), a
 fork of vLLM with kernels for these cards; NemoChonk and Qwen4's package for cards without NVLink run on its successor [1CatRT](https://github.com/1CatAI/1CatRT), and Inkling on an engine of its own. Each repository says what it needs
 and how to start it:
 
-- [Our own engine: DeepSeek on twelve cards, Muse Glimmer on one, two or four](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it)
+- [Our own engine: DeepSeek on twelve cards, Muse Glimmer on one, two or four, Qwen4 on one or four](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-Engine#run-it)
 - [DeepSeek Megaspeed Honeypot V-8 FP, two boards and much host memory](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-FP-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-8x32GB-PP2xTP4#run-it)
 - [DeepSeek Megaspeed Honeypot V-8, two boards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-8-DeepSeek-V4.1-Flash-1214-EXL3-8x32GB-PP2xTP4)
 - [Inkling Megaspeed Honeypot V-12, three boards](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-12-Inkling-2-Small-NVFP4-12x32GB-PP3xTP4)
 - [Mistral 5 Nano Megaspeed Honeypot V-4, one board](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4)
-- [Qwen4 Megaspeed Honeypot V-4, four cards of 16 GB](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB)
+- [Qwen4 Megaspeed Honeypot V-4, four cards of 16 GB or one of 32 GB](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-Qwen4-35B-A3B-NVFP4-4x16GB)
 - [DeepSeek Megaspeed Honeypot V-4, one board and much host memory](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-V-4-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4x32GB-TP4#run-it)
 - [Swift 1.5, one board](https://github.com/ProprietaryLegal/swift-1.5-v100#install): an unmodified 1Cat-vLLM release, the
   quickest proof that the hardware works
